@@ -20,7 +20,7 @@ Issu de l'audit du 1er décembre 2026 (page d'accueil, Search Console, Bing Webm
 
 ## Lot A — Calendrier de l'Avent (priorité, la case 1 est sortie le 1er décembre)
 
-Statut : EN REVUE — branche `feat/calendrier-avent-2026`, PR à valider par Fred (1er décembre 2026).
+Statut : EN COURS — PR #83 non fusionnée. Logique, inscription et SEO validables ; **design refusé par Fred le 1er décembre** (bloc d'accueil froid et peu visible, page sans esprit de Noël). Refonte du design confiée à OpenAI avec le brief `seo-audit/rapports/2026-12-01-prompt-design-avent-openai.md` : propositions en images, puis ZIP (tokens, maquettes, assets SVG, prototype HTML) à intégrer sur cette même branche.
 
 Réalisé :
 - Page `/calendrier-de-l-avent/` rendue côté serveur (`prerender = false`) : les cases s'ouvrent à 7 h 30 sans redéploiement ; cache CDN calé sur la prochaine ouverture (30 à 600 s). Données dans `src/data/avent-2026.ts` : pour ajouter un short, renseigner `youtubeId` (le titre public YouTube est repris tout seul si `titre` est vide).
