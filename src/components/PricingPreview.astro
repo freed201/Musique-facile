@@ -5,6 +5,14 @@
  * Modèle : Achat unique avec accès à vie
  */
 import Icon from './Icon.astro';
+import NoelSwitch from './NoelSwitch.astro';
+import { packs, packPrice, noel, noelActive } from '../data/offre-noel';
+
+// Le Pack (99 €) est l'option mise en avant : il contient le cours débutant de
+// l'instrument et une ou deux formations de plus. Un cours seul n'a donc aucun
+// badge ; celui du piano (299 €) renvoie explicitement vers son Pack.
+// La ligne de Noël n'est rendue que pendant l'offre (cf. src/data/offre-noel.ts).
+const showNoel = noelActive();
 ---
 
 <section class="pricing-preview" data-animate="reveal">
@@ -13,6 +21,40 @@ import Icon from './Icon.astro';
       <h2 class="pricing-title">Combien ça coûte ?</h2>
       <p class="pricing-subtitle">Transparence totale sur nos tarifs. Achetez la formation qui vous intéresse et gardez l'accès à vie.</p>
     </div>
+
+    {showNoel && <NoelSwitch />}
+
+    <!-- Le Pack : l'option mise en avant -->
+    <div class="pack-feature theme-main">
+      <div class="pack-feature__body">
+        <p class="pack-feature__badge">Recommandé pour commencer</p>
+        <h3 class="pack-feature__title">Le Pack de votre instrument</h3>
+        <p class="pack-feature__text">
+          Chaque Pack réunit deux ou trois formations complètes pour un même instrument. Le Pack Piano Débutant,
+          par exemple, contient la formation piano affichée à 299 € plus bas, et le cours de solfège.
+        </p>
+        <ul class="pack-feature__list" role="list">
+          {packs.map((pack) => (
+            <li><a href={`/offre/#pack-${pack.id}`}>{pack.name}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="pack-feature__buy">
+        <p class="pack-feature__price">
+          <span class="pack-feature__amount">{packPrice.display}</span>
+          <span class="pack-feature__period">paiement unique, accès à vie</span>
+        </p>
+        <a href="/offre/#packs" class="pricing-cta">Voir les quatre Packs</a>
+        {showNoel && (
+          <p class="pack-feature__noel" data-noel>
+            Jusqu'au {noel.endsLabel} : {noel.price.display} avec le code envoyé aux inscrits du
+            <a href={noel.signupUrl}>calendrier de l'Avent</a>.
+          </p>
+        )}
+      </div>
+    </div>
+
+    <h3 class="pricing-alone">Ou une formation seule</h3>
 
     <div class="pricing-grid" data-stagger-group=".pricing-card">
       <!-- Formation Guitare -->
@@ -33,17 +75,15 @@ import Icon from './Icon.astro';
           <li><span class="feature-icon">✓</span> Support par email</li>
           <li><span class="feature-icon">✓</span> Certificat de réussite</li>
         </ul>
-        <a href="/cours/cours-de-guitare/" class="pricing-cta">
+        <p class="card-pack-note">Aussi dans le <a href="/offre/#pack-guitare">Pack Guitare à 99 €</a>, avec deux autres formations.</p>
+        <a href="/cours/cours-de-guitare/" class="pricing-cta pricing-cta--quiet">
           Découvrir la formation
           <span class="cta-arrow">→</span>
         </a>
       </div>
 
       <!-- Formation Piano -->
-      <div class="pricing-card popular">
-        <div class="popular-badge">
-          <span><Icon name="star" size={16} /> PLUS POPULAIRE</span>
-        </div>
+      <div class="pricing-card">
         <div class="card-header">
           <span class="instrument-icon"><Icon name="piano" size={32} /></span>
           <h3 class="card-title">Formation Piano</h3>
@@ -61,7 +101,8 @@ import Icon from './Icon.astro';
           <li><span class="feature-icon">✓</span> Certificat de réussite</li>
           <li><span class="feature-icon">✓</span> Partitions téléchargeables</li>
         </ul>
-        <a href="/cours/cours-de-piano/" class="pricing-cta">
+        <p class="card-pack-note">Comprise dans le <a href="/offre/#pack-piano-debutant">Pack Piano Débutant à 99 €</a>, avec le solfège.</p>
+        <a href="/cours/cours-de-piano/" class="pricing-cta pricing-cta--quiet">
           Découvrir la formation
           <span class="cta-arrow">→</span>
         </a>
@@ -85,7 +126,8 @@ import Icon from './Icon.astro';
           <li><span class="feature-icon">✓</span> Support par email</li>
           <li><span class="feature-icon">✓</span> Certificat de réussite</li>
         </ul>
-        <a href="/cours/cours-de-ukulele/" class="pricing-cta">
+        <p class="card-pack-note">Aussi dans le <a href="/offre/#pack-ukulele">Pack Ukulélé à 99 €</a>, avec deux autres formations.</p>
+        <a href="/cours/cours-de-ukulele/" class="pricing-cta pricing-cta--quiet">
           Découvrir la formation
           <span class="cta-arrow">→</span>
         </a>
@@ -109,7 +151,8 @@ import Icon from './Icon.astro';
           <li><span class="feature-icon">✓</span> Support par email</li>
           <li><span class="feature-icon">✓</span> Certificat de réussite</li>
         </ul>
-        <a href="/cours/cours-de-solfege/" class="pricing-cta">
+        <p class="card-pack-note">Le cours Lire les Notes de Musique est compris dans le <a href="/offre/#pack-piano-debutant">Pack Piano Débutant à 99 €</a>.</p>
+        <a href="/cours/cours-de-solfege/" class="pricing-cta pricing-cta--quiet">
           Découvrir la formation
           <span class="cta-arrow">→</span>
         </a>
@@ -135,8 +178,8 @@ import Icon from './Icon.astro';
       <div class="trust-item">
         <span class="trust-icon"><Icon name="gift" size={24} /></span>
         <div class="trust-content">
-          <strong>Offres spéciales disponibles</strong>
-          <p><a href="/offre/">Découvrez le pack complet à 99€</a></p>
+          <strong>Un Pack par instrument à 99 €</strong>
+          <p><a href="/offre/">Voir ce que contient chaque Pack</a></p>
         </div>
       </div>
     </div>
@@ -221,32 +264,8 @@ import Icon from './Icon.astro';
       -6px -6px 16px rgba(255, 255, 255, 0.7);
   }
 
-  .pricing-card.popular {
-    border-color: var(--theme-current);
-    box-shadow:
-      0 20px 40px rgba(108, 63, 160, 0.25),
-      8px 8px 16px rgba(60, 65, 124, 0.08);
-    transform: scale(1.03);
-  }
 
-  .pricing-card.popular:hover {
-    transform: scale(1.03) translateY(-10px);
-  }
 
-  .popular-badge {
-    position: absolute;
-    top: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: linear-gradient(135deg, var(--theme-current) 0%, var(--theme-current-light) 100%);
-    color: white;
-    padding: 0.5rem 1.5rem;
-    border-radius: 50px;
-    font-weight: 700;
-    font-size: 0.85rem;
-    box-shadow: 0 4px 12px rgba(108, 63, 160, 0.4);
-    white-space: nowrap;
-  }
 
   .card-header {
     text-align: center;
@@ -352,9 +371,150 @@ import Icon from './Icon.astro';
     transform: translateX(5px);
   }
 
-  .pricing-card.popular .pricing-cta {
-    background: linear-gradient(135deg, var(--theme-current) 0%, var(--theme-current-light) 100%);
-    box-shadow: 0 8px 20px rgba(108, 63, 160, 0.4);
+
+  /* Le Pack mis en avant */
+  .pack-feature {
+    display: grid;
+    gap: var(--space-8);
+    max-width: 1400px;
+    margin: 0 auto var(--space-12);
+    padding: var(--space-8) var(--space-6);
+    background: var(--bg-card);
+    border: 2px solid var(--theme-current);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-brand);
+  }
+
+  .pack-feature__badge {
+    display: inline-block;
+    margin: 0 0 var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    background: var(--theme-soft);
+    border: 1px solid var(--theme-line);
+    color: var(--theme-ink);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+  }
+
+  .pack-feature__title {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-responsive-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    text-wrap: balance;
+  }
+
+  .pack-feature__text {
+    margin: 0 0 var(--space-5);
+    max-width: 60ch;
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    text-wrap: pretty;
+  }
+
+  .pack-feature__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .pack-feature__list a {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    color: var(--text-primary);
+    font-weight: var(--font-medium);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .pack-feature__list a:hover {
+    border-color: var(--theme-current);
+    color: var(--theme-ink);
+  }
+
+  .pack-feature__buy {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+  }
+
+  .pack-feature__price {
+    margin: 0;
+  }
+
+  .pack-feature__amount {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-6xl);
+    font-weight: var(--font-bold);
+    line-height: 1;
+    color: var(--theme-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pack-feature__period {
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .pack-feature__noel {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+    text-wrap: pretty;
+  }
+
+  .pack-feature__noel a,
+  .card-pack-note a {
+    color: var(--theme-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pricing-alone {
+    max-width: 1400px;
+    margin: 0 auto var(--space-6);
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+  }
+
+  .card-pack-note {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+
+  /* Le bouton d'une formation seule s'efface devant celui du Pack. */
+  .pricing-cta.pricing-cta--quiet {
+    background: transparent;
+    color: var(--theme-ink);
+    border: 2px solid var(--theme-line);
+    box-shadow: none;
+  }
+
+  .pricing-cta.pricing-cta--quiet:hover {
+    background: var(--theme-soft);
+    box-shadow: none;
+  }
+
+  @media (min-width: 900px) {
+    .pack-feature {
+      grid-template-columns: 7fr 4fr;
+      gap: var(--space-12);
+      padding: var(--space-10) var(--space-12);
+    }
   }
 
   /* Trust Elements */
@@ -439,13 +599,7 @@ import Icon from './Icon.astro';
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .pricing-card.popular {
-      transform: scale(1);
-    }
 
-    .pricing-card.popular:hover {
-      transform: translateY(-10px);
-    }
   }
 
   @media (max-width: 1024px) {

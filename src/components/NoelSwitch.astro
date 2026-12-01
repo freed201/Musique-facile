@@ -1,0 +1,50 @@
+---
+/**
+ * NoelSwitch.astro — fait disparaître l'offre de Noël à la date dite.
+ *
+ * Les pages sont statiques : le build décide s'il rend les mentions de Noël
+ * (`noelActive()` dans src/data/offre-noel.ts). Ce composant couvre l'intervalle
+ * entre le 31 décembre 23:59 (Paris) et le build suivant : il pose la classe
+ * `noel-fini` sur <html>, qui masque tout élément `data-noel` et révèle tout
+ * élément `data-hors-noel`.
+ *
+ * À placer AVANT le contenu concerné (le script s'exécute pendant l'analyse du
+ * HTML, donc avant le premier affichage), et seulement quand `noelActive()` est
+ * vrai : après l'offre, les pages ne contiennent plus rien à basculer.
+ *
+ * En développement, `?noel=fin` dans l'URL simule la date dépassée.
+ */
+import { noel } from '../data/offre-noel';
+
+interface Props {
+  /** Titre de l'onglet une fois l'offre terminée. */
+  titleAfter?: string;
+}
+
+const { titleAfter = '' } = Astro.props;
+const dev = import.meta.env.DEV;
+---
+
+<style is:global>
+  html.noel-fini [data-noel] {
+    display: none !important;
+  }
+
+  html:not(.noel-fini) [data-hors-noel] {
+    display: none !important;
+  }
+</style>
+
+<script is:inline define:vars={{ endsAt: noel.endsAt, titleAfter, dev }}>
+  (() => {
+    const finish = () => {
+      document.documentElement.classList.add('noel-fini');
+      if (titleAfter) document.title = titleAfter;
+    };
+    const simulated = dev && new URLSearchParams(location.search).get('noel') === 'fin';
+    const remaining = endsAt - Date.now();
+    if (simulated || remaining <= 0) finish();
+    // Page laissée ouverte le soir du 31 : setTimeout plafonne vers 24,8 jours.
+    else if (remaining < 2000000000) setTimeout(finish, remaining);
+  })();
+</script>

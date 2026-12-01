@@ -7,7 +7,7 @@ const faqs = [
   },
   {
     question: "Qui est Fred Fieffé et quelle est sa méthode d'enseignement ?",
-    answer: "Fred Fieffé est un professeur de musique certifié avec 15 ans d'expérience. Il a formé plus de 80 000 élèves via ses cours en ligne de guitare, piano, ukulélé et solfège, avec une note moyenne de 4.7/5 sur 929 avis vérifiés.",
+    answer: "Fred Fieffé est un professeur de musique, formateur LinkedIn Learning, avec 15 ans d'expérience. Il a formé plus de 80 000 élèves via ses cours en ligne de guitare, piano, ukulélé et solfège, avec une note moyenne de 4.7/5 sur 929 avis vérifiés.",
     details: "Fred utilise une approche progressive basée sur la pratique immédiate. Dès la première leçon, vous jouez un morceau simple. Sa méthode repose sur 4 piliers : 1) Vidéos HD en gros plan sur les mains, 2) Explications claires sans jargon, 3) Exercices pratiques à chaque étape, 4) Application immédiate."
   },
   {
@@ -71,6 +71,7 @@ const faqs = [
   .faq {
     padding: var(--space-20) 0;
     background: linear-gradient(180deg, var(--surface-light) 0%, var(--surface-white) 100%);
+    overflow-x: clip; /* les cartes décalées avant leur animation d'entrée ne doivent pas élargir la page */
   }
 
   .section-header {

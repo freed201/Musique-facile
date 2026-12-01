@@ -1,2383 +1,1363 @@
 ---
+/**
+ * offre.astro — un Pack par instrument, 99 €, une fois. En décembre 2026 :
+ * l'offre de Noël (79 € avec le code du calendrier de l'Avent).
+ *
+ * Structure et textes repris de la réécriture de rentrée (branche
+ * exploration/home-rentree-2026), ramenés dans le système visuel du site en
+ * ligne : Poppins/Inter, tokens de design-tokens.css, violet de marque, mode
+ * sombre. Les données viennent de src/data/offre-noel.ts.
+ *
+ * NOËL : tout ce qui parle de Noël porte `data-noel` et n'est rendu que si
+ * `noelActive()` est vrai au build ; la variante permanente porte alors
+ * `data-hors-noel`. Le composant NoelSwitch bascule de l'une à l'autre dans le
+ * navigateur le 31 décembre 2026 à minuit, heure de Paris. Le JSON-LD déclare
+ * 99 € : le prix de Noël est un coupon conditionnel, pas un prix public.
+ *
+ * Ce que la page ne fait plus : cadeau physique, « offre limitée » sans date,
+ * pourcentage d'économie, valeur cumulée présentée comme un ancien prix,
+ * chiffres non sourcés, témoignages inventés.
+ */
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import FooterModern from '../components/FooterModern.astro';
-import '../components/Tabs.ts';
-import { rating, reviews, reviewsSource } from '../data/proof';
+import NoelSwitch from '../components/NoelSwitch.astro';
+import {
+  packs,
+  packPrice,
+  noel,
+  noelActive,
+  noelFaq,
+  offerFaq,
+  reassurance,
+  fred,
+  pricesCheckedLabel,
+} from '../data/offre-noel';
+import { testimonials, formatTestimonialDate } from '../data/testimonials';
+import { rating, reviews, students, videos, youtubeViews, reviewsSource } from '../data/proof';
 
-// Construction de l'URL canonique
-const canonicalURL = new URL('/offre/', Astro.site || 'https://musique-facile.fr').toString();
+const site = 'https://musique-facile.fr';
+const canonicalURL = `${site}/offre/`;
+const ogImage = '/images/og-home.webp';
 
-// Métadonnées SEO optimisées
-const title = "Pack guitare, piano et ukulélé à 99 € | Musique Facile";
-const description = "Pack formation musicale à 99€ au lieu de 378€ : accès à vie aux cours de guitare, piano ou ukulélé + cadeau offert. Garantie 15 jours satisfait ou remboursé.";
-const ogImage = "/images/offre-hero.webp";
-const keywords = "formation musique en ligne, pack guitare 99 euros, cours piano débutant, apprendre ukulélé, formation musicale complète, cours musique pas cher, pack formation musique, apprendre musique en ligne";
+const showNoel = noelActive();
+/** Attribut posé sur la variante permanente, seulement tant que la variante de Noël existe. */
+const horsNoel = showNoel ? { 'data-hors-noel': '' } : {};
 
-// Schema.org enrichis pour SEO
-//
-// Pas d'aggregateRating sur ces quatre Product : chacun portait « 4.7 sur 929
-// avis », c'est-à-dire les mêmes avis Skilleos revendiqués quatre fois, pour
-// quatre packs qui n'existent pas sur Skilleos. Les 929 avis notent le
-// catalogue de Fred dans son ensemble, pas un pack en particulier — ils restent
-// donc sur l'EducationalOrganization de la page d'accueil, avec leur source.
-// Même règle que pour les pages cours (docs/seo/02b-notes-cours-skilleos.md) :
-// sans note propre et vérifiable, on ne publie pas de note.
-const guitarPackSchema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Pack Guitare Complet - Formation en Ligne",
-  "description": "Formation complète guitare en ligne avec 3 cours progressifs : Débutant (89€), Guitare Odyssée (149€), Shuffle (29€) + sourdine guitare offerte. Accès à vie, 400+ vidéos, support inclus.",
-  "image": "https://musique-facile.fr/images/pack-guitare.webp",
-  "brand": {
-    "@type": "Brand",
-    "name": "Musique Facile"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "99.00",
-    "priceCurrency": "EUR",
-    "priceValidUntil": "2026-12-31",
-    "availability": "https://schema.org/InStock",
-    "url": "https://ecole.musique-facile.fr/pack-guitare-cadeau",
-    "seller": {
-      "@type": "Organization",
-      "name": "Musique Facile"
-    },
-    "areaServed": "FR",
-    "hasMerchantReturnPolicy": {
-      "@type": "MerchantReturnPolicy",
-      "applicableCountry": "FR",
-      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-      "merchantReturnDays": 14,
-      "returnMethod": "https://schema.org/ReturnByMail",
-      "returnFees": "https://schema.org/FreeReturn"
-    },
-    "shippingDetails": {
-      "@type": "OfferShippingDetails",
-      "shippingRate": {
-        "@type": "MonetaryAmount",
-        "value": "0",
-        "currency": "EUR"
+const titleAlways = 'Pack guitare, piano ou ukulélé à 99 € | Musique Facile';
+const title = showNoel ? 'Pack guitare, piano ou ukulélé : 79 € pour Noël | Musique Facile' : titleAlways;
+const description = showNoel
+  ? `Jusqu'au ${noel.endsLabel}, le Pack guitare, ukulélé ou piano passe de 99 € à 79 € avec le code du calendrier de l'Avent. Paiement unique, accès à vie.`
+  : 'Un Pack par instrument à 99 € : deux ou trois formations complètes de Fred Fieffé. Paiement unique, accès à vie, 15 jours satisfait ou remboursé.';
+
+const LABELS = { guitar: 'Guitare', piano: 'Piano', ukulele: 'Ukulélé', solfege: 'Solfège' } as const;
+const quotes = testimonials.filter((t) => t.id !== 'gaetane-c-2025-10');
+const checkedOn = new Date(reviewsSource.checkedOn)
+  .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  .replace(/^1 /, '1er ');
+
+// Numérotation des notes de bas de page.
+const notePrices = reassurance.length + 1;
+const noteYoutube = reassurance.length + 2;
+const noteNoel = reassurance.length + 3;
+
+// Prix public : 99 €. Les 79 € de Noël demandent un code, ils ne sont pas déclarés ici.
+const productList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Packs Musique Facile',
+  itemListElement: packs.map((pack, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Product',
+      name: pack.name,
+      description: `${pack.includes.map((x) => x.title).join(', ')}. Accès à vie, un seul paiement.`,
+      image: `${site}${pack.image}`,
+      brand: { '@type': 'Brand', name: 'Musique Facile' },
+      offers: {
+        '@type': 'Offer',
+        price: packPrice.value.toFixed(2),
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        url: pack.url,
+        seller: { '@type': 'Organization', name: 'Musique Facile' },
       },
-      "deliveryTime": {
-        "@type": "ShippingDeliveryTime",
-        "businessDays": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-        }
-      },
-      "shippingDestination": {
-        "@type": "DefinedRegion",
-        "addressCountry": "FR"
-      }
-    }
-  },
-  "category": "Online Course",
-  "educationalUse": "Self-guided learning",
-  "inLanguage": "fr-FR"
+    },
+  })),
 };
-
-const ukulelePackSchema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Pack Ukulélé Complet - Formation en Ligne",
-  "description": "Formation complète ukulélé en ligne avec 3 cours : Débutant (79€), Rythmique (79€), Shuffle (29€) + sangle de cou offerte. Accès à vie, 300+ vidéos, idéal débutants.",
-  "image": "https://musique-facile.fr/images/pack-ukulele.webp",
-  "brand": {
-    "@type": "Brand",
-    "name": "Musique Facile"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "99.00",
-    "priceCurrency": "EUR",
-    "priceValidUntil": "2026-12-31",
-    "availability": "https://schema.org/InStock",
-    "url": "https://ecole.musique-facile.fr/pack-ukulele",
-    "seller": {
-      "@type": "Organization",
-      "name": "Musique Facile"
-    },
-    "areaServed": "FR",
-    "hasMerchantReturnPolicy": {
-      "@type": "MerchantReturnPolicy",
-      "applicableCountry": "FR",
-      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-      "merchantReturnDays": 14,
-      "returnMethod": "https://schema.org/ReturnByMail",
-      "returnFees": "https://schema.org/FreeReturn"
-    },
-    "shippingDetails": {
-      "@type": "OfferShippingDetails",
-      "shippingRate": {
-        "@type": "MonetaryAmount",
-        "value": "0",
-        "currency": "EUR"
-      },
-      "deliveryTime": {
-        "@type": "ShippingDeliveryTime",
-        "businessDays": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-        }
-      },
-      "shippingDestination": {
-        "@type": "DefinedRegion",
-        "addressCountry": "FR"
-      }
-    }
-  },
-  "category": "Online Course",
-  "educationalUse": "Self-guided learning",
-  "inLanguage": "fr-FR"
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: offerFaq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
 };
-
-const pianoBeginnerSchema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Pack Piano Débutant - Formation en Ligne",
-  "description": "Formation complète piano débutant (299€) + Lecture de notes (79€) + clips pour partitions offerts. 350+ vidéos, accès à vie, méthode progressive pour grands débutants.",
-  "image": "https://musique-facile.fr/images/pack-piano-debutant.webp",
-  "brand": {
-    "@type": "Brand",
-    "name": "Musique Facile"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "99.00",
-    "priceCurrency": "EUR",
-    "priceValidUntil": "2026-12-31",
-    "availability": "https://schema.org/InStock",
-    "url": "https://ecole.musique-facile.fr/pack-piano-debutant-cadeau",
-    "seller": {
-      "@type": "Organization",
-      "name": "Musique Facile"
-    },
-    "areaServed": "FR",
-    "hasMerchantReturnPolicy": {
-      "@type": "MerchantReturnPolicy",
-      "applicableCountry": "FR",
-      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-      "merchantReturnDays": 14,
-      "returnMethod": "https://schema.org/ReturnByMail",
-      "returnFees": "https://schema.org/FreeReturn"
-    },
-    "shippingDetails": {
-      "@type": "OfferShippingDetails",
-      "shippingRate": {
-        "@type": "MonetaryAmount",
-        "value": "0",
-        "currency": "EUR"
-      },
-      "deliveryTime": {
-        "@type": "ShippingDeliveryTime",
-        "businessDays": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-        }
-      },
-      "shippingDestination": {
-        "@type": "DefinedRegion",
-        "addressCountry": "FR"
-      }
-    }
-  },
-  "category": "Online Course",
-  "educationalUse": "Self-guided learning",
-  "inLanguage": "fr-FR"
-};
-
-const pianoAdvancedSchema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Pack Piano Avancé - Formation en Ligne",
-  "description": "Formation complète piano avancé avec Piano Odyssée 52 semaines (149€), Cycle des Quintes (79€), Maîtrise des Accords (79€) + clips pour partitions offerts. Perfectionnement complet.",
-  "image": "https://musique-facile.fr/images/pack-piano-avance.webp",
-  "brand": {
-    "@type": "Brand",
-    "name": "Musique Facile"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "99.00",
-    "priceCurrency": "EUR",
-    "priceValidUntil": "2026-12-31",
-    "availability": "https://schema.org/InStock",
-    "url": "https://ecole.musique-facile.fr/pack-avance-piano-cadeau",
-    "seller": {
-      "@type": "Organization",
-      "name": "Musique Facile"
-    },
-    "areaServed": "FR",
-    "hasMerchantReturnPolicy": {
-      "@type": "MerchantReturnPolicy",
-      "applicableCountry": "FR",
-      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-      "merchantReturnDays": 14,
-      "returnMethod": "https://schema.org/ReturnByMail",
-      "returnFees": "https://schema.org/FreeReturn"
-    },
-    "shippingDetails": {
-      "@type": "OfferShippingDetails",
-      "shippingRate": {
-        "@type": "MonetaryAmount",
-        "value": "0",
-        "currency": "EUR"
-      },
-      "deliveryTime": {
-        "@type": "ShippingDeliveryTime",
-        "businessDays": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-        }
-      },
-      "shippingDestination": {
-        "@type": "DefinedRegion",
-        "addressCountry": "FR"
-      }
-    }
-  },
-  "category": "Online Course",
-  "educationalUse": "Self-guided learning",
-  "inLanguage": "fr-FR"
-};
-
-// Schema FAQ pour SEO
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Comment accéder aux cours après l'achat ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Vous recevez vos accès par email dans les 24h. Connectez-vous sur notre plateforme et commencez immédiatement vos formations. L'accès est illimité et à vie."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quand vais-je recevoir mon cadeau physique ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Les cadeaux (sourdine guitare, sangle ukulélé ou clips piano) sont expédiés sous 15 jours ouvrés en France métropolitaine par La Poste. Les formations vidéo sont disponibles immédiatement après l'achat."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Les packs sont-ils adaptés aux grands débutants ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Oui, parfaitement ! Nos packs sont spécialement conçus pour les grands débutants. Vous apprenez étape par étape, sans aucun prérequis. Plus de 80 000 élèves ont déjà appris avec succès grâce à notre méthode progressive."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Puis-je vraiment me faire rembourser si je ne suis pas satisfait ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Oui, absolument. Vous avez 15 jours pour tester la formation. Si vous n'êtes pas satisfait pour quelque raison que ce soit, nous vous remboursons intégralement, sans poser de question."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quelle est la différence entre les packs Guitare, Piano et Ukulélé ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Chaque pack contient 2 à 3 formations complètes spécifiques à l'instrument choisi. Le pack Guitare (267€ de valeur) inclut Débutant + Odyssée + Shuffle. Le pack Ukulélé (187€ de valeur) inclut Débutant + Rythmique + Shuffle. Les packs Piano (378€ ou 307€ de valeur) incluent soit formations débutant soit formations avancées. Tous les packs sont à 99€ et incluent un cadeau physique."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Y a-t-il un support si j'ai des questions pendant ma formation ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Oui, un support par email est inclus dans tous nos packs. Contactez-nous à contact@musique-facile.fr, nous répondons sous 24h pour vous aider dans votre apprentissage."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Il n'y a pas d'essai gratuit ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non, et c'est volontaire : plutôt qu'un accès limité, vous obtenez tout de suite la formation complète, à vie. Et vous êtes couvert par la garantie 15 jours satisfait ou remboursé — concrètement, c'est un essai sans aucun risque : vous testez l'intégralité du pack, et si ça ne vous convient pas, vous êtes remboursé sans avoir à vous justifier."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Combien de temps faut-il y consacrer chaque jour ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "15 minutes par jour suffisent pour progresser. La méthode est pensée pour les emplois du temps chargés : des leçons courtes, à votre rythme, accessibles à vie. Mieux vaut 15 minutes régulières que deux heures le dimanche."
-      }
-    }
-  ]
-};
-
-// Témoignages
-const testimonials = [
-  {
-    name: "Sophie L.",
-    instrument: "guitare",
-    rating: 5,
-    text: "En 3 semaines, je jouais déjà mes premières chansons ! La méthode est vraiment progressive."
-  },
-  {
-    name: "Marc D.",
-    instrument: "ukulélé",
-    rating: 5,
-    text: "L'ukulélé semblait compliqué, mais avec ce pack j'ai vite pris confiance. Mes enfants adorent !"
-  },
-  {
-    name: "Julie M.",
-    instrument: "guitare",
-    rating: 5,
-    text: "La Guitare Odyssée m'a fait découvrir des techniques que je n'aurais jamais imaginées."
-  },
-  {
-    name: "Thomas R.",
-    instrument: "ukulélé",
-    rating: 5,
-    text: "Parfait pour débuter ! Les rythmiques sont bien expliquées et la sangle offerte est un vrai plus."
-  }
-];
 ---
 
 <Layout
   title={title}
   description={description}
-  keywords={keywords}
   ogImage={ogImage}
   canonicalUrl={canonicalURL}
   robots="index, follow, max-snippet:-1, max-image-preview:large"
 >
   <Fragment slot="head">
-    <!-- Schema.org - Enrichis pour SEO -->
-    <script type="application/ld+json" set:html={JSON.stringify(guitarPackSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(ukulelePackSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(pianoBeginnerSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(pianoAdvancedSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-
-    <!-- Critical CSS inline -->
-    <style is:inline>
-      .hero { min-height: 100vh; display: flex; align-items: center; }
-      .cta-primary { background: var(--brand); color: white; padding: 1rem 2rem; border-radius: var(--radius-md); }
-    </style>
+    <script type="application/ld+json" set:html={JSON.stringify(productList)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqPage)} />
   </Fragment>
 
-    <header class="header-simple">
-      <div class="container">
-        <a href="/" class="logo">
-          <img src="/logo.webp" alt="Musique Facile" width="120" height="40" />
-        </a>
-        <a href="#acheter" class="header-cta">Je profite de l'offre</a>
+  <Header />
+  {showNoel && <NoelSwitch titleAfter={titleAlways} />}
+
+  <div class="offre">
+    <!-- 1. Le prix -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title">
+            {showNoel && <span data-noel>Pour Noël, le Pack de votre instrument passe à {noel.price.display}</span>}
+            <span {...horsNoel}>Quatre Packs, un prix. Et rien à résilier.</span>
+          </h1>
+          <p class="hero__lead">
+            Guitare, ukulélé, piano débutant ou piano avancé : chaque Pack regroupe deux ou trois formations complètes
+            de Fred Fieffé, pour apprendre en jouant des morceaux. Vous payez une fois, vous gardez l'accès à vie. Si
+            ça ne vous convient pas, vous avez quinze jours pour être remboursé.
+          </p>
+          {showNoel && (
+            <p class="hero__noel" data-noel>
+              Du {noel.startsLabel} au {noel.endsLabel}, le Pack coûte {noel.price.display} au lieu de
+              {packPrice.display} avec le code de Noël. Ce code arrive par e-mail quand vous vous inscrivez au
+              calendrier de l'Avent, et vous le saisissez dans le panier au moment de payer.
+            </p>
+          )}
+          <div class="hero__actions">
+            {showNoel && (
+              <a href={noel.signupUrl} class="btn btn--light" data-noel data-analytics="hero-cta-code-noel">
+                Recevoir le code de Noël
+              </a>
+            )}
+            {showNoel && <a href="#packs" class="btn btn--outline" data-noel data-analytics="hero-cta">Voir les quatre Packs</a>}
+            <a href="#packs" class="btn btn--light" data-analytics="hero-cta" {...horsNoel}>Choisir mon Pack</a>
+            <a href="#parcours" class="btn btn--outline" {...horsNoel}>Comment ça se passe</a>
+          </div>
+          <ul class="hero__proof" role="list">
+            <li>
+              <strong>{rating.display}</strong> sur
+              <a href={reviewsSource.url} rel="noopener nofollow" target="_blank">{reviews.display} avis Skilleos</a>
+            </li>
+            <li><strong>{students.display}</strong> élèves</li>
+            <li>
+              <strong>{youtubeViews.display}</strong> de vues sur YouTube<sup
+                ><a href={`#note-${noteYoutube}`} aria-label={`Note ${noteYoutube}`}>{noteYoutube}</a></sup
+              >
+            </li>
+          </ul>
+        </div>
+
+        {showNoel && (
+          <p class="tag" data-noel>
+            <span class="sr-only">{noel.price.display} au lieu de {packPrice.display}, avec le code de Noël, jusqu'au {noel.endsLabel}.</span>
+            <span class="tag__old" aria-hidden="true">{packPrice.display}</span>
+            <span class="tag__price" aria-hidden="true">{noel.price.display}</span>
+            <span class="tag__line" aria-hidden="true">avec le code de Noël</span>
+            <span class="tag__small" aria-hidden="true">
+              jusqu'au {noel.endsLabel}, paiement unique, accès à vie
+            </span>
+          </p>
+        )}
+        <p class="tag" {...horsNoel}>
+          <span class="tag__price">{packPrice.display}</span>
+          <span class="tag__line">en une fois</span>
+          <span class="tag__small">accès à vie, 15 jours satisfait ou remboursé</span>
+        </p>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <!-- Hero Section -->
-      <section class="hero" id="hero">
-        <div class="hero-background">
-          <picture>
-            <source srcset="/images/hero-instruments.webp" type="image/webp" />
-            <img 
-              src="/images/hero-instruments.webp" 
-              alt="Guitare et ukulélé avec formations Musique Facile"
-              width="1200"
-              height="800"
-              loading="eager"
-            />
-          </picture>
-          <div class="hero-overlay"></div>
-        </div>
-        
-        <div class="container">
-          <div class="hero-content">
-            <div class="hero-badges">
-              <span class="urgency-badge">🔥 Offre limitée</span>
-              <span class="gift-badge">🎁 Cadeau physique offert</span>
-            </div>
-            
-            <h1>Formation Musique en Ligne à 99€ : Apprenez la Guitare, le Piano ou l'Ukulélé</h1>
-            
-            <div class="price-hero">
-              <div class="price-comparison">
-                <span class="old-price">Valeur jusqu'à 378€</span>
-                <span class="arrow">→</span>
-                <span class="new-price">99€</span>
-              </div>
-              <div class="savings-badge">
-                <span class="savings-text">Économisez jusqu'à 279€</span>
-                <span class="percentage">-74%</span>
-              </div>
-            </div>
-            
-            <p class="hero-subtitle">
-              Pack complet <strong>Guitare</strong>, <strong>Ukulélé</strong> ou <strong>Piano</strong> + <strong>cadeau physique offert</strong>
-            </p>
-            
-            <ul class="hero-benefits">
-              <li>✅ Parcours guidé pas à pas pour débutants</li>
-              <li>✅ Vos premiers morceaux en quelques semaines</li>
-              <li>✅ Accès illimité – apprenez à votre rythme</li>
-              <li>✅ Cadeau utile expédié chez vous (France)</li>
-            </ul>
-            
-            <a href="#acheter" class="cta-primary hero-cta" data-analytics="hero-cta">
-              Je découvre les packs – 99€
-              <span class="cta-arrow">↓</span>
-            </a>
-            
-            <p class="guarantee-text">
-              ✅ Garantie 15 jours – remboursé si vous n'êtes pas satisfait
+    <!-- 2. Les quatre Packs -->
+    <section class="packs" id="packs" aria-labelledby="packs-title">
+      <div class="container">
+        <h2 id="packs-title">Lequel vous fait envie ?</h2>
+
+        {showNoel && (
+          <div class="code theme-main" data-noel>
+            <h3>Pour payer {noel.price.display} au lieu de {packPrice.display}</h3>
+            <ol class="code__steps">
+              <li>
+                <a href={noel.signupUrl} data-analytics="code-noel-inscription">Inscrivez-vous au calendrier de l'Avent</a>.
+              </li>
+              <li>Le code de Noël est dans l'e-mail de bienvenue.</li>
+              <li>Choisissez votre Pack ci-dessous et saisissez le code dans le panier.</li>
+            </ol>
+            <p class="code__terms">
+              Le code fonctionne jusqu'au {noel.endsLabel} inclus<sup
+                ><a href={`#note-${noteNoel}`} aria-label={`Note ${noteNoel}`}>{noteNoel}</a></sup
+              >. Sans code, le Pack reste à {packPrice.display}.
             </p>
           </div>
-        </div>
-      </section>
+        )}
+      </div>
 
-      <!-- Preuve Sociale -->
-      <section class="social-proof" id="social-proof">
-        <div class="container">
-          <h2>Rejoignez plus de 80 000 élèves formés</h2>
-          
-          <div class="social-stats">
-            <div class="stat-item">
-              <div class="stat-number">80k+</div>
-              <div class="stat-label">élèves formés</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">15M+</div>
-              <div class="stat-label">vues YouTube</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">106k+</div>
-              <div class="stat-label">followers TikTok</div>
-            </div>
-          </div>
-          
-          <div class="social-logos">
-            <svg class="social-logo" viewBox="0 0 24 24" width="32" height="32">
-              <path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-            <svg class="social-logo" viewBox="0 0 24 24" width="32" height="32">
-              <path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-            </svg>
-          </div>
-        </div>
-      </section>
-
-      <!-- Sélecteur d'instrument -->
-      <section class="parcours" id="parcours">
-        <div class="container">
-          <h2>Choisissez votre aventure musicale</h2>
-          <p class="section-subtitle">Deux parcours complets conçus pour vous faire progresser rapidement</p>
-          
-          <div class="tabs-container">
-            <div class="tabs-nav" role="tablist">
-              <button class="tab-button active" role="tab" aria-selected="true" aria-controls="guitare-panel" id="guitare-tab">
-                🎸 Pack Guitare
-              </button>
-              <button class="tab-button" role="tab" aria-selected="false" aria-controls="ukulele-panel" id="ukulele-tab">
-                🏝️ Pack Ukulélé
-              </button>
-              <button class="tab-button" role="tab" aria-selected="false" aria-controls="piano-debutant-panel" id="piano-debutant-tab">
-                🎹 Piano Débutant
-              </button>
-              <button class="tab-button" role="tab" aria-selected="false" aria-controls="piano-avance-panel" id="piano-avance-tab">
-                🎼 Piano Avancé
-              </button>
-            </div>
-            
-            <div class="tab-panels">
-              <div class="tab-panel active" role="tabpanel" id="guitare-panel" aria-labelledby="guitare-tab">
-                <div class="pack-content">
-                  <div class="pack-header">
-                    <h3>🎸 Votre parcours guitare complet</h3>
-                    <p>Trois formations progressives pour maîtriser la guitare de A à Z</p>
-                  </div>
-                  
-                  <div class="pack-items">
-                    <div class="pack-item">
-                      <h4>📚 Pack Débutant</h4>
-                      <p>Apprenez les bases : accords, rythmiques, premières chansons</p>
-                      <span class="value-badge">89€</span>
-                    </div>
-                    <div class="pack-item featured">
-                      <h4>🚀 Guitare Odyssée</h4>
-                      <p>Un an pour progresser et maîtriser votre instrument</p>
-                      <span class="value-badge">149€</span>
-                    </div>
-                    <div class="pack-item">
-                      <h4>🎵 Pack Shuffle</h4>
-                      <p>Maîtrisez les rythmes shuffle et blues</p>
-                      <span class="value-badge">29€</span>
-                    </div>
-                  </div>
-                  
-                  <div class="total-value">
-                    <span class="total-text">Valeur totale :</span>
-                    <span class="total-price">267€</span>
-                    <span class="arrow">→</span>
-                    <span class="promo-price">99€</span>
-                  </div>
-                </div>
-              </div>
-              
-              <div class="tab-panel" role="tabpanel" id="ukulele-panel" aria-labelledby="ukulele-tab">
-                <div class="pack-content">
-                  <div class="pack-header">
-                    <h3>🏝️ Votre parcours ukulélé complet</h3>
-                    <p>Trois formations progressives pour maîtriser l'ukulélé facilement</p>
-                  </div>
-                  
-                  <div class="pack-items">
-                    <div class="pack-item">
-                      <h4>📚 Pack Débutant</h4>
-                      <p>Découvrez l'ukulélé de façon simple et amusante</p>
-                      <span class="value-badge">79€</span>
-                    </div>
-                    <div class="pack-item featured">
-                      <h4>🎶 Pack Rythmique</h4>
-                      <p>Maîtrisez les rythmiques et variations</p>
-                      <span class="value-badge">79€</span>
-                    </div>
-                    <div class="pack-item">
-                      <h4>🎵 Pack Shuffle</h4>
-                      <p>Apprenez les rythmes shuffle à l'ukulélé</p>
-                      <span class="value-badge">29€</span>
-                    </div>
-                  </div>
-                  
-                  <div class="total-value">
-                    <span class="total-text">Valeur totale :</span>
-                    <span class="total-price">187€</span>
-                    <span class="arrow">→</span>
-                    <span class="promo-price">99€</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Panel Piano Débutant -->
-              <div class="tab-panel" role="tabpanel" id="piano-debutant-panel" aria-labelledby="piano-debutant-tab">
-                <div class="pack-content">
-                  <div class="pack-header">
-                    <h3>🎹 Votre parcours piano débutant complet</h3>
-                    <p>Deux formations progressives pour débuter le piano facilement</p>
-                  </div>
-                  
-                  <div class="pack-items">
-                    <div class="pack-item featured">
-                      <h4>📚 Pack Débutant Piano</h4>
-                      <p>Formation complète pour débuter le piano : bases du clavier, accords, rythmes et premiers morceaux</p>
-                      <span class="value-badge">299€</span>
-                    </div>
-                    <div class="pack-item">
-                      <h4>🎼 Lecture de Notes Facile</h4>
-                      <p>Apprenez à lire les partitions facilement avec une méthode progressive et claire</p>
-                      <span class="value-badge">79€</span>
-                    </div>
-                  </div>
-                  
-                  <div class="total-value">
-                    <span class="total-text">Valeur totale :</span>
-                    <span class="total-price">378€</span>
-                    <span class="arrow">→</span>
-                    <span class="promo-price">99€</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Panel Piano Avancé -->
-              <div class="tab-panel" role="tabpanel" id="piano-avance-panel" aria-labelledby="piano-avance-tab">
-                <div class="pack-content">
-                  <div class="pack-header">
-                    <h3>🎼 Votre parcours piano avancé complet</h3>
-                    <p>Trois formations spécialisées pour perfectionner votre piano</p>
-                  </div>
-                  
-                  <div class="pack-items">
-                    <div class="pack-item featured">
-                      <h4>🚀 Piano Odyssée : 52 Semaines</h4>
-                      <p>Un an de perfectionnement avec techniques avancées, improvisation et expression musicale</p>
-                      <span class="value-badge">149€</span>
-                    </div>
-                    <div class="pack-item">
-                      <h4>🎵 Cycle des Quintes</h4>
-                      <p>Maîtrisez l'harmonie et la créativité musicale avec cet outil magique des musiciens</p>
-                      <span class="value-badge">79€</span>
-                    </div>
-                    <div class="pack-item">
-                      <h4>🎹 Maîtrise des Accords Piano</h4>
-                      <p>De l'initiation à l'expertise : construisez et utilisez tous les accords au piano</p>
-                      <span class="value-badge">79€</span>
-                    </div>
-                  </div>
-                  
-                  <div class="total-value">
-                    <span class="total-text">Valeur totale :</span>
-                    <span class="total-price">307€</span>
-                    <span class="arrow">→</span>
-                    <span class="promo-price">99€</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bonus offerts -->
-      <section class="bonus" id="bonus">
-        <div class="container">
-          <div class="bonus-header">
-            <h2>🎁 Votre cadeau offert avec votre pack</h2>
-            <p class="bonus-subtitle">Un accessoire utile expédié directement chez vous</p>
-          </div>
-          
-          <div class="bonus-grid">
-            <div class="bonus-card">
-              <div class="bonus-image">
-                <img src="/images/sourdine.webp" alt="Sourdine guitare" width="300" height="200" loading="lazy" />
-                <div class="bonus-badge">🎁 Offert</div>
-              </div>
-              <div class="bonus-content">
-                <h3>🔇 Sourdine guitare</h3>
-                <p><strong>Jouez sans déranger personne</strong>, même tard le soir ! Idéal pour pratiquer en appartement ou quand la famille dort.</p>
-                
-                <div class="bonus-features">
-                  <div class="feature">
-                    <span class="feature-icon">🔉</span>
-                    <span class="feature-text">Réduit le volume de 80%</span>
-                  </div>
-                  <div class="feature">
-                    <span class="feature-icon">⚡</span>
-                    <span class="feature-text">Installation en 2 secondes</span>
-                  </div>
-                  <div class="feature">
-                    <span class="feature-icon">🏠</span>
-                    <span class="feature-text">Parfait pour l'appartement</span>
-                  </div>
-                </div>
-                
-                <div class="bonus-value">
-                  <span class="value-text">Valeur : 15€</span>
-                  <span class="free-text">OFFERT</span>
-                </div>
-              </div>
-            </div>
-            
-            <div class="bonus-card">
-              <div class="bonus-image">
-                <img src="/images/bonus-ukulele.webp" alt="Sangle pour ukulélé" width="300" height="200" loading="lazy" />
-                <div class="bonus-badge">🎁 Offert</div>
-              </div>
-              <div class="bonus-content">
-                <h3>🎸 Sangle pour ukulélé</h3>
-                <p><strong>Jouez debout en toute liberté</strong> ! Parfait pour animer vos soirées, jouer en extérieur ou simplement être plus à l'aise.</p>
-                
-                <div class="bonus-features">
-                  <div class="feature">
-                    <span class="feature-icon">🎯</span>
-                    <span class="feature-text">Confort optimal</span>
-                  </div>
-                  <div class="feature">
-                    <span class="feature-icon">📏</span>
-                    <span class="feature-text">Réglable et résistante</span>
-                  </div>
-                  <div class="feature">
-                    <span class="feature-icon">🎉</span>
-                    <span class="feature-text">Idéal pour les soirées</span>
-                  </div>
-                </div>
-                
-                <div class="bonus-value">
-                  <span class="value-text">Valeur : 12€</span>
-                  <span class="free-text">OFFERT</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="bonus-card">
-              <div class="bonus-image">
-                <img src="/images/bonus-piano.webp" alt="Clips pour partitions" width="300" height="200" loading="lazy" />
-                <div class="bonus-badge">🎁 Offert</div>
-              </div>
-              <div class="bonus-content">
-                <h3>🎼 Clips pour Partitions</h3>
-                <p><strong>Maintenez vos partitions ouvertes facilement</strong> ! Ces clips pratiques se fixent sur votre piano et maintiennent vos livres de musique dans la position parfaite.</p>
-                
-                <div class="bonus-features">
-                  <div class="feature">
-                    <span class="feature-icon">📖</span>
-                    <span class="feature-text">Maintient les partitions ouvertes</span>
-                  </div>
-                  <div class="feature">
-                    <span class="feature-icon">🔧</span>
-                    <span class="feature-text">Fixation facile sur le piano</span>
-                  </div>
-                  <div class="feature">
-                    <span class="feature-icon">📚</span>
-                    <span class="feature-text">Compatible tous livres</span>
-                  </div>
-                  <div class="feature">
-                    <span class="feature-icon">🎓</span>
-                    <span class="feature-text">Indispensable pour étudier</span>
-                  </div>
-                </div>
-                
-                <div class="bonus-value">
-                  <span class="value-text">Valeur : 10€</span>
-                  <span class="free-text">OFFERT</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="delivery-info">
-            <div class="delivery-card">
-              <div class="delivery-icon">📦</div>
-              <div class="delivery-text">
-                <h4>Livraison de votre cadeau</h4>
-                <p><strong>Expédition sous 15 jours ouvrés</strong> en France métropolitaine</p>
-                <p class="delivery-note">⚡ Les formations vidéo sont disponibles immédiatement après achat</p>
-                <p class="delivery-note">📸 Visuel non contractuel : le modèle livré peut légèrement varier</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Offre & Achat -->
-      <section class="acheter" id="acheter">
-        <div class="container">
-          <div class="offer-content">
-            <div class="offer-header">
-              <h2>🎯 Profitez de cette offre exceptionnelle</h2>
-              
-              <div class="mega-savings">
-                <div class="savings-visual">
-                  <span class="before-price">Valeur jusqu'à 378€</span>
-                  <span class="savings-arrow">→</span>
-                  <span class="after-price">99€ TTC</span>
-                </div>
-                <div class="savings-highlight">
-                  <span class="savings-amount">Vous économisez jusqu'à 279€</span>
-                  <span class="savings-percent">(-74%)</span>
-                </div>
-              </div>
-            </div>
-            
-            <div class="cta-buttons">
-              <a href="https://ecole.musique-facile.fr/pack-guitare-cadeau" class="cta-pack guitare" data-analytics="cta-guitare">
-                <div class="cta-content">
-                  <span class="cta-icon">🎸</span>
-                  <div class="cta-text">
-                    <span class="cta-title">Pack Guitare Complet</span>
-                    <span class="cta-subtitle">3 formations + sourdine offerte</span>
-                  </div>
-                  <span class="cta-price">99€</span>
-                </div>
+      <div class="container packs__grid">
+        {packs.map((pack) => (
+          <article class={`pack theme-${pack.theme}`} id={`pack-${pack.id}`}>
+            <figure class="pack__shot">
+              <img
+                src={pack.image}
+                alt={pack.imageAlt}
+                width={pack.imageWidth}
+                height={pack.imageHeight}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{pack.level}</figcaption>
+            </figure>
+            <div class="pack__body">
+              <h3>{pack.name}</h3>
+              <p class="pack__who">{pack.audience}</p>
+              <ul class="pack__list" role="list">
+                {pack.includes.map((item) => (
+                  <li>
+                    <span>{item.title}</span>
+                    <span class="pack__each">{item.price} seul</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="pack__note">
+                Prix de chaque formation vendue seule<sup
+                  ><a href={`#note-${notePrices}`} aria-label={`Note ${notePrices}`}>{notePrices}</a></sup
+                >
+              </p>
+              <p class="pack__price">
+                <strong>{packPrice.display}</strong>
+                {showNoel && (
+                  <span data-noel>
+                    ou {noel.price.display} avec le code de Noël, jusqu'au {noel.endsShort}
+                  </span>
+                )}
+                <span {...horsNoel}>en une fois, pour tout le Pack</span>
+              </p>
+              <a href={pack.url} class="btn btn--theme btn--wide" data-analytics={`cta-${pack.id}`}>
+                Commencer {pack.object}
               </a>
-              
-              <a href="https://ecole.musique-facile.fr/pack-ukulele" class="cta-pack ukulele" data-analytics="cta-ukulele">
-                <div class="cta-content">
-                  <span class="cta-icon">🏝️</span>
-                  <div class="cta-text">
-                    <span class="cta-title">Pack Ukulélé Complet</span>
-                    <span class="cta-subtitle">3 formations + sangle offerte</span>
-                  </div>
-                  <span class="cta-price">99€</span>
-                </div>
-              </a>
-
-              <a href="https://ecole.musique-facile.fr/pack-piano-debutant-cadeau" class="cta-pack piano" data-analytics="cta-piano-debutant">
-                <div class="cta-content">
-                  <span class="cta-icon">🎹</span>
-                  <div class="cta-text">
-                    <span class="cta-title">Pack Piano Débutant</span>
-                    <span class="cta-subtitle">2 formations + clips offerts</span>
-                  </div>
-                  <span class="cta-price">99€</span>
-                </div>
-              </a>
-
-              <a href="https://ecole.musique-facile.fr/pack-avance-piano-cadeau" class="cta-pack piano" data-analytics="cta-piano-avance">
-                <div class="cta-content">
-                  <span class="cta-icon">🎼</span>
-                  <div class="cta-text">
-                    <span class="cta-title">Pack Piano Avancé</span>
-                    <span class="cta-subtitle">3 formations + clips offerts</span>
-                  </div>
-                  <span class="cta-price">99€</span>
-                </div>
-              </a>
+              <p class="pack__terms">Paiement unique, accès à vie, 15 jours satisfait ou remboursé.</p>
             </div>
-            
-            <ul class="value-points">
-              <li>🎓 3 formations complètes et progressives</li>
-              <li>🔄 Mises à jour incluses à vie</li>
-              <li>♾️ Accès illimité – apprenez à votre rythme</li>
-              <li>🎁 Cadeau physique expédié chez vous (France)</li>
-              <li>📱 Compatible mobile, tablette, ordinateur</li>
-            </ul>
-            
-            <div class="guarantee-section">
-              <div class="guarantee-icon">🛡️</div>
-              <div class="guarantee-text">
-                <h4>Garantie satisfait ou remboursé</h4>
-                <p>Vous avez <strong>15 jours</strong>. Si vous n'êtes pas satisfait, nous vous remboursons intégralement.</p>
-              </div>
-            </div>
-          </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="container">
+        <ul class="assure" role="list">
+          {reassurance.map((r, i) => (
+            <li>
+              <span>{r.label}</span>
+              <sup><a href={`#note-${i + 1}`} aria-label={`Note ${i + 1}`}>{i + 1}</a></sup>
+            </li>
+          ))}
+        </ul>
+        <p class="guarantee">
+          <strong>Quinze jours pour changer d'avis.</strong> Vous achetez, vous suivez les leçons. Si ça ne vous
+          convient pas, un message depuis <a href="/contact/">la page contact</a> suffit : vous êtes remboursé.
+          Ensuite, l'accès reste ouvert à vie, mises à jour comprises. Le solfège n'a pas de Pack : le cours
+          <a href="/cours/lecture-de-notes-niveau-debutant/">Lire les Notes de Musique</a> coûte 79 €, et il est
+          compris dans le Pack Piano Débutant.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Comment ça se passe -->
+    <section class="how" id="parcours" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">Comment ça se passe après l'achat</h2>
+        <ol class="how__list" role="list">
+          <li>
+            <span class="how__n" aria-hidden="true">1</span>
+            <h3>Vos accès arrivent par e-mail</h3>
+            <p>
+              Dans les 24 heures. Vous vous connectez sur la plateforme de l'école, et les formations du Pack sont là,
+              toutes, tout de suite.
+            </p>
+          </li>
+          <li>
+            <span class="how__n" aria-hidden="true">2</span>
+            <h3>Vous suivez le parcours, dans l'ordre</h3>
+            <p>
+              Des vidéos courtes, une notion à la fois, un exercice à chaque étape. Quinze minutes par jour suffisent,
+              et vous revenez en arrière autant de fois que nécessaire.
+            </p>
+          </li>
+          <li>
+            <span class="how__n" aria-hidden="true">3</span>
+            <h3>Vous jouez un morceau en entier</h3>
+            <p>
+              À la guitare, les premiers morceaux arrivent en 30 jours ; au ukulélé, en trois semaines ; au piano,
+              vous jouez dès la première leçon. Ensuite vous enchaînez, sans abonnement à renouveler.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Les avis -->
+    <section class="public" aria-labelledby="public-title">
+      <div class="container">
+        <h2 id="public-title">Des adultes qui ont commencé exactement là où vous êtes</h2>
+        <p class="public__rating">
+          <strong>{rating.display}</strong> sur
+          <a href={reviewsSource.url} rel="noopener nofollow" target="_blank">{reviews.display} avis Skilleos</a>,
+          relevé le {checkedOn}. Les avis ci-dessous sont recopiés mot pour mot.
+        </p>
+        <ul class="quotes" role="list">
+          {quotes.map((t) => (
+            <li class={`quote theme-${t.instrument}`}>
+              <blockquote cite={t.sourceUrl}>
+                <p>« {t.quote} »</p>
+                <footer>
+                  <strong>{t.name}</strong>, {LABELS[t.instrument].toLowerCase()},
+                  {formatTestimonialDate(t.date, t.datePrecision)}
+                  {t.sourceUrl && (
+                    <a href={t.sourceUrl} rel="noopener nofollow" target="_blank">Voir sur {t.sourceName}</a>
+                  )}
+                </footer>
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Le prof -->
+    <section class="prof" aria-labelledby="prof-title">
+      <div class="container prof__grid">
+        <figure class="prof__visual">
+          <img
+            src={fred.photo}
+            alt="Fred Fieffé, souriant, un ukulélé à la main, devant un feuillage"
+            width="800"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div>
+          <h2 id="prof-title">Je m'appelle Fred. Je serai votre seul prof.</h2>
+          <p>
+            Je joue depuis plus de quarante ans, j'enseigne depuis quinze ans et j'ai fondé Musique Facile en 2015.
+            Sur les parcours débutant, c'est ma voix sur chaque leçon, du premier accord au dernier morceau. L'école
+            compte aujourd'hui {videos.display} vidéos de cours.
+          </p>
+          <p>
+            Ce que j'ai appris avec {students.display} élèves tient en une phrase : un adulte qui débute n'a pas besoin
+            de théorie, il a besoin de jouer quelque chose dès la première semaine.
+          </p>
+          <ul class="prof__creds" role="list">
+            {fred.credentials.map((c) => <li>{c}</li>)}
+          </ul>
+          <p class="prof__links">
+            <a href={fred.aboutUrl}>Mon parcours en détail</a>
+          </p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Témoignages -->
-      <section class="temoignages" id="temoignages">
-        <div class="container">
-          <h2>⭐ Ce qu'en disent nos élèves</h2>
-          <p class="section-subtitle">Des milliers d'élèves ont déjà transformé leur passion en réalité</p>
-          
-          <div class="testimonials-grid">
-            {testimonials.map(testimonial => (
-              <div class="testimonial-card">
-                <div class="testimonial-header">
-                  <div class="stars">
-                    {Array.from({ length: testimonial.rating }).map(() => (
-                      <span class="star">⭐</span>
-                    ))}
-                  </div>
-                  <span class="instrument-tag">{testimonial.instrument}</span>
-                </div>
-                <p class="testimonial-text">"{testimonial.text}"</p>
-                <div class="testimonial-author">
-                  <strong>{testimonial.name}</strong>
-                </div>
-              </div>
+    <!-- 6. FAQ -->
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq__head">
+          <h2 id="faq-title">Les questions qu'on me pose avant d'acheter</h2>
+          <p>
+            Réponses courtes. Pour le reste, <a href="/faq/">la FAQ complète</a> ou
+            <a href="/contact/">un message</a>.
+          </p>
+        </div>
+        <div class="faq__list">
+          {showNoel &&
+            noelFaq.map((item) => (
+              <details class="faq__item" data-noel>
+                <summary>
+                  <span>{item.q}</span>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          {offerFaq.map((item) => (
+            <details class="faq__item">
+              <summary>
+                <span>{item.q}</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Dernier appel -->
+    <section class="final" aria-labelledby="final-title">
+      <div class="container final__grid">
+        <div>
+          <h2 id="final-title">Quinze minutes par jour, un premier morceau dans le mois</h2>
+          <div class="final__btns">
+            {packs.map((pack) => (
+              <a href={pack.url} class={`btn btn--final theme-${pack.theme}`} data-analytics={`final-cta-${pack.id}`}>
+                <span>{pack.name}</span>
+                <span>{packPrice.display}</span>
+              </a>
             ))}
           </div>
-        </div>
-      </section>
-
-      <!-- À propos -->
-      <section class="instructeur" id="instructeur">
-        <div class="container">
-          <div class="instructor-content">
-            <div class="instructor-image">
-              <img src="/images/prof/fred.webp" alt="Fred Fieffé, professeur de musique" width="300" height="300" loading="lazy" />
-            </div>
-            <div class="instructor-text">
-              <h2>👨‍🏫 Votre instructeur : Fred Fieffé</h2>
-              <p><strong>15 ans d'expérience</strong> dans l'enseignement musical en ligne. J'ai déjà accompagné plus de <strong>80 000 élèves</strong> dans leur apprentissage musical.</p>
-              
-              <blockquote class="instructor-quote">
-                "Ma passion ? Rendre la musique accessible à tous, même aux grands débutants. Avec ma méthode, vous jouez vos premiers morceaux en quelques semaines, sans stress ni jargon compliqué."
-              </blockquote>
-              
-              <div class="instructor-credentials">
-                <div class="credential">
-                  <span class="credential-icon">🎓</span>
-                  <span>15 ans d'enseignement</span>
-                </div>
-                <div class="credential">
-                  <span class="credential-icon">👥</span>
-                  <span>80 000+ élèves formés</span>
-                </div>
-                <div class="credential">
-                  <span class="credential-icon">⭐</span>
-                  <span>Note moyenne {rating.display} — {reviews.display} {reviewsSource.label}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section class="faq" id="faq">
-        <div class="container">
-          <h2>❓ Questions fréquentes</h2>
-          <p class="section-subtitle">Toutes les réponses à vos questions</p>
-
-          <div class="faq-grid">
-            <div class="faq-item">
-              <h3>Comment accéder aux cours après l'achat ?</h3>
-              <div>
-                <p>Vous recevez vos accès par email dans les <strong>24h</strong>. Connectez-vous sur notre plateforme et commencez immédiatement vos formations.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <h3>Quand vais-je recevoir mon cadeau ?</h3>
-              <div>
-                <p>Les cadeaux (sourdine ou sangle) sont <strong>expédiés sous 15 jours ouvrés</strong> en France métropolitaine par La Poste. Les formations sont disponibles immédiatement.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <h3>Et si je débute complètement de zéro ?</h3>
-              <div>
-                <p><strong>Parfait !</strong> Nos packs sont spécialement conçus pour les grands débutants. Vous apprenez étape par étape, sans prérequis.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <h3>Puis-je vraiment me faire rembourser ?</h3>
-              <div>
-                <p>Oui, vous avez <strong>15 jours</strong> pour tester. Si vous n'êtes pas satisfait, nous vous remboursons intégralement, sans question.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <h3>Y a-t-il un support si j'ai des questions ?</h3>
-              <div>
-                <p>Bien sûr ! Contactez-nous à <strong>contact@musique-facile.fr</strong>, nous répondons sous 24h pour vous aider.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <h3>Puis-je avoir une facture ?</h3>
-              <div>
-                <p>Oui, une <strong>facture</strong> vous est automatiquement envoyée par email après votre achat.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <h3>Il n'y a pas d'essai gratuit ?</h3>
-              <div>
-                <p>Non, et c'est volontaire : vous obtenez tout de suite la <strong>formation complète, à vie</strong>. Et la <strong>garantie 15 jours satisfait ou remboursé</strong> en fait un essai sans aucun risque — vous testez tout, et si ça ne vous convient pas, vous êtes remboursé sans avoir à vous justifier.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <h3>Combien de temps par jour faut-il ?</h3>
-              <div>
-                <p><strong>15 minutes par jour suffisent.</strong> Des leçons courtes, à votre rythme, accessibles à vie. Mieux vaut 15 minutes régulières que deux heures le dimanche.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Dernier CTA -->
-      <section class="final-cta">
-        <div class="container">
-          <div class="final-content">
-            <h2>🚀 Prêt à commencer votre aventure musicale ?</h2>
-            <p>Rejoignez les <strong>80 000 élèves</strong> qui ont déjà transformé leur passion en réalité</p>
-            
-            <div class="final-cta-buttons">
-              <a href="https://ecole.musique-facile.fr/pack-guitare-cadeau" class="final-cta-btn guitare" data-analytics="final-cta-guitare">
-                🎸 Pack Guitare – 99€
-              </a>
-              <a href="https://ecole.musique-facile.fr/pack-ukulele" class="final-cta-btn ukulele" data-analytics="final-cta-ukulele">
-                🏝️ Pack Ukulélé – 99€
-              </a>
-              <a href="https://ecole.musique-facile.fr/pack-piano-debutant-cadeau" class="final-cta-btn piano" data-analytics="final-cta-piano-debutant">
-                🎹 Pack Piano Débutant – 99€
-              </a>
-              <a href="https://ecole.musique-facile.fr/pack-avance-piano-cadeau" class="final-cta-btn piano" data-analytics="final-cta-piano-avance">
-                🎼 Pack Piano Avancé – 99€
-              </a>
-            </div>
-            
-            <p class="final-guarantee">
-              ✅ <strong>Garantie 15 jours</strong> – Remboursé si vous n'êtes pas satisfait
+          {showNoel && (
+            <p class="final__terms" data-noel>
+              {noel.price.display} avec le code de Noël jusqu'au {noel.endsLabel}, {packPrice.display} sans le code.
+              <a href={noel.signupUrl} data-analytics="final-code-noel">Recevoir le code</a>. Paiement unique, accès à
+              vie, 15 jours satisfait ou remboursé.
             </p>
-          </div>
+          )}
+          <p class="final__terms" {...horsNoel}>Paiement unique, accès à vie, 15 jours satisfait ou remboursé.</p>
         </div>
-      </section>
-    </main>
-
-    <!-- Bandeau sticky -->
-    <div class="sticky-banner" aria-live="polite">
-      <div class="sticky-content">
-        <span class="sticky-text">🔥 Offre limitée — Pack à 99€</span>
-        <div class="sticky-buttons">
-          <a href="https://ecole.musique-facile.fr/pack-guitare-cadeau" class="sticky-btn guitare" data-analytics="sticky-guitare">🎸 Guitare</a>
-          <a href="https://ecole.musique-facile.fr/pack-ukulele" class="sticky-btn ukulele" data-analytics="sticky-ukulele">🏝️ Ukulélé</a>
-          <a href="#acheter" class="sticky-btn piano" data-analytics="sticky-piano">🎹 Piano</a>
-        </div>
+        <ol class="cal" aria-label="Repères du parcours">
+          <li>
+            <span class="cal__k">Le premier jour</span>
+            <span>Vos accès arrivent par e-mail, sous 24 heures. Vous ouvrez la leçon 1.</span>
+          </li>
+          <li>
+            <span class="cal__k">Jour 30</span>
+            <span>
+              À la guitare, les premiers morceaux ; au ukulélé, les premières chansons ; au piano, une ballade en
+              version simplifiée.
+            </span>
+          </li>
+          {showNoel && (
+            <li data-noel>
+              <span class="cal__k">{noel.endsLabel}</span>
+              <span>Dernier jour pour utiliser le code de Noël. Le lendemain, le Pack revient à {packPrice.display}.</span>
+            </li>
+          )}
+        </ol>
       </div>
+    </section>
+
+    <!-- 8. Notes -->
+    <section class="notes" aria-label="Notes et sources">
+      <div class="container">
+        <ol>
+          {reassurance.map((r, i) => (
+            <li id={`note-${i + 1}`}>
+              {r.note}
+              {r.href && <a href={r.href}>Voir {r.linkLabel}</a>}
+            </li>
+          ))}
+          <li id={`note-${notePrices}`}>
+            Prix de chaque formation vendue seule, tels qu'affichés sur leurs fiches cours le {pricesCheckedLabel}. Ils
+            situent le contenu du Pack : ce ne sont pas d'anciens prix du Pack. <a href="/cours/">Voir les fiches cours</a>
+          </li>
+          <li id={`note-${noteYoutube}`}>
+            Chaîne YouTube Musique Facile : 16 981 531 vues cumulées, relevé du {pricesCheckedLabel}.
+            <a href="https://www.youtube.com/@Musique-Facile" rel="noopener" target="_blank">Voir la chaîne</a>
+          </li>
+          {showNoel && (
+            <li id={`note-${noteNoel}`} data-noel>
+              Offre de Noël : {noel.price.display} au lieu de {packPrice.display} sur un Pack, du {noel.startsLabel} au
+              {noel.endsLabel} inclus (heure de Paris), avec le code envoyé par e-mail aux inscrits du calendrier de
+              l'Avent. Le code se saisit dans le panier. Sans code, le prix est de {packPrice.display}.
+            </li>
+          )}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Sur téléphone : le bouton suit -->
+    <div class="mcta" data-mcta>
+      <a href="#packs" class="mcta__btn" data-analytics="sticky-cta">Choisir mon Pack</a>
     </div>
+  </div>
 
-    <script is:inline>
-      (() => {
-        const selector = '[data-analytics]';
-        document.addEventListener('DOMContentLoaded', () => {
-          document.querySelectorAll(selector).forEach((element) => {
-            if (!(element instanceof HTMLAnchorElement)) return;
-            element.addEventListener('click', () => {
-              window.dataLayer = window.dataLayer || [];
-              window.dataLayer.push({
-                event: 'click_cta_course',
-                page_type: 'offer',
-                cta_label: element.getAttribute('data-analytics') || '',
-                cta_href: element.getAttribute('href') || ''
-              });
-            }, { passive: true });
-          });
-        });
-      })();
-    </script>
-
-    <FooterModern />
+  <FooterModern />
 </Layout>
 
+<script is:inline>
+  (() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-analytics]').forEach((element) => {
+        if (!(element instanceof HTMLAnchorElement)) return;
+        element.addEventListener(
+          'click',
+          () => {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'click_cta_course',
+              page_type: 'offer',
+              cta_label: element.getAttribute('data-analytics') || '',
+              cta_href: element.getAttribute('href') || '',
+            });
+          },
+          { passive: true },
+        );
+      });
+    });
+  })();
+</script>
+
+<script>
+  // Bouton mobile : visible une fois le premier écran passé, caché devant les Packs et le dernier appel.
+  const mcta = document.querySelector<HTMLElement>('[data-mcta]');
+  const hero = document.querySelector('.offre .hero');
+  const hide = [...document.querySelectorAll('#packs, .offre .final')];
+  if (mcta && hero && 'IntersectionObserver' in window) {
+    let pastHero = false;
+    const onHide = new Set<Element>();
+    const update = () => mcta.classList.toggle('is-visible', pastHero && onHide.size === 0);
+    new IntersectionObserver(
+      ([e]) => {
+        pastHero = !e.isIntersecting && e.boundingClientRect.bottom < 0;
+        update();
+      },
+      { threshold: 0 },
+    ).observe(hero);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? onHide.add(e.target) : onHide.delete(e.target)));
+        update();
+      },
+      { threshold: 0.05 },
+    );
+    hide.forEach((el) => io.observe(el));
+  }
+</script>
+
 <style>
-  /* Variables CSS */
-  :root {
-    --brand: #6C3FA0;
-    --brand-contrast: #ffffff;
-    --bg: #ffffff;
-    --bg-light: #f8fafc;
-    --text: #1a202c;
-    --text-muted: #718096;
-    --success: #48bb78;
-    --warning: #ed8936;
-    --error: #e53e3e;
-    --radius-sm: 4px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-full: 9999px;
-    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-    --transition: 250ms ease;
+  /* La page reste dans le système du site : polices, espacements et couleurs
+     viennent tous de design-tokens.css. Les deux bandeaux violets (hero et
+     dernier appel) utilisent des teintes de marque fixes, lisibles en clair
+     comme en sombre ; tout le reste suit les variables sémantiques. */
+  .offre {
+    --of-header: 80px;
+    --of-stage: var(--brand-800);
+    --of-on-stage: var(--brand-50);
+    --of-on-stage-soft: var(--brand-200);
+    --of-stage-line: var(--brand-600);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-body);
   }
 
-  /* Reset et base */
-  * {
-    box-sizing: border-box;
+  @media (max-width: 768px) {
+    .offre {
+      --of-header: 70px;
+    }
   }
 
-  body {
-    margin: 0;
-    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    line-height: 1.6;
-    color: var(--text);
+  .offre [id] {
+    scroll-margin-top: calc(var(--of-header) + var(--space-4));
   }
 
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
+  .offre h1,
+  .offre h2,
+  .offre h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    text-wrap: balance;
   }
 
-  /* Header simple */
-  .header-simple {
-    background: white;
-    border-bottom: 1px solid #e2e8f0;
-    padding: 1rem 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: var(--shadow);
+  .offre h2 {
+    font-size: var(--text-responsive-2xl);
+    line-height: var(--leading-tight);
+    margin: 0 0 var(--space-8);
+    max-width: 24ch;
   }
 
-  .header-simple .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .offre p {
+    text-wrap: pretty;
   }
 
-  .logo img {
-    height: 40px;
-    width: auto;
+  .offre a:not(.btn, .mcta__btn) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  .header-cta {
-    background: var(--brand);
-    color: white;
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--radius-md);
+  .offre sup {
+    line-height: 0;
+  }
+
+  .offre sup a:not(.btn) {
     text-decoration: none;
-    font-weight: 600;
-    transition: all var(--transition);
-    box-shadow: var(--shadow);
+    color: var(--theme-ink);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    padding: 0 var(--space-1);
   }
 
-  .header-cta:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  /* Hero */
-  .hero {
-    background: linear-gradient(135deg, var(--bg-light) 0%, #e6fffa 100%);
-    padding: 6rem 0 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-background {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  .hero-background img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.1;
-  }
-
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(108,63,160,0) 60%, rgba(108,63,160,0.08) 100%);
-    z-index: 1;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .hero-badges {
-    display: flex;
+  /* ---------- boutons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
+    gap: var(--space-2);
+    min-height: 48px;
+    padding: var(--space-3) var(--space-6);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    font-family: var(--font-heading);
+    font-weight: var(--font-semibold);
+    font-size: var(--text-base);
+    line-height: var(--leading-tight);
+    text-align: center;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
   }
 
-  .urgency-badge, .gift-badge {
-    background: var(--brand);
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-full);
-    font-size: 0.9rem;
-    font-weight: 600;
-    animation: pulse 2s infinite;
+  .btn--light {
+    background: var(--of-on-stage);
+    color: var(--of-stage);
   }
 
-  .gift-badge {
-    background: var(--warning);
+  .btn--light:hover {
+    background: var(--of-on-stage-soft);
   }
 
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
+  .btn--outline {
+    color: var(--of-on-stage);
+    border-color: var(--of-stage-line);
+  }
+
+  .btn--outline:hover {
+    border-color: var(--of-on-stage-soft);
+  }
+
+  .btn--theme {
+    background: var(--theme-surface);
+    color: var(--of-on-stage);
+  }
+
+  .btn--theme:hover {
+    background: var(--theme-deep);
+  }
+
+  .btn--wide {
+    width: 100%;
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid var(--brand-300);
+    outline-offset: 3px;
+  }
+
+  /* =========================================================
+     1. Hero
+     ========================================================= */
+  .hero {
+    padding: calc(var(--of-header) + var(--space-10)) 0 var(--space-16);
+    background: var(--of-stage);
+    color: var(--of-on-stage);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: var(--space-12);
+    align-items: center;
   }
 
   .hero h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    margin-bottom: 2rem;
-    color: var(--text);
-    line-height: 1.2;
-    font-weight: 700;
+    color: var(--of-on-stage);
+    font-size: var(--text-responsive-4xl);
+    line-height: 1.08;
+    margin: 0 0 var(--space-6);
+    max-width: 16ch;
   }
 
-  .price-hero {
-    margin-bottom: 2rem;
+  .hero__lead,
+  .hero__noel {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--of-on-stage-soft);
+    max-width: 58ch;
+    margin: 0 0 var(--space-5);
   }
 
-  .price-comparison {
+  .hero__noel {
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--brand-300);
+    color: var(--of-on-stage);
+  }
+
+  .hero__actions {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
     flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: var(--space-8) 0 var(--space-6);
   }
 
-  .old-price {
-    font-size: 1.5rem;
-    color: var(--text-muted);
-    text-decoration: line-through;
-    opacity: 0.8;
-  }
-
-  .arrow {
-    font-size: 2rem;
-    color: var(--brand);
-    font-weight: bold;
-  }
-
-  .new-price {
-    font-size: 3rem;
-    font-weight: 900;
-    color: var(--brand);
-    text-shadow: 0 2px 4px rgba(108, 63, 160, 0.3);
-  }
-
-  .savings-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: linear-gradient(135deg, var(--success), #38a169);
-    color: white;
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--radius-full);
-    font-weight: 600;
-    box-shadow: var(--shadow-lg);
-    animation: pulse 3s infinite;
-  }
-
-  .percentage {
-    background: rgba(255, 255, 255, 0.2);
-    padding: 0.25rem 0.5rem;
-    border-radius: var(--radius-sm);
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
-
-  .hero-subtitle {
-    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-    margin-bottom: 2rem;
-    color: var(--text-muted);
-  }
-
-  .hero-benefits {
+  .hero__proof {
     list-style: none;
-    padding: 0;
-    margin: 0 0 3rem;
-    display: grid;
-    gap: 1rem;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: left;
-  }
-
-  .hero-benefits li {
-    background: white;
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    font-weight: 500;
-    box-shadow: var(--shadow);
-    border-left: 4px solid var(--brand);
-  }
-
-  .cta-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: linear-gradient(135deg, var(--brand), #5a3488);
-    color: white;
-    padding: 1.25rem 2.5rem;
-    border-radius: var(--radius-md);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 1.2rem;
-    transition: all var(--transition);
-    box-shadow: var(--shadow-lg);
-    margin-bottom: 1.5rem;
-  }
-
-  .cta-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-xl);
-  }
-
-  .cta-arrow {
-    transition: transform var(--transition);
-  }
-
-  .cta-primary:hover .cta-arrow {
-    transform: translateY(3px);
-  }
-
-  .guarantee-text {
-    color: var(--success);
-    font-weight: 600;
     margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    font-size: var(--text-sm);
+    color: var(--of-on-stage-soft);
   }
 
-  /* Social Proof */
-  .social-proof {
-    background: white;
-    padding: 4rem 0;
-    text-align: center;
+  .hero__proof strong {
+    color: var(--of-on-stage);
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-variant-numeric: tabular-nums;
   }
 
-  .social-proof h2 {
-    font-size: 2rem;
-    margin-bottom: 3rem;
-    color: var(--text);
+  .hero__proof sup a:not(.btn) {
+    color: var(--of-on-stage);
   }
 
-  .social-stats {
+  /* L'étiquette : le prix, posé de travers comme sur un cadeau. */
+  .tag {
+    margin: 0;
+    justify-self: center;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-bottom: 3rem;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .stat-item {
-    background: var(--bg-light);
-    padding: 2rem 1rem;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
-    transition: transform var(--transition);
-  }
-
-  .stat-item:hover {
-    transform: translateY(-5px);
-  }
-
-  .stat-number {
-    font-size: 2.5rem;
-    font-weight: 900;
-    color: var(--brand);
-    margin-bottom: 0.5rem;
-  }
-
-  .stat-label {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-
-  .social-logos {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-  }
-
-  .social-logo {
-    color: var(--text-muted);
-    transition: color var(--transition);
-  }
-
-  .social-logo:hover {
-    color: var(--brand);
-  }
-
-  /* Parcours */
-  .parcours {
-    background: var(--bg-light);
-    padding: 6rem 0;
-  }
-
-  .parcours h2 {
+    justify-items: center;
     text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: var(--text);
+    gap: var(--space-1);
+    width: 100%;
+    max-width: 360px;
+    padding: var(--space-10) var(--space-6);
+    background: var(--of-on-stage);
+    color: var(--of-stage);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-2xl);
+    transform: rotate(-3deg);
   }
 
-  .section-subtitle {
-    text-align: center;
-    font-size: 1.2rem;
-    color: var(--text-muted);
-    margin-bottom: 3rem;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+  .tag__old {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-medium);
+    color: var(--brand-600);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    font-variant-numeric: tabular-nums;
   }
 
-  .tabs-nav {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 3rem;
-    background: white;
-    border-radius: var(--radius-lg);
-    padding: 0.5rem;
-    box-shadow: var(--shadow);
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-    overflow-x: auto;
-    gap: 0.5rem;
-  }
-
-  .tab-button {
-    background: none;
-    border: none;
-    padding: 1rem 1.5rem;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: all var(--transition);
-    color: var(--text-muted);
-    flex: 1;
-    min-width: 120px;
+  .tag__price {
+    font-family: var(--font-heading);
+    font-weight: var(--font-bold);
+    font-size: clamp(4.5rem, 9vw, 7rem);
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  .tab-button.active {
-    background: var(--brand);
-    color: white;
-    box-shadow: var(--shadow);
+  .tag__line {
+    font-family: var(--font-heading);
+    font-weight: var(--font-semibold);
+    font-size: var(--text-xl);
+    margin-top: var(--space-2);
   }
 
-  .tab-panel {
-    display: none;
+  .tag__small {
+    font-size: var(--text-sm);
+    color: var(--brand-700);
+    max-width: 26ch;
   }
 
-  .tab-panel.active {
-    display: block;
+  /* =========================================================
+     2. Les Packs
+     ========================================================= */
+  .packs,
+  .how,
+  .public,
+  .prof,
+  .faq {
+    padding: var(--space-16) 0;
   }
 
-  .pack-content {
-    background: white;
+  .how,
+  .prof {
+    background: var(--bg-alt);
+  }
+
+  .code {
+    margin: 0 0 var(--space-10);
+    padding: var(--space-6);
+    background: var(--theme-soft);
+    border: 1px solid var(--theme-line);
     border-radius: var(--radius-lg);
-    padding: 3rem;
-    box-shadow: var(--shadow-lg);
-    max-width: 800px;
-    margin: 0 auto;
   }
 
-  .pack-header {
-    text-align: center;
-    margin-bottom: 3rem;
+  .code h3 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-xl);
   }
 
-  .pack-header h3 {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-    color: var(--text);
-  }
-
-  .pack-header p {
-    color: var(--text-muted);
-    font-size: 1.1rem;
-  }
-
-  .pack-items {
+  .code__steps {
+    margin: 0 0 var(--space-4);
+    padding-left: var(--space-5);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-bottom: 3rem;
+    gap: var(--space-2);
+    line-height: var(--leading-normal);
   }
 
-  .pack-item {
-    background: var(--bg-light);
-    padding: 2rem;
-    border-radius: var(--radius-lg);
-    text-align: center;
-    position: relative;
-    transition: transform var(--transition);
-    border: 2px solid transparent;
+  .code__steps li::marker {
+    font-family: var(--font-heading);
+    font-weight: var(--font-bold);
+    color: var(--theme-ink);
   }
 
-  .pack-item:hover {
-    transform: translateY(-5px);
-    border-color: var(--brand);
-  }
-
-  .pack-item.featured {
-    background: linear-gradient(135deg, var(--brand), #5a3488);
-    color: white;
-    transform: scale(1.05);
-  }
-
-  .pack-item.featured .value-badge {
-    background: white;
-    color: var(--brand);
-  }
-
-  .pack-item h4 {
-    margin-bottom: 1rem;
-    font-size: 1.2rem;
-  }
-
-  .pack-item p {
-    margin-bottom: 1.5rem;
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
-
-  .value-badge {
-    background: var(--brand);
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-full);
-    font-size: 1rem;
-    font-weight: 700;
-  }
-
-  .total-value {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    background: linear-gradient(135deg, #f0fff4, #e6fffa);
-    padding: 2rem;
-    border-radius: var(--radius-lg);
-    border: 2px solid var(--success);
-    font-size: 1.5rem;
-    font-weight: 700;
-  }
-
-  .total-price {
-    color: var(--text-muted);
-    text-decoration: line-through;
-  }
-
-  .promo-price {
-    color: var(--brand);
-    font-size: 2rem;
-  }
-
-  /* Bonus */
-  .bonus {
-    background: white;
-    padding: 6rem 0;
-  }
-
-  .bonus-header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-
-  .bonus-header h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: var(--text);
-  }
-
-  .bonus-subtitle {
-    font-size: 1.2rem;
-    color: var(--text-muted);
+  .code__terms {
     margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
   }
 
-  .bonus-grid {
+  .packs__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 3rem;
-    margin-bottom: 4rem;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
+    gap: var(--space-6);
+    margin-bottom: var(--space-10);
   }
 
-  .bonus-card {
-    background: var(--bg-light);
-    border-radius: var(--radius-lg);
+  .pack {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border-radius: var(--radius-xl);
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-top: 4px solid var(--theme-current);
     overflow: hidden;
-    box-shadow: var(--shadow-lg);
-    transition: transform var(--transition);
-    border: 2px solid transparent;
   }
 
-  .bonus-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-xl);
-    border-color: var(--brand);
-  }
-
-  .bonus-image {
+  .pack__shot {
     position: relative;
-    height: 250px;
-    overflow: hidden;
+    margin: 0;
+    aspect-ratio: 16 / 8;
+    background: var(--surface-dark);
   }
 
-  .bonus-image img {
+  .pack__shot img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
 
-  .bonus-badge {
+  .pack__shot figcaption {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: var(--success);
-    color: white;
-    padding: 0.5rem 1rem;
+    left: var(--space-4);
+    top: var(--space-4);
+    padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-full);
-    font-weight: 700;
-    font-size: 0.9rem;
-    box-shadow: var(--shadow);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
   }
 
-  .bonus-content {
-    padding: 2rem;
-  }
-
-  .bonus-content h3 {
-    margin-bottom: 1rem;
-    color: var(--text);
-    font-size: 1.5rem;
-  }
-
-  .bonus-content p {
-    color: var(--text-muted);
-    margin-bottom: 2rem;
-    line-height: 1.6;
-    font-size: 1.1rem;
-  }
-
-  .bonus-features {
+  .pack__body {
     display: grid;
-    gap: 1rem;
-    margin-bottom: 2rem;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-6);
   }
 
-  .feature {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    background: white;
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow);
-  }
-
-  .feature-icon {
-    font-size: 1.5rem;
-  }
-
-  .feature-text {
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  .bonus-value {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: white;
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow);
-  }
-
-  .value-text {
-    color: var(--text-muted);
-    text-decoration: line-through;
-  }
-
-  .free-text {
-    background: var(--success);
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-full);
-    font-weight: 700;
-  }
-
-  .delivery-info {
-    max-width: 700px;
-    margin: 0 auto;
-  }
-
-  .delivery-card {
-    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
-    border: 2px solid #0ea5e9;
-    border-radius: var(--radius-lg);
-    padding: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    text-align: left;
-  }
-
-  .delivery-icon {
-    font-size: 3rem;
-    flex-shrink: 0;
-  }
-
-  .delivery-text h4 {
-    margin: 0 0 1rem;
-    color: var(--text);
-    font-size: 1.3rem;
-  }
-
-  .delivery-text p {
-    margin: 0 0 0.5rem;
-    color: var(--text);
-  }
-
-  .delivery-note {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    font-style: italic;
-  }
-
-  /* Acheter */
-  .acheter {
-    background: var(--bg-light);
-    padding: 6rem 0;
-  }
-
-  .offer-content {
-    text-align: center;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .offer-header h2 {
-    font-size: 2.5rem;
-    margin-bottom: 3rem;
-    color: var(--text);
-  }
-
-  .mega-savings {
-    background: white;
-    padding: 3rem;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-xl);
-    margin-bottom: 4rem;
-    border: 3px solid var(--brand);
-  }
-
-  .savings-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .before-price {
-    font-size: 2rem;
-    color: var(--text);
-    text-decoration: line-through;
-    opacity: 0.7;
-  }
-
-  .savings-arrow {
-    font-size: 3rem;
-    color: var(--brand);
-    font-weight: bold;
-  }
-
-  .after-price {
-    font-size: 4rem;
-    font-weight: 900;
-    color: var(--brand);
-    text-shadow: 0 2px 4px rgba(108, 63, 160, 0.3);
-  }
-
-  .savings-highlight {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    background: linear-gradient(135deg, var(--success), #38a169);
-    color: white;
-    padding: 1.5rem 2rem;
-    border-radius: var(--radius-full);
-    font-size: 1.3rem;
-    font-weight: 700;
-    box-shadow: var(--shadow-lg);
-    animation: pulse 3s infinite;
-  }
-
-  .savings-percent {
-    background: rgba(255, 255, 255, 0.2);
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-full);
-    font-size: 1.1rem;
-  }
-
-  .cta-buttons {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-    margin-bottom: 3rem;
-  }
-
-  .cta-pack {
-    background: white;
-    border: 3px solid var(--brand);
-    border-radius: var(--radius-lg);
-    padding: 2rem;
-    text-decoration: none;
-    color: inherit;
-    transition: all var(--transition);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .cta-pack:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-xl);
-    background: var(--brand);
-    color: white;
-  }
-
-  .cta-content {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .cta-icon {
-    font-size: 3rem;
-    flex-shrink: 0;
-  }
-
-  .cta-text {
-    flex: 1;
-    text-align: left;
-  }
-
-  .cta-title {
-    display: block;
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-  }
-
-  .cta-subtitle {
-    display: block;
-    font-size: 1rem;
-    opacity: 0.8;
-  }
-
-  .cta-price {
-    font-size: 2rem;
-    font-weight: 900;
-    color: var(--brand);
-  }
-
-  .cta-pack:hover .cta-price {
-    color: white;
-  }
-
-  .value-points {
-    list-style: none;
-    padding: 0;
-    margin: 3rem 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1rem;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .value-points li {
-    background: white;
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    font-weight: 500;
-    box-shadow: var(--shadow);
-    text-align: left;
-  }
-
-  .guarantee-section {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    background: linear-gradient(135deg, #f0fff4, #e6fffa);
-    padding: 2rem;
-    border-radius: var(--radius-lg);
-    border: 2px solid var(--success);
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .guarantee-icon {
-    font-size: 3rem;
-    flex-shrink: 0;
-  }
-
-  .guarantee-section h4 {
-    margin: 0 0 0.5rem;
-    color: var(--text);
-    font-size: 1.3rem;
-  }
-
-  .guarantee-section p {
+  .pack h3 {
     margin: 0;
-    color: var(--text);
+    font-size: var(--text-2xl);
   }
 
-  /* Témoignages */
-  .temoignages {
-    background: white;
-    padding: 6rem 0;
+  .pack__who {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
   }
 
-  .temoignages h2 {
-    text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: var(--text);
+  .pack__list {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border-default);
   }
 
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-
-  .testimonial-card {
-    background: var(--bg-light);
-    padding: 2rem;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
-    transition: transform var(--transition);
-  }
-
-  .testimonial-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .testimonial-header {
+  .pack__list li {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border-default);
+    font-weight: var(--font-medium);
   }
 
-  .stars {
+  .pack__each {
+    font-weight: var(--font-normal);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pack__note,
+  .pack__terms {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .pack__price {
+    margin: var(--space-2) 0 0;
     display: flex;
-    gap: 0.25rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
   }
 
-  .star {
-    font-size: 1.2rem;
+  .pack__price strong {
+    font-family: var(--font-heading);
+    font-size: var(--text-4xl);
+    line-height: 1;
+    font-weight: var(--font-bold);
+    font-variant-numeric: tabular-nums;
   }
 
-  .instrument-tag {
-    background: var(--brand);
-    color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--radius-full);
-    font-size: 0.8rem;
-    font-weight: 600;
+  .pack__price span {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
   }
 
-  .testimonial-text {
-    font-style: italic;
-    margin-bottom: 1rem;
-    line-height: 1.6;
-    color: var(--text);
+  .pack__price span[data-noel] {
+    color: var(--theme-ink);
+    font-weight: var(--font-semibold);
   }
 
-  .testimonial-author {
-    font-weight: 600;
-    color: var(--brand);
-  }
-
-  /* Instructeur */
-  .instructeur {
-    background: var(--bg-light);
-    padding: 6rem 0;
-  }
-
-  .instructor-content {
+  .assure {
+    list-style: none;
+    margin: 0 0 var(--space-6);
+    padding: 0;
     display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 4rem;
-    align-items: center;
-    max-width: 1000px;
-    margin: 0 auto;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
   }
 
-  .instructor-image img {
+  .assure li {
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--border-default);
+    font-family: var(--font-heading);
+    font-weight: var(--font-semibold);
+    background: var(--bg-card);
+  }
+
+  .assure li:last-child {
+    border-bottom: 0;
+  }
+
+  .guarantee {
+    max-width: 70ch;
+    margin: 0;
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+  }
+
+  .guarantee strong {
+    color: var(--text-primary);
+  }
+
+  /* =========================================================
+     3. Comment ça se passe
+     ========================================================= */
+  .how__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .how__list li {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .how__n {
+    font-family: var(--font-heading);
+    font-weight: var(--font-bold);
+    font-size: var(--text-5xl);
+    line-height: 1;
+    color: var(--theme-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .how h3 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+
+  .how p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* =========================================================
+     4. Les avis
+     ========================================================= */
+  .public__rating {
+    margin: 0 0 var(--space-8);
+    color: var(--text-secondary);
+  }
+
+  .public__rating strong {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .quotes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .quote blockquote {
+    margin: 0;
+    height: 100%;
+    padding: var(--space-5);
+    border: 1px solid var(--border-default);
+    border-left: 3px solid var(--theme-current);
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+  }
+
+  .quote p {
+    margin: 0 0 var(--space-3);
+    line-height: var(--leading-relaxed);
+  }
+
+  .quote footer {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .quote footer strong {
+    color: var(--text-secondary);
+  }
+
+  .quote footer a {
+    display: block;
+    margin-top: var(--space-1);
+  }
+
+  /* =========================================================
+     5. Le prof
+     ========================================================= */
+  .prof__grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .prof__visual {
+    margin: 0 auto;
+    max-width: 380px;
+    width: 100%;
+  }
+
+  .prof__visual img {
+    display: block;
     width: 100%;
     height: auto;
-    border-radius: 50%;
-    box-shadow: var(--shadow-xl);
+    border-radius: var(--radius-xl);
   }
 
-  .instructor-text h2 {
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
-    color: var(--text);
+  .prof p {
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin: 0 0 var(--space-4);
+    max-width: 60ch;
   }
 
-  .instructor-text p {
-    color: var(--text-muted);
-    margin-bottom: 2rem;
-    font-size: 1.1rem;
-    line-height: 1.7;
-  }
-
-  .instructor-quote {
-    background: white;
-    padding: 2rem;
-    border-radius: var(--radius-lg);
-    border-left: 4px solid var(--brand);
-    font-style: italic;
-    margin-bottom: 2rem;
-    box-shadow: var(--shadow);
-  }
-
-  .instructor-credentials {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
-
-  .credential {
+  .prof__creds {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-6) 0;
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: white;
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow);
-    font-weight: 500;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 
-  .credential-icon {
-    font-size: 1.5rem;
+  .prof__creds li {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    background: var(--bg-card);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
   }
 
-  /* FAQ */
-  .faq {
-    background: white;
-    padding: 6rem 0;
-  }
-
-  .faq h2 {
-    text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: var(--text);
-  }
-
-  .faq-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-
-  .faq-item {
-    background: var(--bg-light);
-    padding: 2rem;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
-    transition: transform var(--transition);
-  }
-
-  .faq-item:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .faq-item h3 {
-    margin-bottom: 1rem;
-    color: var(--brand);
-    font-size: 1.2rem;
-    font-weight: 600;
-  }
-
-  .faq-item p {
-    color: var(--text);
+  .prof .prof__links {
     margin: 0;
-    line-height: 1.6;
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
   }
 
-  /* Final CTA */
-  .final-cta {
-    background: linear-gradient(135deg, var(--brand), #5a3488);
-    color: white;
-    padding: 6rem 0;
-    text-align: center;
+  /* =========================================================
+     6. FAQ
+     ========================================================= */
+  .faq__head {
+    max-width: 640px;
+    margin-bottom: var(--space-8);
   }
 
-  .final-content h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: white;
+  .faq__head h2 {
+    margin-bottom: var(--space-3);
   }
 
-  .final-content p {
-    font-size: 1.2rem;
-    margin-bottom: 3rem;
-    opacity: 0.9;
-  }
-
-  .final-cta-buttons {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-bottom: 2rem;
-    max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .final-cta-btn {
-    background: white;
-    color: var(--brand);
-    padding: 1.5rem 2rem;
-    border-radius: var(--radius-lg);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 1.1rem;
-    transition: all var(--transition);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .final-cta-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-xl);
-  }
-
-  .final-guarantee {
-    font-size: 1.1rem;
-    font-weight: 600;
-    opacity: 0.9;
+  .faq__head p {
     margin: 0;
+    color: var(--text-secondary);
   }
 
-  /* Bandeau sticky */
-  .sticky-banner {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: white;
-    border-top: 2px solid var(--brand);
-    padding: 1rem;
-    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
-    z-index: 50;
+  .faq__list {
+    max-width: 800px;
+    border-bottom: 1px solid var(--border-default);
   }
 
-  .sticky-content {
+  .faq__item {
+    border-top: 1px solid var(--border-default);
+  }
+
+  .faq__item summary {
+    list-style: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
+    gap: var(--space-4);
+    padding: var(--space-5) 0;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: var(--font-semibold);
+    font-size: var(--text-lg);
+    color: var(--text-primary);
   }
 
-  .sticky-text {
-    font-weight: 600;
-    color: var(--text);
-    font-size: 1.1rem;
+  .faq__item summary::-webkit-details-marker {
+    display: none;
   }
 
-  .sticky-buttons {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+  .faq__item summary svg {
+    flex-shrink: 0;
+    color: var(--text-muted);
   }
 
-  .sticky-btn {
-    background: var(--brand);
-    color: white;
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--radius-md);
-    text-decoration: none;
-    font-weight: 600;
-    transition: transform var(--transition);
-    box-shadow: var(--shadow);
-    min-width: 70px;
-    text-align: center;
+  .faq__item[open] summary svg {
+    transform: rotate(45deg);
   }
 
-  .sticky-btn:hover {
-    transform: translateY(-2px);
+  .faq__item summary:focus-visible {
+    outline: 3px solid var(--brand-300);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
   }
 
-  .sticky-btn.piano {
-    background: #8b5cf6;
+  .faq__item p {
+    margin: 0 0 var(--space-6);
+    max-width: 62ch;
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
   }
 
-  /* Responsive */
-  @media (max-width: 768px) {
-    .hero {
-      padding: 4rem 0 2rem;
-    }
-
-    .hero h1 {
-      font-size: 2.5rem;
-    }
-
-    .price-comparison {
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .hero-benefits {
-      text-align: center;
-    }
-
-    .social-stats {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .tabs-nav {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .tab-button {
-      min-width: 100px;
-      padding: 0.75rem 1rem;
-      font-size: 0.9rem;
-    }
-
-    .pack-items {
-      grid-template-columns: 1fr;
-    }
-
-    .total-value {
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .bonus-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .delivery-card {
-      flex-direction: column;
-      text-align: center;
-    }
-
-    .cta-buttons {
-      grid-template-columns: 1fr;
-    }
-
-    .cta-content {
-      flex-direction: column;
-      text-align: center;
-      gap: 1rem;
-    }
-
-    .value-points {
-      grid-template-columns: 1fr;
-    }
-
-    .testimonials-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .instructor-content {
-      grid-template-columns: 1fr;
-      text-align: center;
-    }
-
-    .instructor-credentials {
-      grid-template-columns: 1fr;
-    }
-
-    .faq-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .final-cta-buttons {
-      grid-template-columns: 1fr;
-    }
-
-    .sticky-content {
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .sticky-buttons {
-      width: 100%;
-      justify-content: center;
-    }
-
-    .sticky-btn {
-      flex: 1;
-    }
-
-    /* Ajouter padding bottom pour le sticky banner */
-    main {
-      padding-bottom: 120px;
-    }
+  /* =========================================================
+     7. Dernier appel
+     ========================================================= */
+  .final {
+    padding: var(--space-20) 0;
+    background: var(--of-stage);
+    color: var(--of-on-stage);
   }
 
-  @media (max-width: 480px) {
-    .hero-badges {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .mega-savings {
-      padding: 2rem;
-    }
-
-    .before-price, .after-price {
-      font-size: 1.5rem;
-    }
-
-    .after-price {
-      font-size: 2.5rem;
-    }
+  .final__grid {
+    display: grid;
+    gap: var(--space-12);
+    align-items: center;
   }
 
-  /* Utilities */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
+  .final h2 {
+    color: var(--of-on-stage);
+    font-size: var(--text-responsive-3xl);
+    max-width: 18ch;
+  }
+
+  .final__btns {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 420px;
+  }
+
+  .btn--final {
+    background: var(--of-on-stage);
+    color: var(--of-stage);
+    justify-content: space-between;
+    border-left: 6px solid var(--theme-current);
+  }
+
+  .btn--final:hover {
+    background: var(--of-on-stage-soft);
+  }
+
+  .final__terms {
+    margin: var(--space-5) 0 0;
+    max-width: 52ch;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--of-on-stage-soft);
+  }
+
+  .cal {
+    list-style: none;
+    margin: 0;
     padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    display: grid;
+  }
+
+  .cal li {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--of-stage-line);
+  }
+
+  .cal__k {
+    font-family: var(--font-heading);
+    font-weight: var(--font-bold);
+    font-size: var(--text-xl);
+  }
+
+  .cal li > span:not(.cal__k) {
+    color: var(--of-on-stage-soft);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* =========================================================
+     8. Notes
+     ========================================================= */
+  .notes {
+    padding: var(--space-10) 0 calc(var(--space-10) + 80px);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .notes ol {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+    max-width: 80ch;
+    line-height: var(--leading-normal);
+  }
+
+  .notes li:target {
+    color: var(--text-primary);
+  }
+
+  /* ---------- bouton mobile ---------- */
+  .mcta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-default);
+    transform: translateY(110%);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .mcta.is-visible {
+    transform: translateY(0);
+  }
+
+  .mcta__btn {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--brand-500);
+    color: var(--of-on-stage);
+    font-family: var(--font-heading);
+    font-weight: var(--font-semibold);
+    text-decoration: none;
+  }
+
+  /* =========================================================
+     Grand écran
+     ========================================================= */
+  @media (min-width: 900px) {
+    .hero__grid {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--space-16);
+    }
+
+    .packs__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .assure {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .assure li {
+      border-bottom: 0;
+      border-right: 1px solid var(--border-default);
+    }
+
+    .assure li:last-child {
+      border-right: 0;
+    }
+
+    .how__list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-10);
+    }
+
+    .quotes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .prof__grid {
+      grid-template-columns: 4fr 8fr;
+      gap: var(--space-16);
+    }
+
+    .final__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+    }
+
+    .mcta {
+      display: none;
+    }
+
+    .notes {
+      padding-bottom: var(--space-10);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .mcta {
+      transition: none;
+    }
   }
 </style>
-
-<script>
-  // Tabs functionality
-  document.addEventListener('DOMContentLoaded', () => {
-    const tabButtons = document.querySelectorAll('.tab-button');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    
-    tabButtons.forEach((button, index) => {
-      button.addEventListener('click', () => {
-        // Remove active from all
-        tabButtons.forEach(btn => {
-          btn.classList.remove('active');
-          btn.setAttribute('aria-selected', 'false');
-        });
-        tabPanels.forEach(panel => panel.classList.remove('active'));
-        
-        // Add active to clicked
-        button.classList.add('active');
-        button.setAttribute('aria-selected', 'true');
-        tabPanels[index].classList.add('active');
-      });
-    });
-    
-    // Keyboard navigation
-    tabButtons.forEach((button, index) => {
-      button.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-          e.preventDefault();
-          const nextIndex = e.key === 'ArrowLeft' 
-            ? (index - 1 + tabButtons.length) % tabButtons.length
-            : (index + 1) % tabButtons.length;
-          tabButtons[nextIndex].click();
-          tabButtons[nextIndex].focus();
-        }
-      });
-    });
-    
-    // Prefetch purchase links on scroll
-    let prefetched = false;
-    window.addEventListener('scroll', () => {
-      if (!prefetched && window.scrollY > 500) {
-        const links = [
-          'https://ecole.musique-facile.fr/pack-guitare-cadeau',
-          'https://ecole.musique-facile.fr/pack-ukulele',
-          'https://ecole.musique-facile.fr/pack-piano-debutant-cadeau',
-          'https://ecole.musique-facile.fr/pack-avance-piano-cadeau'
-        ];
-        
-        links.forEach(href => {
-          const link = document.createElement('link');
-          link.rel = 'prefetch';
-          link.href = href;
-          document.head.appendChild(link);
-        });
-        
-        prefetched = true;
-      }
-    });
-  });
-</script>
