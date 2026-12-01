@@ -122,6 +122,7 @@ export const GET: APIRoute = async () => {
     staticEntry('/plan-du-site/', 'monthly', '0.4'),
     staticEntry('/liens/', 'monthly', '0.6'),
     staticEntry('/stage2026/', 'monthly', '0.7'),
+    staticEntry('/calendrier-de-l-avent/', 'daily', '0.8'),
   ];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

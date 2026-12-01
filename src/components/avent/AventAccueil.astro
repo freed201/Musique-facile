@@ -1,0 +1,188 @@
+---
+/**
+ * AventAccueil.astro — « La case du jour », bandeau compact sous le hero de l'accueil.
+ *
+ * L'accueil est statique : le HTML ci-dessous est figé au build (repli correct
+ * sans JavaScript), puis le script recalcule la case du jour à l'heure du
+ * visiteur. Aucune vidéo n'est lue ici : le bandeau mène à la case, sur la
+ * page du calendrier.
+ *
+ * Il disparaît seul à partir du 26 décembre (blocAccueilVisible) et n'est pas
+ * rendu du tout si le site est construit une autre année que celle du calendrier.
+ *
+ * Seuls le numéro du jour et la présence d'une vidéo sont transmis au script :
+ * ni identifiant YouTube ni titre d'une case à venir ne sont écrits dans la page.
+ */
+import { ANNEE_AVENT, CASES_AVENT_2026 } from '../../data/avent-2026';
+import { blocAccueilVisible, caseDuJour } from '../../utils/avent';
+
+const build = new Date();
+const rendre = build.getUTCFullYear() === ANNEE_AVENT;
+const visibleAuBuild = blocAccueilVisible(build);
+const duJour = caseDuJour(CASES_AVENT_2026, build);
+
+const URL_CALENDRIER = '/calendrier-de-l-avent/';
+const numero = duJour?.case.jour ?? null;
+const ouverte = duJour?.etat === 'ouverte';
+
+// « x » remplace l'identifiant : etatCase() n'a besoin que de sa présence.
+const casesPubliques = CASES_AVENT_2026.map((c) => ({
+  jour: c.jour,
+  ...(c.youtubeId ? { youtubeId: 'x' } : {}),
+}));
+---
+
+{rendre && (
+  <aside
+    class="avent-accueil"
+    aria-label="Calendrier de l'Avent"
+    hidden={!visibleAuBuild}
+    data-avent-accueil
+    data-cases={JSON.stringify(casesPubliques)}
+  >
+    <a class="avent-accueil__lien" href={numero ? `${URL_CALENDRIER}#jour-${numero}` : URL_CALENDRIER} data-avent-lien>
+      <span class="avent-accueil__porte" aria-hidden="true" data-avent-numero>{numero ?? 24}</span>
+      <span class="avent-accueil__texte">
+        <strong data-avent-titre>
+          {ouverte ? `Calendrier de l'Avent : la case ${numero} est ouverte` : "Calendrier de l'Avent"}
+        </strong>
+        <span data-avent-detail>Une courte vidéo chaque matin à 7&nbsp;h&nbsp;30, jusqu'au 24 décembre.</span>
+      </span>
+      <svg class="avent-accueil__fleche" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </aside>
+)}
+
+<style>
+  .avent-accueil {
+    background: var(--brand-900);
+    border-bottom: 1px solid var(--brand-700);
+  }
+
+  .avent-accueil[hidden] {
+    display: none;
+  }
+
+  .avent-accueil__lien {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 1200px;
+    min-height: 4rem;
+    margin: 0 auto;
+    padding: var(--space-3) var(--space-4);
+    color: var(--gray-50);
+    text-decoration: none;
+  }
+
+  .avent-accueil__lien:focus-visible {
+    outline: 3px solid var(--ukulele-300);
+    outline-offset: -3px;
+  }
+
+  .avent-accueil__porte {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 3rem;
+    border: 1px solid var(--ukulele-300);
+    border-radius: var(--radius-xs);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    line-height: var(--leading-none);
+    font-variant-numeric: tabular-nums;
+    color: var(--ukulele-300);
+  }
+
+  .avent-accueil__texte {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .avent-accueil__texte strong {
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+  }
+
+  .avent-accueil__texte span {
+    color: var(--brand-100);
+  }
+
+  .avent-accueil__fleche {
+    flex: none;
+    margin-left: auto;
+    color: var(--ukulele-300);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .avent-accueil__lien:hover .avent-accueil__fleche {
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 640px) {
+    .avent-accueil__lien {
+      padding-inline: var(--space-6);
+    }
+
+    .avent-accueil__texte {
+      grid-template-columns: auto auto;
+      align-items: baseline;
+      justify-content: start;
+      gap: var(--space-4);
+    }
+  }
+</style>
+
+<script>
+  import type { CaseAvent } from '../../data/avent-2026';
+  import { blocAccueilVisible, caseDuJour } from '../../utils/avent';
+
+  const bloc = document.querySelector<HTMLElement>('[data-avent-accueil]');
+
+  if (bloc) {
+    const now = new Date();
+
+    if (!blocAccueilVisible(now)) {
+      bloc.hidden = true;
+    } else {
+      const cases = JSON.parse(bloc.dataset.cases ?? '[]') as CaseAvent[];
+      const duJour = caseDuJour(cases, now);
+      const lien = bloc.querySelector<HTMLAnchorElement>('[data-avent-lien]');
+      const numero = bloc.querySelector<HTMLElement>('[data-avent-numero]');
+      const titre = bloc.querySelector<HTMLElement>('[data-avent-titre]');
+      const detail = bloc.querySelector<HTMLElement>('[data-avent-detail]');
+
+      if (duJour && lien && numero && titre && detail) {
+        const jour = duJour.case.jour;
+        // Paris est à UTC+1 tout le mois de décembre.
+        const jourParis = new Date(now.getTime() + 3_600_000).getUTCDate();
+
+        numero.textContent = String(jour);
+        lien.href = `/calendrier-de-l-avent/#jour-${jour}`;
+
+        if (duJour.etat === 'ouverte') {
+          titre.textContent =
+            jour === jourParis
+              ? 'La case du jour est ouverte'
+              : `Calendrier de l'Avent : la case ${jour} est ouverte`;
+          detail.textContent =
+            jour === jourParis
+              ? "La vidéo de ce matin vous attend dans le calendrier de l'Avent."
+              : "Une courte vidéo chaque matin à 7\u00a0h\u00a030, jusqu'au 24 décembre.";
+        } else {
+          titre.textContent = `Calendrier de l'Avent : case ${jour}`;
+          detail.textContent = 'Rendez-vous à 7\u00a0h\u00a030 pour la vidéo du jour.';
+        }
+      }
+      bloc.hidden = false;
+    }
+  }
+</script>

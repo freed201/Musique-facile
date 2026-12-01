@@ -1,0 +1,133 @@
+---
+/**
+ * AventOffre.astro — encart de l'offre de Noël.
+ *
+ * Affiché seulement par les cases 6, 12, 18 et 24 une fois ouvertes, et
+ * seulement jusqu'à la fin de l'offre (la page appelante le vérifie).
+ * Le code n'apparaît jamais ici : il part dans l'email de bienvenue.
+ * Ni compteur ni rareté : une date de fin, tenue.
+ */
+import { ANNEE_AVENT, OFFRE_NOEL } from '../../data/avent-2026';
+
+interface Props {
+  /** « nuit » : posé sur le bandeau violet foncé du haut de page. */
+  variante?: 'clair' | 'nuit';
+}
+
+const { variante = 'clair' } = Astro.props;
+---
+
+<aside class:list={['av-offre', `av-offre--${variante}`]} aria-label="Offre de Noël">
+  <p class="av-offre__titre">L'offre de Noël du calendrier</p>
+  <p class="av-offre__prix">
+    Le Pack Musique Facile à <strong>{OFFRE_NOEL.prix}&nbsp;€</strong> au lieu de <s>{OFFRE_NOEL.prixBarre}&nbsp;€</s>
+  </p>
+  <p class="av-offre__texte">
+    Le code de réduction est réservé aux inscrits du calendrier : il arrive dans l'email de bienvenue.
+    Offre valable jusqu'au {OFFRE_NOEL.finLibelle} {ANNEE_AVENT} inclus. Paiement unique, accès à vie, garantie 15&nbsp;jours remboursé.
+  </p>
+  <p class="av-offre__liens">
+    <a class="av-offre__bouton" href="#inscription">Recevoir le code par email</a>
+    <a class="av-offre__lien" href={OFFRE_NOEL.href}>Voir ce que contient le Pack</a>
+  </p>
+</aside>
+
+<style>
+  .av-offre {
+    padding: var(--space-5);
+    border: 1px solid var(--theme-line);
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    color: var(--text-primary);
+  }
+
+  .av-offre--nuit {
+    border-color: var(--ukulele-300);
+    background: var(--brand-950);
+    color: var(--gray-50);
+  }
+
+  .av-offre__titre {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--theme-ink);
+  }
+
+  .av-offre--nuit .av-offre__titre {
+    color: var(--ukulele-300);
+  }
+
+  .av-offre__prix {
+    margin: var(--space-1) 0 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-snug);
+    text-wrap: balance;
+  }
+
+  .av-offre__prix strong {
+    font-weight: var(--font-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .av-offre__prix s {
+    font-weight: var(--font-normal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .av-offre__texte {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    text-wrap: pretty;
+  }
+
+  .av-offre__liens {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    margin: var(--space-4) 0 0;
+  }
+
+  .av-offre__bouton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-full);
+    background: var(--theme-surface);
+    color: var(--gray-50);
+    font-weight: var(--font-semibold);
+    text-decoration: none;
+  }
+
+  .av-offre__bouton:hover {
+    background: var(--theme-deep);
+  }
+
+  .av-offre--nuit .av-offre__bouton {
+    background: var(--ukulele-300);
+    color: var(--brand-950);
+  }
+
+  .av-offre--nuit .av-offre__bouton:hover {
+    background: var(--ukulele-200);
+  }
+
+  .av-offre__lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .av-offre--nuit :focus-visible {
+    outline-color: var(--ukulele-300);
+  }
+</style>

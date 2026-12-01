@@ -20,6 +20,7 @@ import { ratingValue, bestRating, reviews, ratingSummary, reviewsSource } from '
 
 // Composants modernises
 import HeroModern from '../components/HeroModern.astro';
+import AventAccueil from '../components/avent/AventAccueil.astro';
 import PainPoints from '../components/PainPoints.astro';
 import CoursGrid from '../components/CoursGrid.astro';
 import MethodRoadmap from '../components/MethodRoadmap.astro';
@@ -213,6 +214,9 @@ const faqSchema = {
     ctaText="Je commence maintenant"
     ctaUrl="/cours/"
   />
+
+  <!-- Calendrier de l'Avent : « La case du jour » (disparaît seul le 26 décembre) -->
+  <AventAccueil />
 
   <!-- Authority Bar — Social proof GEO -->
   <AuthorityBar />
