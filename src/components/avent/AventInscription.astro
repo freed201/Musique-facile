@@ -1,0 +1,146 @@
+---
+/**
+ * AventInscription.astro : inscription au récapitulatif du calendrier.
+ *
+ * POST JSON vers /api/avent-inscription : { prenom?, email, consent: true }
+ * → { ok: true } ou { error } (400 / 429 / 5xx).
+ * États gérés sur place (envoi, succès, erreur), sans alert().
+ * Le code de Noël n'est jamais affiché ici : il part dans l'email de bienvenue.
+ * Styles : src/styles/avent-calendrier.css.
+ */
+---
+
+<section class="av-surface av-inscription" id="inscription" tabindex="-1" aria-labelledby="av-inscription-titre" data-av-inscription>
+  <h2 id="av-inscription-titre">Recevez le récapitulatif le mercredi et le dimanche</h2>
+  <p class="av-inscription__intro">
+    Deux emails par semaine jusqu’à Noël, avec les vidéos des jours passés.
+    Pratique si vous n’ouvrez pas le calendrier tous les matins.
+  </p>
+
+  <form class="av-form" novalidate>
+    <div class="av-form__champs">
+      <div class="av-form__champ">
+        <label for="av-prenom">Prénom (facultatif)</label>
+        <input type="text" id="av-prenom" name="prenom" autocomplete="given-name" maxlength="80" />
+      </div>
+      <div class="av-form__champ">
+        <label for="av-email">Email</label>
+        <input
+          type="email"
+          id="av-email"
+          name="email"
+          autocomplete="email"
+          inputmode="email"
+          required
+          aria-describedby="av-form-erreur"
+        />
+      </div>
+    </div>
+
+    <label class="av-form__accord" for="av-accord">
+      <input type="checkbox" id="av-accord" name="consent" required />
+      <span>
+        J’accepte de recevoir les emails du calendrier de l’Avent de Musique Facile
+        (récapitulatifs et offre de Noël). Désinscription en un clic dans chaque email.
+      </span>
+    </label>
+    <a class="av-form__confidentialite" href="/politique-confidentialite/">Politique de confidentialité</a>
+
+    <p class="av-form__erreur" id="av-form-erreur" role="alert" data-av-erreur hidden></p>
+
+    <div>
+      <button type="submit" class="av-btn" data-libelle="Recevoir le récapitulatif" data-libelle-envoi="Envoi en cours">
+        Recevoir le récapitulatif
+      </button>
+    </div>
+  </form>
+
+  <div class="av-inscription__succes" role="status" tabindex="-1" data-av-succes hidden>
+    <h3>C’est noté, vous êtes inscrit au récapitulatif</h3>
+    <p>
+      Un email de bienvenue vient de partir. S’il n'arrive pas d'ici quelques minutes,
+      regardez dans vos courriers indésirables.
+    </p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-av-inscription]').forEach((racine) => {
+    const form = racine.querySelector<HTMLFormElement>('form');
+    const erreur = racine.querySelector<HTMLElement>('[data-av-erreur]');
+    const succes = racine.querySelector<HTMLElement>('[data-av-succes]');
+    const bouton = racine.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!form || !erreur || !succes || !bouton) return;
+
+    const prenom = form.elements.namedItem('prenom') as HTMLInputElement;
+    const email = form.elements.namedItem('email') as HTMLInputElement;
+    const accord = form.elements.namedItem('consent') as HTMLInputElement;
+    let envoiEnCours = false;
+
+    const occuper = (oui: boolean) => {
+      envoiEnCours = oui;
+      bouton.disabled = oui;
+      bouton.textContent = (oui ? bouton.dataset.libelleEnvoi : bouton.dataset.libelle) ?? '';
+    };
+
+    const signaler = (message: string, champ?: HTMLInputElement) => {
+      erreur.textContent = message;
+      erreur.hidden = false;
+      email.setAttribute('aria-invalid', champ === email ? 'true' : 'false');
+      champ?.focus();
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (envoiEnCours) return;
+
+      const adresse = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse)) {
+        signaler('Cette adresse email semble incomplète. Vérifiez-la, puis réessayez.', email);
+        return;
+      }
+      if (!accord.checked) {
+        signaler("Cochez la case d'accord pour recevoir les emails du calendrier.", accord);
+        return;
+      }
+
+      erreur.hidden = true;
+      email.setAttribute('aria-invalid', 'false');
+      occuper(true);
+
+      try {
+        const reponse = await fetch('/api/avent-inscription', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prenom: prenom.value.trim() || undefined,
+            email: adresse,
+            consent: true,
+          }),
+        });
+        const donnees = await reponse.json().catch(() => ({}));
+
+        if (reponse.ok && donnees.ok) {
+          form.hidden = true;
+          succes.hidden = false;
+          succes.focus();
+          const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
+          w.dataLayer?.push({ event: 'lead_capture', source: 'calendrier-avent' });
+          return;
+        }
+
+        occuper(false);
+        if (reponse.status === 429) {
+          signaler('Trop de tentatives à la suite. Patientez une minute, puis réessayez.');
+        } else if (reponse.status === 400 && typeof donnees.error === 'string') {
+          signaler(donnees.error);
+        } else {
+          signaler("L'inscription n'a pas pu être enregistrée. Réessayez dans un instant.");
+        }
+      } catch {
+        occuper(false);
+        signaler("Connexion impossible. Vérifiez votre accès à Internet, puis réessayez.");
+      }
+    });
+  });
+</script>

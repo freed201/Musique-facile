@@ -83,6 +83,7 @@ Tous en SSR (`prerender = false`), intégration **Brevo** par `fetch` direct sur
 - `subscribe.ts` (POST) : opt-in + envoi email J0 du lead magnet PDF. Mapping instrument → liste Brevo (`BREVO_LIST_GUITARE/PIANO/UKULELE`, fallback `BREVO_LIST_GENERAL`). Templates J0 dans `_lead-magnet-emails.ts`.
 - `contact.ts` (POST) : contact `/liens` → Brevo + notification à Fred (reply-to du visiteur).
 - `stage-inscription.ts` (POST) : stage ukulélé 2026 → liste **isolée** `BREVO_LIST_STAGE_2026` (RGPD) + 2 emails (notif Fred + confirmation prospect).
+- `avent-inscription.ts` (POST) : inscription au calendrier de l'Avent → liste **isolée** `BREVO_LIST_AVENT_2026` (44) + email de bienvenue avec le code de Noël (`_avent-emails.ts`). La page `/calendrier-de-l-avent/` est elle aussi rendue côté serveur (`prerender = false`) : ses cases s'ouvrent à 7 h 30, heure de Paris, sans redéploiement (données : `src/data/avent-2026.ts`).
 - `_rate-limit.ts` : **rate-limiting en mémoire, fenêtre fixe par IP** (`getClientIp` via `x-forwarded-for`). Limites : subscribe 6/60 s, contact & stage 4/60 s. ⚠️ State **réinitialisé à chaque cold start Vercel** et non partagé entre instances → best-effort (à migrer vers un store type Upstash/KV pour du durable).
 
 ### Utils partagés (`src/utils/`)
@@ -107,7 +108,7 @@ CSS **piloté par tokens**, mobile-first, aucune couleur/espacement en dur. `des
 - **Publication programmée d'un article** : le site étant généré au build, un article avec `prod: "Y"` et une `datePublished` future n'existe pas tant qu'aucun build n'a lieu après cette date. Le cron déclaré dans `vercel.json` appelle `/api/publier-programme` chaque matin ; cette route relance un build **uniquement** le jour où un article doit paraître. Elle exige `CRON_SECRET` et `VERCEL_DEPLOY_HOOK` dans les variables d'environnement Vercel, sans quoi elle refuse de s'exécuter (503) et rien n'est publié automatiquement.
 - **Vercel ignore `public/_redirects` et `public/_headers`** (format Netlify). Les redirections vivent dans `astro.config.mjs > redirects` (chemins **internes**, traduits en 301 par l'adapter) et dans `vercel.json > redirects` (domaines satellites + destinations **externes**, qui ne marchent pas dans la config Astro). Les en-têtes (CSP, cache, sécurité) sont dans `vercel.json > headers`.
 - **Pas de rollupOptions custom** dans `astro.config.mjs` : un chunking `manualChunks: 'vendor'` cassait le bundle SSR Vercel (`ERR_MODULE_NOT_FOUND` au runtime). Laisser Vite gérer le chunking.
-- **Variables d'environnement** : copier `.env.example` → `.env`. Clés requises en prod : `BREVO_API_KEY`, `BREVO_LIST_GENERAL`, `BREVO_LIST_STAGE_2026`, `PUBLIC_GTM_ID`, `PUBLIC_SITE_URL` (cette dernière documentée mais le domaine reste en dur dans plusieurs endroits — dette connue).
+- **Variables d'environnement** : copier `.env.example` → `.env`. Clés requises en prod : `BREVO_API_KEY`, `BREVO_LIST_GENERAL`, `BREVO_LIST_STAGE_2026`, `BREVO_LIST_AVENT_2026`, `PUBLIC_GTM_ID`, `PUBLIC_SITE_URL` (cette dernière documentée mais le domaine reste en dur dans plusieurs endroits — dette connue).
 
 ## Optimisations Vercel (perf/SEO, PAS de coût)
 

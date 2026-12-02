@@ -1,0 +1,88 @@
+/**
+ * Calendrier de l'Avent : jetons de couleur (clair et sombre).
+ * Issus du design « machine à bille » validé par Fred ; les espacements, rayons
+ * et familles de police viennent de design-tokens.css.
+ * Le mode sombre suit le système, sauf choix explicite du visiteur (data-theme).
+ */
+:root {
+  --avent-blanc: #ffffff;
+  --avent-violet: var(--brand-500);
+  --avent-nuit: #101d31;
+  --avent-papier: #fff3d9;
+  --avent-encre-papier: #39263f;
+  --avent-laiton: #b99773;
+  --avent-encre-gravee: #40242e;
+  --avent-or: #f8d794;
+  --avent-ombre: rgb(36 20 64 / 12%);
+  --avent-ombre-bille: rgb(37 22 38 / 40%);
+  --avent-voile: rgb(20 12 30 / 72%);
+  --avent-verre: rgb(255 255 255 / 10%);
+  --avent-halo: rgb(255 246 220 / 70%);
+  --avent-focus: var(--brand-700);
+  --avent-transparent: transparent;
+  --avent-fond: #f7f5fb;
+  --avent-carte: #ffffff;
+  --avent-encre: #241a30;
+  --avent-texte: #4b5563;
+  --avent-accent: #5a3488;
+  --avent-doux: #f0e9f6;
+  --avent-trait: #c9bdd1;
+  --avent-porte: #f8e7c8;
+  --avent-chiffre: #483542;
+  --avent-charniere: #b99773;
+  --avent-ouvert: #355349;
+  --avent-encre-ouvert: #fff4dc;
+  --avent-panneau: #3d2845;
+  --avent-texte-panneau: #fff4df;
+  --avent-cadre: #f1ece4;
+  --avent-erreur: #8f2b32;
+  --avent-fond-erreur: #fdeded;
+  --avent-succes: #215448;
+  --avent-fond-succes: #e4f2e9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --avent-fond: #0f172a;
+    --avent-carte: #1d2537;
+    --avent-encre: #f7f1f8;
+    --avent-texte: #dbd3df;
+    --avent-accent: #decaef;
+    --avent-doux: #352d44;
+    --avent-trait: #62586c;
+    --avent-porte: #403943;
+    --avent-chiffre: #fff0d5;
+    --avent-charniere: #a58a70;
+    --avent-ouvert: #294b42;
+    --avent-encre-ouvert: #fff4dc;
+    --avent-panneau: #35253e;
+    --avent-texte-panneau: #fff4df;
+    --avent-cadre: #282935;
+    --avent-erreur: #ffd1d4;
+    --avent-fond-erreur: #4a2938;
+    --avent-succes: #dbf5df;
+    --avent-fond-succes: #244338;
+  }
+}
+
+:root[data-theme="dark"] {
+  --avent-fond: #0f172a;
+  --avent-carte: #1d2537;
+  --avent-encre: #f7f1f8;
+  --avent-texte: #dbd3df;
+  --avent-accent: #decaef;
+  --avent-doux: #352d44;
+  --avent-trait: #62586c;
+  --avent-porte: #403943;
+  --avent-chiffre: #fff0d5;
+  --avent-charniere: #a58a70;
+  --avent-ouvert: #294b42;
+  --avent-encre-ouvert: #fff4dc;
+  --avent-panneau: #35253e;
+  --avent-texte-panneau: #fff4df;
+  --avent-cadre: #282935;
+  --avent-erreur: #ffd1d4;
+  --avent-fond-erreur: #4a2938;
+  --avent-succes: #dbf5df;
+  --avent-fond-succes: #244338;
+}

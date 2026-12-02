@@ -1,0 +1,29 @@
+---
+/**
+ * AventOffre.astro : encart de l'offre de Noël.
+ *
+ * Affiché seulement quand la case du jour est la 6, 12, 18 ou 24 (ouverte),
+ * et seulement jusqu'à la fin de l'offre (la page appelante le vérifie).
+ * Le code n'apparaît jamais ici : il part dans l'email de bienvenue.
+ * Ni compteur ni rareté : une date de fin, tenue. Un seul prix barré.
+ */
+import { ANNEE_AVENT, OFFRE_NOEL } from '../../data/avent-2026';
+---
+
+<aside class="av-surface av-offre" id="offre" aria-labelledby="av-offre-titre">
+  <h2 id="av-offre-titre">L’offre de Noël du calendrier</h2>
+  <p class="av-offre__produit">Le Pack Musique Facile</p>
+  <p class="av-offre__prix">
+    <strong>{OFFRE_NOEL.prix}&nbsp;€</strong>
+    <span>au lieu de</span>
+    <s>{OFFRE_NOEL.prixBarre}&nbsp;€</s>
+  </p>
+  <p>Le code de réduction est réservé aux inscrits du calendrier : il arrive dans l’email de bienvenue.</p>
+  <p>
+    Offre valable jusqu’au {OFFRE_NOEL.finLibelle} {ANNEE_AVENT} inclus. Paiement unique, accès à vie, garantie 15&nbsp;jours remboursé.
+  </p>
+  <div class="av-offre__liens">
+    <a class="av-btn" href="#inscription">Recevoir le code par email</a>
+    <a class="av-lien-fleche" href={OFFRE_NOEL.href}>Voir ce que contient le Pack <span aria-hidden="true">→</span></a>
+  </div>
+</aside>

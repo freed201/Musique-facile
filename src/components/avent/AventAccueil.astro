@@ -1,0 +1,277 @@
+---
+/**
+ * AventAccueil.astro : « La case du jour », bloc sous le hero de l'accueil.
+ *
+ * L'accueil est statique : le HTML ci-dessous est figé au build (repli correct
+ * sans JavaScript), puis le script recalcule l'état à l'heure du visiteur.
+ * Aucune vidéo n'est lue ici : toute la surface mène à la case du jour.
+ *
+ * Il disparaît seul à partir du 26 décembre (blocAccueilVisible) et n'est pas
+ * rendu du tout si le site est construit une autre année que celle du calendrier.
+ *
+ * Seuls le numéro du jour et la présence d'une vidéo sont transmis au script
+ * (identifiant factice « x ») : ni identifiant YouTube ni titre d'une case à
+ * venir ne sont écrits dans la page.
+ */
+import '../../styles/avent.css';
+import { ANNEE_AVENT, CASES_AVENT_2026 } from '../../data/avent-2026';
+import { etatBloc } from '../../utils/avent-bloc';
+
+const build = new Date();
+const rendre = build.getUTCFullYear() === ANNEE_AVENT;
+const etat = etatBloc(CASES_AVENT_2026, build);
+
+const casesPubliques = CASES_AVENT_2026.map((c) => ({
+  jour: c.jour,
+  ...(c.youtubeId ? { youtubeId: 'x' } : {}),
+}));
+const partie = etat.ouverte && etat.jour === 7 ? 'touche' : etat.ouverte && etat.jour === 24 ? 'cloche' : undefined;
+---
+
+{rendre && (
+  <aside
+    class="av-bloc"
+    aria-label="Calendrier de l'Avent"
+    hidden={!etat.visible}
+    data-av-bloc
+    data-cases={JSON.stringify(casesPubliques)}
+    data-partie={partie}
+  >
+    <a class="av-bloc__lien" href="/calendrier-de-l-avent/#case-du-jour">
+      <span class="av-bloc__plaque" aria-hidden="true">
+        <span class="av-bloc__numero" data-av-numero>{String(etat.jour).padStart(2, '0')}</span>
+        <img class="av-bloc__bille" src="/images/avent/bille.webp" width="24" height="24" alt="" />
+      </span>
+      <span class="av-bloc__texte">
+        <span class="av-bloc__date" data-av-date>{etat.jour === 1 ? '1er' : etat.jour} décembre</span>
+        <span class="av-bloc__titre" data-av-titre>
+          {etat.ouverte
+            ? etat.jour === 24 ? 'La dernière case est ouverte.' : 'La case du jour est ouverte.'
+            : 'Rendez-vous à 7 h 30'}
+        </span>
+        <span class="av-bloc__sous">Le calendrier de l'Avent de Fred</span>
+      </span>
+      <span class="av-bloc__cta" data-av-cta>{etat.ouverte ? 'Ouvrir la case' : 'Voir le calendrier'}</span>
+    </a>
+  </aside>
+)}
+
+<style>
+  .av-bloc {
+    background: var(--avent-panneau);
+    color: var(--avent-texte-panneau);
+  }
+
+  .av-bloc[hidden] {
+    display: none;
+  }
+
+  .av-bloc__lien {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    max-width: 1440px;
+    min-height: 128px;
+    margin: 0 auto;
+    padding: var(--space-2) var(--space-4);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .av-bloc__lien:focus-visible {
+    outline: 3px solid var(--avent-or);
+    outline-offset: -3px;
+  }
+
+  .av-bloc__plaque {
+    position: relative;
+    grid-row: 1 / 3;
+    display: grid;
+    place-content: center;
+    width: 72px;
+    height: 96px;
+    border: 2px solid var(--avent-laiton);
+    border-radius: var(--radius-md);
+    background: var(--avent-porte) center / cover no-repeat;
+    color: var(--avent-chiffre);
+    text-align: center;
+  }
+
+  .av-bloc__numero {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: var(--font-semibold);
+    line-height: 1.1;
+  }
+
+  /* Variantes illustrées : la touche du 7, la clochette du 24. */
+  .av-bloc[data-partie='touche'] .av-bloc__plaque {
+    background-image: url('/images/avent/vignette-touche.webp');
+  }
+
+  .av-bloc[data-partie='cloche'] .av-bloc__plaque {
+    background-image: url('/images/avent/clochette.webp');
+  }
+
+  .av-bloc[data-partie='touche'] .av-bloc__numero {
+    opacity: 0;
+  }
+
+  .av-bloc[data-partie='cloche'] .av-bloc__numero {
+    align-self: end;
+    margin-top: var(--space-6);
+    color: var(--avent-encre-gravee);
+  }
+
+  /* La petite bille descend, rebondit une fois et se pose sur la plaque. */
+  .av-bloc__bille {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    animation: av-bloc-arrivee 640ms var(--ease-out) both;
+  }
+
+  @keyframes av-bloc-arrivee {
+    0% {
+      transform: translateY(-36px);
+    }
+    60% {
+      transform: translateY(4px);
+    }
+    80% {
+      transform: translateY(-4px);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  .av-bloc__texte {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .av-bloc__date {
+    font-size: 11px;
+    font-weight: var(--font-semibold);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--avent-or);
+  }
+
+  .av-bloc__titre {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: var(--font-semibold);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .av-bloc__sous {
+    display: none;
+    font-size: 15px;
+  }
+
+  .av-bloc__cta {
+    grid-column: 2;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--avent-papier);
+    color: var(--avent-encre-papier);
+    font-size: 14px;
+    font-weight: var(--font-semibold);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .av-bloc__lien:hover .av-bloc__cta {
+    transform: translateY(-1px);
+  }
+
+  @media (min-width: 701px) {
+    .av-bloc__lien {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto;
+      gap: var(--space-6);
+      min-height: 136px;
+      padding: var(--space-4) clamp(16px, 4.45vw, 64px);
+    }
+
+    .av-bloc__plaque {
+      grid-row: auto;
+      width: 126px;
+      height: 104px;
+    }
+
+    .av-bloc__numero {
+      font-size: 36px;
+    }
+
+    .av-bloc__titre {
+      font-size: clamp(22px, 2.1vw, 30px);
+    }
+
+    .av-bloc__sous {
+      display: block;
+    }
+
+    .av-bloc__cta {
+      grid-column: auto;
+      justify-self: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .av-bloc__bille {
+      animation: none;
+    }
+
+    .av-bloc__lien:hover .av-bloc__cta {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { etatBloc } from '../../utils/avent-bloc';
+  import type { CaseAvent } from '../../data/avent-2026';
+
+  const bloc = document.querySelector<HTMLElement>('[data-av-bloc]');
+
+  if (bloc) {
+    const cases = JSON.parse(bloc.dataset.cases ?? '[]') as CaseAvent[];
+    const etat = etatBloc(cases, new Date());
+
+    if (!etat.visible) {
+      bloc.hidden = true;
+    } else {
+      const texte = (sel: string, valeur: string) => {
+        const el = bloc.querySelector<HTMLElement>(sel);
+        if (el) el.textContent = valeur;
+      };
+      texte('[data-av-numero]', String(etat.jour).padStart(2, '0'));
+      texte('[data-av-date]', `${etat.jour === 1 ? '1er' : etat.jour} décembre`);
+      texte(
+        '[data-av-titre]',
+        !etat.ouverte
+          ? 'Rendez-vous à 7 h 30'
+          : etat.jour === 24
+            ? 'La dernière case est ouverte.'
+            : 'La case du jour est ouverte.',
+      );
+      texte('[data-av-cta]', etat.ouverte ? 'Ouvrir la case' : 'Voir le calendrier');
+      if (etat.ouverte && (etat.jour === 7 || etat.jour === 24)) {
+        bloc.dataset.partie = etat.jour === 7 ? 'touche' : 'cloche';
+      } else {
+        delete bloc.dataset.partie;
+      }
+      bloc.hidden = false;
+    }
+  }
+</script>

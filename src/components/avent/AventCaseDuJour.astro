@@ -1,0 +1,44 @@
+---
+/**
+ * AventCaseDuJour.astro : panneau « Case du jour » en haut de la page.
+ *
+ * Case ouverte : affiche locale (aucune image YouTube) ; « Lire la vidéo »
+ * la remplace par le lecteur, créé à ce moment-là seulement (calendrier.ts).
+ * Case en attente ou à venir : plaque numérotée et « Rendez-vous à 7 h 30 ».
+ */
+import type { CaseVue } from './types';
+
+interface Props {
+  scene: CaseVue;
+  /** Vrai si la case affichée est celle d'aujourd'hui (sinon : dernière case ouverte). */
+  aujourdhui: boolean;
+}
+
+const { scene, aujourdhui } = Astro.props;
+const ouverte = scene.etat === 'ouverte';
+---
+
+<section class="av-jour" id="case-du-jour" tabindex="-1" aria-labelledby="av-jour-titre">
+  <div class="av-panneau-jour" id="av-panneau-jour">
+    <div class="av-media-jour" id="av-media-jour">
+      {ouverte ? (
+        <img class="av-affiche" src={scene.affiche} width="99" height="176" alt="" />
+      ) : (
+        <span class="av-attente" aria-hidden="true">{String(scene.jour).padStart(2, '0')}</span>
+      )}
+    </div>
+    <div class="av-jour__texte">
+      <p class="av-surtitre av-surtitre--or">{aujourdhui ? 'Case du jour' : 'Dernière case ouverte'}</p>
+      <h2 id="av-jour-titre">{scene.date}</h2>
+      <p class="av-jour__video">{ouverte ? scene.titre : 'Rendez-vous à 7 h 30'}</p>
+      {ouverte && (
+        <button id="av-jouer" class="av-btn av-btn--papier" type="button">
+          <span aria-hidden="true">▶</span><span data-libelle>Lire la vidéo</span>
+        </button>
+      )}
+    </div>
+  </div>
+  {ouverte && scene.lien && (
+    <a class="av-jour__lien" href={scene.lien.href}>Pour aller plus loin&nbsp;: {scene.lien.libelle}</a>
+  )}
+</section>

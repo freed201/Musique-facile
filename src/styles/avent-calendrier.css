@@ -1,0 +1,1024 @@
+/**
+ * Page /calendrier-de-l-avent/ : design « La fugue de la bille ».
+ * Tous les sélecteurs sont préfixés `av-` : une partie du balisage (zones SVG,
+ * notes, lecteur) est créée ou modifiée par script, hors portée du CSS scopé.
+ * Couleurs : avent.css ; espacements, rayons, polices : design-tokens.css.
+ */
+.av-page {
+  min-height: 60vh;
+  padding-top: 80px;
+  background: var(--avent-fond);
+  color: var(--avent-encre);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.53;
+  overflow-x: clip;
+}
+
+.av-page *,
+.av-page *::before,
+.av-page *::after {
+  box-sizing: border-box;
+}
+
+.av-page [hidden] {
+  display: none !important;
+}
+
+.av-page p,
+.av-page h1,
+.av-page h2,
+.av-page h3 {
+  margin: 0;
+}
+
+.av-page h1,
+.av-page h2,
+.av-page h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--avent-encre);
+}
+
+.av-page a {
+  color: var(--avent-accent);
+  text-underline-offset: 0.2em;
+}
+
+.av-page button,
+.av-page input {
+  font: inherit;
+}
+
+.av-page button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.av-page :focus-visible {
+  outline: 3px solid var(--avent-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--avent-blanc);
+}
+
+.av-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.av-conteneur {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4.45vw, 64px);
+  padding-bottom: var(--space-8);
+}
+
+/* ---------- Boutons ---------- */
+.av-page .av-btn,
+.av-page .av-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--avent-violet);
+  color: var(--avent-blanc);
+  font-size: 14px;
+  font-weight: var(--font-semibold);
+  line-height: 1.3;
+  text-decoration: none;
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+
+.av-page .av-btn:hover {
+  box-shadow: 0 4px 12px var(--avent-ombre);
+  transform: translateY(-1px);
+}
+
+.av-page .av-btn:active {
+  transform: translateY(1px);
+}
+
+.av-page .av-btn--doux,
+.av-page .av-icone {
+  background: var(--avent-doux);
+  color: var(--avent-accent);
+}
+
+.av-page .av-btn--papier {
+  background: var(--avent-papier);
+  color: var(--avent-encre-papier);
+}
+
+.av-page .av-btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.av-page .av-icone {
+  padding: 0;
+  font-size: 24px;
+}
+
+.av-surtitre {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--avent-accent);
+}
+
+.av-page .av-surtitre--or {
+  color: var(--avent-or);
+}
+
+/* ---------- Haut de page ---------- */
+.av-ouverture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+  padding-top: var(--space-5);
+}
+
+.av-intro h1 {
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: clamp(28px, 3.8vw, 46px);
+}
+
+.av-intro h1 span {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 21px;
+}
+
+.av-intro__chapo {
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--avent-texte);
+}
+
+.av-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.av-intro__prochaine {
+  font-size: 13px;
+  font-weight: var(--font-semibold);
+  color: var(--avent-accent);
+}
+
+.av-jour {
+  max-width: 540px;
+  scroll-margin-top: 96px;
+}
+
+.av-panneau-jour {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 184px;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--avent-panneau);
+  color: var(--avent-texte-panneau);
+}
+
+.av-media-jour {
+  flex: none;
+  width: 81px;
+  aspect-ratio: 9 / 16;
+}
+
+.av-affiche,
+.av-lecteur {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.av-panneau-jour--lecture .av-media-jour {
+  width: min(45%, 180px);
+}
+
+.av-attente {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--avent-charniere);
+  border-radius: var(--radius-sm);
+  background: var(--avent-porte);
+  color: var(--avent-chiffre);
+  font: 600 32px var(--font-heading);
+}
+
+.av-page .av-jour__texte h2 {
+  margin: var(--space-2) 0;
+  font-size: clamp(18px, 1.8vw, 24px);
+  color: var(--avent-texte-panneau);
+}
+
+.av-jour__video {
+  font-size: 14px;
+  font-weight: var(--font-semibold);
+  line-height: 1.4;
+}
+
+.av-jour__texte .av-btn {
+  margin-top: var(--space-3);
+}
+
+.av-page .av-jour__lien,
+.av-page .av-lien-fleche {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+}
+
+.av-page .av-jour__lien:hover,
+.av-page .av-lien-fleche:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Machine ---------- */
+.av-calendrier {
+  margin: var(--space-6) 0 var(--space-8);
+}
+
+.av-panneau-machine {
+  overflow: hidden;
+  border: 1px solid var(--avent-trait);
+  border-radius: var(--radius-lg);
+  background: var(--avent-cadre);
+}
+
+.av-cadre {
+  position: relative;
+  max-width: 1088px;
+  margin: auto;
+  aspect-ratio: 358 / 197;
+}
+
+.av-machine {
+  display: block;
+  width: 100%;
+  aspect-ratio: 358 / 197;
+  height: auto;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.av-machine text {
+  font-family: var(--font-body);
+  pointer-events: none;
+}
+
+.av-machine .av-chiffre {
+  font: 600 36px Georgia, serif;
+  fill: var(--avent-encre-gravee);
+  paint-order: stroke;
+  stroke: var(--avent-halo);
+  stroke-width: 1.2px;
+}
+
+.av-machine .av-chiffre--jour {
+  fill: var(--brand-700);
+}
+
+.av-triangle {
+  fill: var(--avent-or);
+}
+
+.av-point {
+  fill: var(--avent-ouvert);
+  stroke: var(--avent-papier);
+  stroke-width: 1.6;
+}
+
+.av-machine .av-encre-date {
+  font: 600 22px Georgia, serif;
+  fill: var(--avent-encre-papier);
+}
+
+.av-machine .av-encre-lire {
+  font-size: 13px;
+  font-weight: var(--font-semibold);
+  fill: var(--avent-blanc);
+}
+
+.av-encre-bouton {
+  fill: var(--avent-violet);
+}
+
+#av-ombre {
+  fill: var(--avent-ombre-bille);
+}
+
+.av-etiquette rect {
+  fill: var(--avent-ouvert);
+  stroke: var(--avent-papier);
+  stroke-width: 1;
+}
+
+.av-machine .av-etiquette text {
+  fill: var(--avent-or);
+  font-size: 12px;
+  font-weight: var(--font-semibold);
+}
+
+.av-zone {
+  fill: var(--avent-transparent);
+  stroke: var(--avent-transparent);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.av-zone[aria-disabled='true'] {
+  cursor: default;
+}
+
+.av-page .av-zone:hover,
+.av-page .av-zone:focus-visible {
+  outline: none;
+  box-shadow: none;
+  stroke: var(--avent-papier);
+  stroke-width: 3px;
+  filter: drop-shadow(0 0 2px var(--avent-violet));
+}
+
+.av-machine .av-notes text {
+  fill: var(--avent-papier);
+  stroke: var(--brand-700);
+  stroke-width: 1px;
+  paint-order: stroke;
+  font-size: 23px;
+}
+
+.av-note {
+  animation: av-note 440ms ease-out both;
+}
+
+@keyframes av-note {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+.av-carte-mobile {
+  display: none;
+}
+
+.av-bulle {
+  position: absolute;
+  inset: auto 12px 12px auto;
+  max-width: min(300px, 85%);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--avent-panneau);
+  color: var(--avent-texte-panneau);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+/* ---------- Légende et actions ---------- */
+.av-legende {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.av-page .av-legende h2 {
+  font-size: 22px;
+}
+
+.av-legende h2 span {
+  font: 500 14px var(--font-body);
+  letter-spacing: 0;
+  color: var(--avent-texte);
+}
+
+.av-legende__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---------- Liste des cases ---------- */
+.av-grille {
+  display: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.av-calendrier--liste .av-panneau-machine {
+  display: none;
+}
+
+.av-calendrier--liste .av-grille {
+  display: grid;
+}
+
+.av-grille li {
+  display: flex;
+  min-width: 0;
+}
+
+.av-case {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  min-height: 92px;
+  padding: var(--space-2) 6px var(--space-2) 10px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--avent-charniere);
+  border-radius: var(--radius-sm);
+  background: var(--avent-porte);
+  color: var(--avent-chiffre);
+  text-align: left;
+}
+
+.av-case::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--avent-charniere);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.av-case::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 2px;
+  width: 7px;
+  background: var(--avent-charniere);
+  transform: perspective(80px) rotateY(86deg);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+  pointer-events: none;
+}
+
+.av-case--ouverte {
+  background: var(--avent-ouvert);
+  color: var(--avent-encre-ouvert);
+}
+
+.av-case--ouverte::after {
+  transform: skewY(26deg) scaleX(0.55);
+}
+
+.av-case--ouverte:hover::after,
+.av-case--ouverte:focus-visible::after {
+  transform: perspective(80px) rotateY(12deg) skewY(16deg);
+}
+
+.av-case--deplie::after {
+  width: calc(100% - 5px);
+  animation: av-porte 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes av-porte {
+  from {
+    transform: perspective(560px) rotateY(0);
+  }
+  to {
+    transform: perspective(560px) rotateY(-98deg);
+  }
+}
+
+.av-case--ouverte.av-case--jour {
+  background: var(--avent-violet);
+  color: var(--avent-blanc);
+}
+
+.av-case--attente {
+  background: var(--avent-doux);
+  color: var(--avent-encre);
+}
+
+.av-case:disabled {
+  cursor: default;
+}
+
+.av-case b {
+  font: 600 22px/1.15 var(--font-heading);
+}
+
+.av-case__lire {
+  position: absolute;
+  top: 12px;
+  right: 7px;
+  font-size: 12px;
+}
+
+.av-case__libelle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.av-case small {
+  font-size: 11px;
+  font-weight: var(--font-semibold);
+  line-height: 1.2;
+}
+
+.av-case .av-case__offre {
+  color: var(--avent-or);
+}
+
+/* ---------- Surfaces : inscription et offre ---------- */
+.av-page .av-surface {
+  margin-block: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--avent-trait);
+  border-radius: var(--radius-lg);
+  background: var(--avent-carte);
+  scroll-margin-top: 96px;
+}
+
+.av-surface h2,
+.av-editorial h2 {
+  font-size: clamp(22px, 2.2vw, 28px);
+}
+
+.av-surface > p {
+  margin-top: var(--space-3);
+  font-size: 14px;
+  color: var(--avent-texte);
+}
+
+.av-form {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.av-form[hidden] {
+  display: none;
+}
+
+.av-form__champs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.av-form__champ {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.av-form__champ label {
+  font-size: 14px;
+  font-weight: var(--font-semibold);
+}
+
+.av-page .av-form__champ input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--avent-trait);
+  border-radius: var(--radius-sm);
+  background: var(--avent-fond);
+  color: var(--avent-encre);
+}
+
+.av-page .av-form__champ input[aria-invalid='true'] {
+  border: 2px solid var(--avent-erreur);
+}
+
+.av-form__accord {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--avent-texte);
+  cursor: pointer;
+}
+
+.av-form__accord input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--avent-violet);
+}
+
+.av-page .av-form__confidentialite {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  min-height: 44px;
+  margin-left: 32px;
+  font-size: 14px;
+  font-weight: var(--font-semibold);
+}
+
+.av-form__erreur:not(:empty),
+.av-inscription__succes {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--avent-fond-erreur);
+  color: var(--avent-erreur);
+  font-size: 14px;
+}
+
+.av-inscription__succes {
+  margin-top: var(--space-5);
+  background: var(--avent-fond-succes);
+  color: var(--avent-succes);
+}
+
+.av-page .av-inscription__succes h3 {
+  margin-bottom: var(--space-1);
+  font-size: 18px;
+  color: inherit;
+}
+
+.av-page .av-inscription__succes p {
+  font-size: 14px;
+}
+
+.av-page .av-offre {
+  border-color: var(--avent-laiton);
+}
+
+.av-offre__produit {
+  font-size: 16px !important;
+  font-weight: var(--font-semibold);
+  color: var(--avent-texte);
+}
+
+.av-offre__prix {
+  display: flex !important;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-top: var(--space-1) !important;
+  font-size: 14px;
+  color: var(--avent-texte);
+}
+
+.av-offre__prix strong {
+  font: 600 36px/1.3 var(--font-heading);
+  color: var(--avent-encre);
+}
+
+.av-offre__prix s {
+  font-weight: var(--font-semibold);
+}
+
+.av-offre__liens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* ---------- Articles de Noël ---------- */
+.av-editorial {
+  margin-top: var(--space-8);
+}
+
+.av-page .av-lien-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 48px;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--avent-trait);
+  border-radius: var(--radius-sm);
+  background: var(--avent-carte);
+  font-size: 14px;
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+}
+
+.av-page .av-lien-ligne:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Fenêtre de lecture ---------- */
+.av-dialogue {
+  width: 100%;
+  max-width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 24px);
+  padding: var(--space-4) var(--space-5);
+  overflow: auto;
+  border: 1px solid var(--avent-trait);
+  border-radius: var(--radius-lg);
+  background: var(--avent-carte);
+  color: var(--avent-encre);
+  font-family: var(--font-body);
+}
+
+.av-dialogue[open] {
+  animation: av-fondu 180ms var(--ease-out);
+}
+
+.av-dialogue::backdrop {
+  background: var(--avent-voile);
+}
+
+.av-dialogue h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: var(--font-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--avent-encre);
+}
+
+.av-dialogue :focus-visible {
+  outline: 3px solid var(--avent-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--avent-blanc);
+}
+
+.av-dialogue .av-surtitre {
+  margin: 0;
+}
+
+.av-dialogue__tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.av-dialogue .av-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--avent-doux);
+  color: var(--avent-accent);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.av-dialogue__media {
+  margin-top: var(--space-3);
+}
+
+.av-dialogue__media .av-lecteur {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(56dvh, 544px);
+  aspect-ratio: 9 / 16;
+  margin: auto;
+  background: var(--avent-nuit);
+}
+
+body:has(.av-dialogue[open]) {
+  overflow: hidden;
+}
+
+@keyframes av-fondu {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Bureau ---------- */
+@media (min-width: 701px) {
+  .av-page .av-surface,
+  .av-editorial {
+    animation: av-fondu 320ms var(--ease-out);
+  }
+
+  .av-conteneur {
+    padding-bottom: var(--space-12);
+  }
+
+  .av-ouverture {
+    padding-top: var(--space-8);
+  }
+
+  .av-intro h1 span {
+    font-size: 0.67em;
+  }
+
+  .av-intro__chapo {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .av-panneau-jour {
+    min-height: 218px;
+    padding: var(--space-5);
+    gap: var(--space-5);
+  }
+
+  .av-media-jour {
+    width: 99px;
+  }
+
+  .av-jour__video,
+  .av-jour__lien {
+    font-size: 16px;
+  }
+
+  .av-calendrier {
+    margin: var(--space-8) 0 var(--space-10);
+  }
+
+  .av-cadre {
+    aspect-ratio: 1260 / 725;
+  }
+
+  .av-machine {
+    aspect-ratio: 1260 / 725;
+    border-radius: var(--radius-md);
+  }
+
+  .av-page .av-legende h2 {
+    font-size: 16px;
+  }
+
+  .av-case {
+    min-height: 105px;
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  }
+
+  .av-case b {
+    font-size: 24px;
+  }
+
+  .av-case__libelle {
+    font-size: 13px;
+  }
+
+  .av-case__lire {
+    top: 12px;
+    right: 12px;
+  }
+
+  .av-grille {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .av-page .av-surface {
+    padding: var(--space-8);
+    margin-block: var(--space-8);
+  }
+
+  .av-surface > p,
+  .av-lien-ligne {
+    font-size: 16px;
+  }
+
+  .av-page .av-lien-ligne {
+    font-size: 16px;
+  }
+
+  .av-form__champs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .av-grille {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) {
+  .av-ouverture {
+    grid-template-columns: minmax(0, 1.8fr) minmax(340px, 1fr);
+    gap: clamp(24px, 4vw, 64px);
+  }
+
+  .av-intro h1 span {
+    font-size: 31px;
+  }
+
+  .av-jour {
+    max-width: none;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+  .av-page {
+    padding-top: 70px;
+  }
+
+  .av-machine {
+    border-radius: var(--radius-sm);
+  }
+
+  .av-carte-mobile {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--avent-transparent);
+  }
+
+  .av-page .av-carte-mobile:focus-visible {
+    outline-offset: -3px;
+  }
+
+  #av-bascule,
+  #av-rejouer,
+  .av-legende h2 span {
+    display: none;
+  }
+
+  .av-calendrier--liste .av-panneau-machine {
+    display: block;
+  }
+
+  .av-grille {
+    display: grid;
+  }
+
+  .av-legende {
+    margin-bottom: 0;
+  }
+
+  .av-page .av-legende h2 {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-page *,
+  .av-page *::before,
+  .av-page *::after,
+  .av-dialogue,
+  .av-dialogue[open] {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .av-page .av-btn:hover,
+  .av-page .av-btn:active {
+    transform: none;
+  }
+}

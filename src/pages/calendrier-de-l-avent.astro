@@ -1,0 +1,177 @@
+---
+/**
+ * /calendrier-de-l-avent/ — calendrier de l'Avent (URL réutilisée chaque année).
+ *
+ * Rendue côté serveur : une case s'ouvre à 7 h 30, heure de Paris, sans
+ * redéploiement. Le CDN ne garde la page que jusqu'à la prochaine ouverture
+ * (enTeteCacheCalendrier).
+ *
+ * Rien d'une case à venir n'est écrit dans le HTML : ni identifiant YouTube,
+ * ni titre, ni lien. L'offre de Noël n'est portée que par les cases 6, 12, 18
+ * et 24 une fois ouvertes, et jusqu'à sa date de fin.
+ *
+ * Textes : BROUILLON à valider par Fred.
+ */
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import FooterModern from '../components/FooterModern.astro';
+import AventCaseDuJour from '../components/avent/AventCaseDuJour.astro';
+import AventMachine from '../components/avent/AventMachine.astro';
+import AventInscription from '../components/avent/AventInscription.astro';
+import AventOffre from '../components/avent/AventOffre.astro';
+import { AFFICHE_GUITARE, AFFICHE_NEUTRE, type CaseVue } from '../components/avent/types';
+import '../styles/avent.css';
+import '../styles/avent-calendrier.css';
+import { ANNEE_AVENT, CASES_AVENT_2026, JOURS_OFFRE, OFFRE_NOEL } from '../data/avent-2026';
+import {
+  caseDuJour,
+  enTeteCacheCalendrier,
+  etatCase,
+  maintenantPourRequete,
+  ouvertureCase,
+  prochaineOuverture,
+  titreCase,
+  urlEmbed,
+  urlShort,
+  videoObjectSchema,
+} from '../utils/avent';
+import { titreYouTube } from '../utils/avent-titres.server';
+
+export const prerender = false;
+
+const now = maintenantPourRequete(Astro.url);
+Astro.response.headers.set('Cache-Control', enTeteCacheCalendrier(CASES_AVENT_2026, now));
+
+const PARIS = 'Europe/Paris';
+const premier = (texte: string) => texte.replace(/(^|\s)1(\s|$)/, '$11er$2');
+const fmtSemaine = new Intl.DateTimeFormat('fr-FR', { timeZone: PARIS, weekday: 'long' });
+const fmtLong = new Intl.DateTimeFormat('fr-FR', { timeZone: PARIS, weekday: 'long', day: 'numeric', month: 'long' });
+const fmtCle = new Intl.DateTimeFormat('fr-CA', { timeZone: PARIS, year: 'numeric', month: '2-digit', day: '2-digit' });
+const majuscule = (t: string) => t.replace(/^./, (l) => l.toUpperCase());
+const dateLongue = (d: Date) => majuscule(premier(fmtLong.format(d)));
+
+const offreEnCours = now.getTime() <= new Date(OFFRE_NOEL.finIso).getTime();
+
+// Titres : celui du fichier de données, sinon le titre public YouTube, sinon un
+// titre générique. On n'interroge YouTube que pour les cases ouvertes sans titre.
+const etats = CASES_AVENT_2026.map((c) => etatCase(c, now));
+const titresYouTube = await Promise.all(
+  CASES_AVENT_2026.map((c, i) =>
+    etats[i] === 'ouverte' && c.youtubeId && !c.titre ? titreYouTube(c.youtubeId) : null,
+  ),
+);
+
+const cases: CaseVue[] = CASES_AVENT_2026.map((c, i) => {
+  const etat = etats[i];
+  const ouverture = ouvertureCase(c.jour);
+  const base = {
+    jour: c.jour,
+    etat,
+    date: dateLongue(ouverture),
+    jourSemaine: majuscule(fmtSemaine.format(ouverture)),
+  };
+  // Une case qui n'est pas ouverte n'expose ni titre, ni identifiant, ni lien.
+  if (etat !== 'ouverte' || !c.youtubeId) return { ...base, offre: false };
+  return {
+    ...base,
+    titre: titreCase(c, titresYouTube[i]),
+    embedUrl: urlEmbed(c.youtubeId),
+    shortUrl: urlShort(c.youtubeId),
+    affiche: c.instrument === 'guitare' ? AFFICHE_GUITARE : AFFICHE_NEUTRE,
+    lien: c.lien,
+    offre: offreEnCours && JOURS_OFFRE.includes(c.jour),
+  };
+});
+
+// La scène : la case la plus récente dont l'heure est passée, sinon la première.
+const duJour = caseDuJour(CASES_AVENT_2026, now);
+const scene = cases[(duJour?.case.jour ?? 1) - 1];
+const estAujourdhui = duJour ? fmtCle.format(ouvertureCase(scene.jour)) === fmtCle.format(now) : false;
+const prochaine = prochaineOuverture(CASES_AVENT_2026, now);
+const ouvertes = cases.filter((c) => c.etat === 'ouverte');
+// L'offre ne se montre que le jour même d'une case d'offre, une fois sa vidéo ouverte.
+const afficherOffre = estAujourdhui && scene.etat === 'ouverte' && scene.offre;
+
+// ---------- SEO ----------
+const canonical = 'https://musique-facile.fr/calendrier-de-l-avent/';
+const title = `Calendrier de l'Avent ${ANNEE_AVENT} : une vidéo de musique par jour | Musique Facile`;
+const description =
+  "24 courtes vidéos de Fred Fieffé pour avancer à la guitare, au piano ou au ukulélé. Une case s'ouvre chaque matin à 7 h 30, du 1er au 24 décembre.";
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://musique-facile.fr/' },
+        { '@type': 'ListItem', position: 2, name: "Calendrier de l'Avent", item: canonical },
+      ],
+    },
+    ...ouvertes.map((v) => videoObjectSchema(CASES_AVENT_2026[v.jour - 1], v.titre ?? '')),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonical}
+  robots="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <Header />
+
+  <main class="av-page" id="contenu">
+    <div class="av-conteneur">
+      <div class="av-ouverture">
+        <section class="av-intro">
+          <p class="av-surtitre">Décembre {ANNEE_AVENT}</p>
+          <h1>Calendrier de l’Avent&nbsp;: <span>une vidéo de musique chaque matin</span></h1>
+          <p class="av-intro__chapo">
+            Du 1er au 24 décembre, une case s’ouvre chaque matin à 7&nbsp;h&nbsp;30, heure de Paris.
+            Derrière, une courte vidéo de Fred pour avancer à la guitare, au piano ou au ukulélé.
+            Les cases déjà ouvertes restent là, vous pouvez les revoir quand vous voulez.
+          </p>
+          <div class="av-intro__actions">
+            <a class="av-btn" href="#inscription">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              Recevoir le récapitulatif par email
+            </a>
+            <p class="av-intro__prochaine">
+              {prochaine
+                ? <>Prochaine case&nbsp;: {dateLongue(prochaine.date).toLowerCase()} à 7&nbsp;h&nbsp;30</>
+                : scene.etat === 'ouverte'
+                  ? 'Les cases déjà ouvertes restent disponibles.'
+                  : "La dernière vidéo est en attente de publication."}
+            </p>
+          </div>
+        </section>
+
+        <AventCaseDuJour scene={scene} aujourdhui={estAujourdhui} />
+      </div>
+
+      <AventMachine
+        cases={cases}
+        sceneJour={scene.jour}
+        aujourdhui={estAujourdhui}
+        prochaineIso={prochaine ? prochaine.date.toISOString() : null}
+      />
+
+      <AventInscription />
+
+      {afficherOffre && <AventOffre />}
+
+      <section class="av-editorial" aria-labelledby="av-noel-titre">
+        <h2 id="av-noel-titre">Envie de jouer un air de Noël ?</h2>
+        <a class="av-lien-ligne" href="/blog/chansons-noel-faciles-piano-debutant/">Chansons de Noël faciles au piano <span aria-hidden="true">→</span></a>
+        <a class="av-lien-ligne" href="/blog/chansons-noel-faciles-ukulele-debutant/">Chansons de Noël faciles au ukulélé <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+
+  <FooterModern />
+</Layout>
