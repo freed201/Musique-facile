@@ -1,226 +1,68 @@
 ---
 /**
- * AventInscription.astro — inscription au récapitulatif du calendrier.
+ * AventInscription.astro : inscription au récapitulatif du calendrier.
  *
  * POST JSON vers /api/avent-inscription : { prenom?, email, consent: true }
  * → { ok: true } ou { error } (400 / 429 / 5xx).
  * États gérés sur place (envoi, succès, erreur), sans alert().
  * Le code de Noël n'est jamais affiché ici : il part dans l'email de bienvenue.
+ * Styles : src/styles/avent-calendrier.css.
  */
 ---
 
-<section class="av-inscription" id="inscription" aria-labelledby="av-inscription-titre" data-av-inscription>
-  <div class="av-inscription__texte">
-    <h2 id="av-inscription-titre">Recevez le récapitulatif le mercredi et le dimanche</h2>
-    <p>
-      Deux emails par semaine jusqu'à Noël, avec les vidéos des jours passés.
-      Pratique si vous n'ouvrez pas le calendrier tous les matins.
-    </p>
-  </div>
+<section class="av-surface av-inscription" id="inscription" tabindex="-1" aria-labelledby="av-inscription-titre" data-av-inscription>
+  <h2 id="av-inscription-titre">Recevez le récapitulatif le mercredi et le dimanche</h2>
+  <p class="av-inscription__intro">
+    Deux emails par semaine jusqu’à Noël, avec les vidéos des jours passés.
+    Pratique si vous n’ouvrez pas le calendrier tous les matins.
+  </p>
 
   <form class="av-form" novalidate>
-    <div class="av-form__champ">
-      <label for="av-prenom">Prénom <span class="av-form__facultatif">(facultatif)</span></label>
-      <input type="text" id="av-prenom" name="prenom" autocomplete="given-name" maxlength="80" />
-    </div>
-
-    <div class="av-form__champ">
-      <label for="av-email">Adresse email</label>
-      <input
-        type="email"
-        id="av-email"
-        name="email"
-        autocomplete="email"
-        inputmode="email"
-        required
-        aria-describedby="av-form-erreur"
-      />
+    <div class="av-form__champs">
+      <div class="av-form__champ">
+        <label for="av-prenom">Prénom (facultatif)</label>
+        <input type="text" id="av-prenom" name="prenom" autocomplete="given-name" maxlength="80" />
+      </div>
+      <div class="av-form__champ">
+        <label for="av-email">Email</label>
+        <input
+          type="email"
+          id="av-email"
+          name="email"
+          autocomplete="email"
+          inputmode="email"
+          required
+          aria-describedby="av-form-erreur"
+        />
+      </div>
     </div>
 
     <label class="av-form__accord" for="av-accord">
       <input type="checkbox" id="av-accord" name="consent" required />
       <span>
-        J'accepte de recevoir les emails du calendrier de l'Avent de Musique Facile
+        J’accepte de recevoir les emails du calendrier de l’Avent de Musique Facile
         (récapitulatifs et offre de Noël). Désinscription en un clic dans chaque email.
-        <a href="/politique-confidentialite/">Politique de confidentialité</a>
       </span>
     </label>
+    <a class="av-form__confidentialite" href="/politique-confidentialite/">Politique de confidentialité</a>
 
     <p class="av-form__erreur" id="av-form-erreur" role="alert" data-av-erreur hidden></p>
 
-    <button type="submit" class="av-form__bouton" data-libelle="Recevoir le récapitulatif" data-libelle-envoi="Envoi en cours">
-      Recevoir le récapitulatif
-    </button>
+    <div>
+      <button type="submit" class="av-btn" data-libelle="Recevoir le récapitulatif" data-libelle-envoi="Envoi en cours">
+        Recevoir le récapitulatif
+      </button>
+    </div>
   </form>
 
   <div class="av-inscription__succes" role="status" tabindex="-1" data-av-succes hidden>
-    <h3>C'est noté, vous êtes inscrit au récapitulatif</h3>
+    <h3>C’est noté, vous êtes inscrit au récapitulatif</h3>
     <p>
-      Un email de bienvenue vient de partir. S'il n'arrive pas d'ici quelques minutes,
+      Un email de bienvenue vient de partir. S’il n'arrive pas d'ici quelques minutes,
       regardez dans vos courriers indésirables.
     </p>
   </div>
 </section>
-
-<style>
-  .av-inscription {
-    display: grid;
-    gap: var(--space-6);
-    padding: var(--space-6) var(--space-5);
-    border: 1px solid var(--theme-line);
-    border-radius: var(--radius-lg);
-    background: var(--bg-card);
-    scroll-margin-top: 6.5rem;
-  }
-
-  @media (min-width: 860px) {
-    .av-inscription {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      gap: var(--space-12);
-      padding: var(--space-10);
-    }
-
-    .av-inscription__succes {
-      grid-column: 2;
-    }
-  }
-
-  .av-inscription h2 {
-    margin: 0 0 var(--space-3);
-    font-size: var(--text-responsive-xl);
-    line-height: var(--leading-snug);
-    text-wrap: balance;
-  }
-
-  .av-inscription__texte p,
-  .av-inscription__succes p {
-    margin: 0;
-    max-width: 34rem;
-    color: var(--text-secondary);
-    line-height: var(--leading-relaxed);
-    text-wrap: pretty;
-  }
-
-  .av-form {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .av-form[hidden] {
-    display: none;
-  }
-
-  .av-form__champ {
-    display: grid;
-    gap: var(--space-1);
-  }
-
-  .av-form__champ label {
-    font-size: var(--text-sm);
-    font-weight: var(--font-semibold);
-  }
-
-  .av-form__facultatif {
-    font-weight: var(--font-normal);
-    color: var(--text-secondary);
-  }
-
-  .av-form__champ input {
-    width: 100%;
-    min-height: 3rem;
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--gray-400);
-    border-radius: var(--radius-sm);
-    background: var(--bg-page);
-    color: var(--text-primary);
-    font: inherit;
-    font-size: var(--text-base);
-  }
-
-  .av-form__champ input:focus-visible {
-    outline: 3px solid var(--theme-ink);
-    outline-offset: 1px;
-    border-color: var(--theme-ink);
-  }
-
-  .av-form__champ input[aria-invalid='true'] {
-    border-color: var(--error-700);
-  }
-
-  .av-form__accord {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-3);
-    min-height: 2.75rem;
-    font-size: var(--text-sm);
-    line-height: var(--leading-normal);
-    color: var(--text-secondary);
-    cursor: pointer;
-  }
-
-  .av-form__accord input {
-    flex: none;
-    width: 1.375rem;
-    height: 1.375rem;
-    margin: 0.1rem 0 0;
-    accent-color: var(--brand-500);
-  }
-
-  .av-form__accord a {
-    color: var(--theme-ink);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .av-form__erreur {
-    margin: 0;
-    padding: var(--space-3) var(--space-4);
-    border-left: 3px solid var(--error-700);
-    border-radius: var(--radius-xs);
-    background: var(--bg-page);
-    color: var(--text-primary);
-    font-size: var(--text-sm);
-  }
-
-  .av-form__bouton {
-    justify-self: start;
-    min-height: 3rem;
-    padding: var(--space-3) var(--space-8);
-    border: 0;
-    border-radius: var(--radius-full);
-    background: var(--theme-surface);
-    color: var(--gray-50);
-    font: inherit;
-    font-weight: var(--font-semibold);
-    cursor: pointer;
-  }
-
-  .av-form__bouton:hover:not(:disabled) {
-    background: var(--theme-deep);
-  }
-
-  .av-form__bouton:disabled {
-    opacity: 0.7;
-    cursor: progress;
-  }
-
-  @media (max-width: 479px) {
-    .av-form__bouton {
-      justify-self: stretch;
-    }
-  }
-
-  .av-inscription__succes h3 {
-    margin: 0 0 var(--space-2);
-    font-size: var(--text-xl);
-    text-wrap: balance;
-  }
-
-  .av-inscription__succes:focus-visible {
-    outline: 3px solid var(--theme-ink);
-    outline-offset: 6px;
-  }
-</style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-av-inscription]').forEach((racine) => {

@@ -1,0 +1,176 @@
+---
+/**
+ * AventMachine.astro : la machine à bille, sa légende et la vue en liste.
+ *
+ * Tout le balisage (numéros gravés, zones cliquables, cases de la liste) est
+ * écrit par le serveur à partir des seules données publiques d'une case :
+ * numéro, date, état, et, pour les cases ouvertes uniquement, titre et lecteur.
+ * Aucune case à venir ne révèle son titre ni son identifiant.
+ * Le script (calendrier.ts) anime la bille et ouvre la fenêtre de lecture.
+ */
+import { DECOR, STATIONS, repos } from './parcours';
+import { versClient, type CaseVue } from './types';
+
+interface Props {
+  cases: CaseVue[];
+  /** Jour sur lequel la bille repose au chargement. */
+  sceneJour: number;
+  aujourdhui: boolean;
+  /** Instant ISO de la prochaine ouverture (page laissée ouverte). */
+  prochaineIso: string | null;
+}
+
+const { cases, sceneJour, aujourdhui, prochaineIso } = Astro.props;
+const NBSP = ' ';
+const ouverte = (c: CaseVue) => c.etat === 'ouverte';
+
+const etiquette = (c: CaseVue) =>
+  ouverte(c)
+    ? `${c.date} · ${c.titre}${c.offre ? ' · Avec l’offre de Noël' : ''}`
+    : `${c.date} · ${c.etat === 'en-attente' ? `Rendez-vous à 7${NBSP}h${NBSP}30` : 'À venir'}`;
+
+const scene = cases[sceneJour - 1];
+const [bx, by] = repos(sceneJour);
+const jourCarton = sceneJour === 1 ? '1er décembre' : `${sceneJour} décembre`;
+const viewBox = `${DECOR.x} ${DECOR.y} ${DECOR.largeur} ${DECOR.hauteur}`;
+const nbOuvertes = cases.filter(ouverte).length;
+---
+
+<section
+  class="av-calendrier"
+  id="av-calendrier"
+  aria-labelledby="av-legende-titre"
+  data-av-calendrier
+  data-cases={JSON.stringify(cases.map(versClient))}
+  data-scene={sceneJour}
+  data-aujourdhui={aujourdhui ? 'oui' : 'non'}
+  data-prochaine={prochaineIso ?? ''}
+>
+  <div class="av-panneau-machine" id="av-panneau-machine">
+    <div class="av-cadre">
+      <svg
+        id="av-machine"
+        class="av-machine"
+        role="group"
+        aria-label="Les 24 cases du calendrier de l'Avent"
+        viewBox={viewBox}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <image href="/images/avent/machine.webp" x={DECOR.x} y={DECOR.y} width={DECOR.largeur} height={DECOR.hauteur}></image>
+        <image id="av-touche" href="/images/avent/touche.webp" x="658" y="419" width="101" height="85"></image>
+        <g id="av-gravure">
+          {cases.map((c) => {
+            const [x, y] = STATIONS[c.jour - 1];
+            const duJour = aujourdhui && c.jour === sceneJour;
+            return (
+              <>
+                <text id={`av-chiffre-${c.jour}`} x={x} y={y + 11} text-anchor="middle" class:list={['av-chiffre', { 'av-chiffre--jour': duJour }]}>{c.jour}</text>
+                {ouverte(c) && !duJour && (
+                  <>
+                    <circle cx={x + 19} cy={y - 18} r="7" class="av-point"></circle>
+                    <path d={`M${x + 17} ${y - 21}v6l5 -3Z`} class="av-triangle"></path>
+                  </>
+                )}
+                {ouverte(c) && c.offre && (
+                  <g pointer-events="none" class="av-etiquette">
+                    <rect x={x - 63} y={y + 35} width="126" height="21" rx="6"></rect>
+                    <text x={x} y={y + 50} text-anchor="middle">Avec l’offre de Noël</text>
+                  </g>
+                )}
+              </>
+            );
+          })}
+        </g>
+        <g transform="matrix(1 .033 -.212 1 884 206)" text-anchor="middle" aria-hidden="true">
+          <text class="av-encre-date" x="94" y="43" id="av-carton-date">{jourCarton}</text>
+          <rect class="av-encre-bouton" x="26" y="151" width="136" height="24" rx="8"></rect>
+          <text class="av-encre-lire" x="94" y="168" id="av-carton-lire">{ouverte(scene) ? '▶ Lire la vidéo' : `À 7${NBSP}h${NBSP}30`}</text>
+        </g>
+        <ellipse id="av-ombre" rx="12" ry="3" cx={bx + 2} cy={by + 15}></ellipse>
+        <g id="av-orbe" pointer-events="none" transform={`translate(${bx} ${by}) rotate(0)`}>
+          <image href="/images/avent/bille.webp" x="-17" y="-17" width="34" height="34"></image>
+        </g>
+        <image href="/images/avent/rail.webp" x="1044" y="428" width="123" height="104" pointer-events="none"></image>
+        <g id="av-zones">
+          {cases.map((c) => {
+            const [x, y] = STATIONS[c.jour - 1];
+            return (
+              <rect
+                class="av-zone"
+                x={x - 27}
+                y={y - 26}
+                width="54"
+                height="52"
+                rx="8"
+                role="button"
+                tabindex={ouverte(c) ? '0' : '-1'}
+                data-jour={c.jour}
+                aria-disabled={String(!ouverte(c))}
+                aria-label={etiquette(c)}
+              ></rect>
+            );
+          })}
+          <rect id="av-carte-zone" class="av-zone" x="856" y="228" width="175" height="169" rx="12" role="button" tabindex="0" aria-disabled={String(!ouverte(scene))} aria-label={etiquette(scene)}></rect>
+        </g>
+      </svg>
+      <button type="button" class="av-carte-mobile" id="av-carte-mobile" aria-disabled={String(!ouverte(scene))} aria-label={etiquette(scene)}></button>
+      <div class="av-bulle" id="av-bulle" role="status" hidden></div>
+    </div>
+  </div>
+
+  <div class="av-legende">
+    <h2 id="av-legende-titre">Les 24 cases <span>· Décembre 2026</span></h2>
+    <div class="av-legende__actions">
+      <button id="av-rejouer" type="button" class="av-btn av-btn--doux" disabled={!ouverte(scene)}>Rejouer le trajet</button>
+      <button id="av-bascule" type="button" aria-controls="av-cases" aria-expanded="false" class="av-btn av-btn--doux">Voir les cases en liste</button>
+    </div>
+  </div>
+  <p class="av-sr">
+    {nbOuvertes === 0 && "Aucune case n'est encore ouverte."}
+    {nbOuvertes === 1 && 'Une case est ouverte.'}
+    {nbOuvertes > 1 && `${nbOuvertes} cases sont ouvertes.`}
+  </p>
+
+  <ul class="av-grille" id="av-cases" aria-label="Les 24 cases en liste">
+    {cases.map((c) => {
+      const duJour = aujourdhui && c.jour === sceneJour;
+      const classe = c.etat === 'ouverte' ? 'ouverte' : c.etat === 'en-attente' ? 'attente' : 'a-venir';
+      return (
+        <li>
+          <button
+            type="button"
+            id={`jour-${c.jour}`}
+            class:list={['av-case', `av-case--${classe}`, { 'av-case--jour': duJour }]}
+            data-jour={c.jour}
+            disabled={!ouverte(c)}
+            aria-label={etiquette(c)}
+            aria-current={duJour ? 'date' : undefined}
+          >
+            <b>{String(c.jour).padStart(2, '0')}</b>
+            {ouverte(c) && <span class="av-case__lire" aria-hidden="true">▶</span>}
+            <span class="av-case__libelle">
+              {ouverte(c) ? c.titre : c.etat === 'en-attente' ? `Rendez-vous à 7${NBSP}h${NBSP}30` : c.jourSemaine}
+            </span>
+            {duJour && <small>Aujourd’hui</small>}
+            {ouverte(c) && c.offre && <small class="av-case__offre">Avec l’offre de Noël</small>}
+          </button>
+        </li>
+      );
+    })}
+  </ul>
+  <p id="av-annonce" class="av-sr" aria-live="polite"></p>
+
+  <dialog id="av-lecteur-dialogue" class="av-dialogue" aria-labelledby="av-lecteur-titre">
+    <div class="av-dialogue__tete">
+      <p class="av-surtitre" id="av-lecteur-jour"></p>
+      <button type="button" id="av-fermer" class="av-icone" aria-label="Fermer la fenêtre de lecture">×</button>
+    </div>
+    <h2 id="av-lecteur-titre"></h2>
+    <div id="av-lecteur-media" class="av-dialogue__media"></div>
+  </dialog>
+</section>
+
+<script>
+  import { initCalendrier } from './calendrier';
+  initCalendrier();
+</script>

@@ -15,10 +15,13 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import FooterModern from '../components/FooterModern.astro';
-import AventFacade from '../components/avent/AventFacade.astro';
-import AventGrille, { type CaseVue } from '../components/avent/AventGrille.astro';
+import AventCaseDuJour from '../components/avent/AventCaseDuJour.astro';
+import AventMachine from '../components/avent/AventMachine.astro';
 import AventInscription from '../components/avent/AventInscription.astro';
 import AventOffre from '../components/avent/AventOffre.astro';
+import { AFFICHE_GUITARE, AFFICHE_NEUTRE, type CaseVue } from '../components/avent/types';
+import '../styles/avent.css';
+import '../styles/avent-calendrier.css';
 import { ANNEE_AVENT, CASES_AVENT_2026, JOURS_OFFRE, OFFRE_NOEL } from '../data/avent-2026';
 import {
   caseDuJour,
@@ -42,10 +45,10 @@ Astro.response.headers.set('Cache-Control', enTeteCacheCalendrier(CASES_AVENT_20
 const PARIS = 'Europe/Paris';
 const premier = (texte: string) => texte.replace(/(^|\s)1(\s|$)/, '$11er$2');
 const fmtSemaine = new Intl.DateTimeFormat('fr-FR', { timeZone: PARIS, weekday: 'long' });
-const fmtCourt = new Intl.DateTimeFormat('fr-FR', { timeZone: PARIS, weekday: 'short' });
 const fmtLong = new Intl.DateTimeFormat('fr-FR', { timeZone: PARIS, weekday: 'long', day: 'numeric', month: 'long' });
 const fmtCle = new Intl.DateTimeFormat('fr-CA', { timeZone: PARIS, year: 'numeric', month: '2-digit', day: '2-digit' });
-const dateLongue = (d: Date) => premier(fmtLong.format(d));
+const majuscule = (t: string) => t.replace(/^./, (l) => l.toUpperCase());
+const dateLongue = (d: Date) => majuscule(premier(fmtLong.format(d)));
 
 const offreEnCours = now.getTime() <= new Date(OFFRE_NOEL.finIso).getTime();
 
@@ -60,29 +63,34 @@ const titresYouTube = await Promise.all(
 
 const cases: CaseVue[] = CASES_AVENT_2026.map((c, i) => {
   const etat = etats[i];
+  const ouverture = ouvertureCase(c.jour);
   const base = {
     jour: c.jour,
     etat,
-    dateCourte: `${fmtSemaine.format(ouvertureCase(c.jour))} ${c.jour === 1 ? '1er' : c.jour}`,
-    jourCourt: fmtCourt.format(ouvertureCase(c.jour)),
+    date: dateLongue(ouverture),
+    jourSemaine: majuscule(fmtSemaine.format(ouverture)),
   };
+  // Une case qui n'est pas ouverte n'expose ni titre, ni identifiant, ni lien.
   if (etat !== 'ouverte' || !c.youtubeId) return { ...base, offre: false };
   return {
     ...base,
     titre: titreCase(c, titresYouTube[i]),
     embedUrl: urlEmbed(c.youtubeId),
     shortUrl: urlShort(c.youtubeId),
+    affiche: c.instrument === 'guitare' ? AFFICHE_GUITARE : AFFICHE_NEUTRE,
     lien: c.lien,
     offre: offreEnCours && JOURS_OFFRE.includes(c.jour),
   };
 });
 
-// La scène, en haut de page : la case la plus récente dont l'heure est passée.
+// La scène : la case la plus récente dont l'heure est passée, sinon la première.
 const duJour = caseDuJour(CASES_AVENT_2026, now);
-const scene = duJour ? cases[duJour.case.jour - 1] : null;
-const estAujourdhui = scene ? fmtCle.format(ouvertureCase(scene.jour)) === fmtCle.format(now) : false;
+const scene = cases[(duJour?.case.jour ?? 1) - 1];
+const estAujourdhui = duJour ? fmtCle.format(ouvertureCase(scene.jour)) === fmtCle.format(now) : false;
 const prochaine = prochaineOuverture(CASES_AVENT_2026, now);
 const ouvertes = cases.filter((c) => c.etat === 'ouverte');
+// L'offre ne se montre que le jour même d'une case d'offre, une fois sa vidéo ouverte.
+const afficherOffre = estAujourdhui && scene.etat === 'ouverte' && scene.offre;
 
 // ---------- SEO ----------
 const canonical = 'https://musique-facile.fr/calendrier-de-l-avent/';
@@ -117,332 +125,53 @@ const jsonLd = {
 
   <Header />
 
-  <div class="avent theme-main">
-    <section class="av-tete">
-      <div class="av-tete__grille">
-        <h1>Calendrier de l'Avent : une vidéo de musique chaque matin</h1>
-
-        {scene ? (
-          <div class="av-scene" id={`jour-${scene.jour}`}>
-            <h2 class="av-scene__jour">
-              {estAujourdhui ? 'La case du jour' : 'La dernière case ouverte'}, {dateLongue(ouvertureCase(scene.jour))}
-            </h2>
-            {scene.etat === 'ouverte' && scene.embedUrl && scene.shortUrl ? (
-              <>
-                <AventFacade jour={scene.jour} titre={scene.titre ?? ''} embedUrl={scene.embedUrl} shortUrl={scene.shortUrl} />
-                {scene.lien && (
-                  <p class="av-scene__lien">
-                    Pour aller plus loin&nbsp;: <a href={scene.lien.href}>{scene.lien.libelle}</a>
-                  </p>
-                )}
-              </>
-            ) : (
-              <div class="av-scene__attente">
-                <span class="av-scene__num" aria-hidden="true">{scene.jour}</span>
-                <p>Rendez-vous à 7&nbsp;h&nbsp;30</p>
-                <p class="av-scene__note">La vidéo de la case {scene.jour} n'est pas encore en ligne.</p>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div class="av-scene">
-            <div class="av-scene__attente">
-              <span class="av-scene__num" aria-hidden="true">1</span>
-              <p>Rendez-vous à 7&nbsp;h&nbsp;30</p>
-              <p class="av-scene__note">La première case s'ouvre le 1er décembre.</p>
-            </div>
-          </div>
-        )}
-
-        <div class="av-tete__suite">
-          <p class="av-tete__chapo">
-            Du 1er au 24 décembre, une case s'ouvre chaque matin à 7&nbsp;h&nbsp;30, heure de Paris.
+  <main class="av-page" id="contenu">
+    <div class="av-conteneur">
+      <div class="av-ouverture">
+        <section class="av-intro">
+          <p class="av-surtitre">Décembre {ANNEE_AVENT}</p>
+          <h1>Calendrier de l’Avent&nbsp;: <span>une vidéo de musique chaque matin</span></h1>
+          <p class="av-intro__chapo">
+            Du 1er au 24 décembre, une case s’ouvre chaque matin à 7&nbsp;h&nbsp;30, heure de Paris.
             Derrière, une courte vidéo de Fred pour avancer à la guitare, au piano ou au ukulélé.
             Les cases déjà ouvertes restent là, vous pouvez les revoir quand vous voulez.
           </p>
-          {prochaine && (
-            <p class="av-tete__prochaine">
-              Prochaine case&nbsp;: <strong>{dateLongue(prochaine.date)} à 7&nbsp;h&nbsp;30</strong>
+          <div class="av-intro__actions">
+            <a class="av-btn" href="#inscription">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              Recevoir le récapitulatif par email
+            </a>
+            <p class="av-intro__prochaine">
+              {prochaine
+                ? <>Prochaine case&nbsp;: {dateLongue(prochaine.date).toLowerCase()} à 7&nbsp;h&nbsp;30</>
+                : scene.etat === 'ouverte'
+                  ? 'Les cases déjà ouvertes restent disponibles.'
+                  : "La dernière vidéo est en attente de publication."}
             </p>
-          )}
-          <a class="av-tete__bouton" href="#inscription">Recevoir le récapitulatif par email</a>
-        </div>
-
-
-        {scene?.offre && (
-          <div class="av-tete__offre">
-            <AventOffre variante="nuit" />
           </div>
-        )}
-      </div>
-    </section>
+        </section>
 
-    <section class="av-section" aria-labelledby="av-cases-titre">
-      <div class="av-section__tete">
-        <h2 id="av-cases-titre">Les 24 cases</h2>
-        <p>
-          {ouvertes.length === 0 && "Aucune case n'est encore ouverte."}
-          {ouvertes.length === 1 && 'Une case est ouverte. Touchez-la pour lancer sa vidéo.'}
-          {ouvertes.length > 1 && `${ouvertes.length} cases sont ouvertes. Touchez-en une pour lancer sa vidéo.`}
-        </p>
+        <AventCaseDuJour scene={scene} aujourdhui={estAujourdhui} />
       </div>
-      <AventGrille cases={cases} jourEnScene={scene?.jour ?? null} />
-    </section>
 
-    <div class="av-section">
+      <AventMachine
+        cases={cases}
+        sceneJour={scene.jour}
+        aujourdhui={estAujourdhui}
+        prochaineIso={prochaine ? prochaine.date.toISOString() : null}
+      />
+
       <AventInscription />
-    </div>
 
-    <section class="av-section av-noel" aria-labelledby="av-noel-titre">
-      <h2 id="av-noel-titre">Envie de jouer un air de Noël ?</h2>
-      <p>Deux sélections de chansons faciles, avec les accords et les notes, pour jouer en famille le soir du réveillon.</p>
-      <ul>
-        <li><a href="/blog/chansons-noel-faciles-piano-debutant/">Chansons de Noël faciles au piano</a></li>
-        <li><a href="/blog/chansons-noel-faciles-ukulele-debutant/">Chansons de Noël faciles au ukulélé</a></li>
-      </ul>
-    </section>
-  </div>
+      {afficherOffre && <AventOffre />}
+
+      <section class="av-editorial" aria-labelledby="av-noel-titre">
+        <h2 id="av-noel-titre">Envie de jouer un air de Noël ?</h2>
+        <a class="av-lien-ligne" href="/blog/chansons-noel-faciles-piano-debutant/">Chansons de Noël faciles au piano <span aria-hidden="true">→</span></a>
+        <a class="av-lien-ligne" href="/blog/chansons-noel-faciles-ukulele-debutant/">Chansons de Noël faciles au ukulélé <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
 
   <FooterModern />
 </Layout>
-
-<style>
-  .avent {
-    overflow-x: clip;
-  }
-
-  /* ---------- Haut de page : la nuit d'avant 7 h 30 ---------- */
-  .av-tete {
-    padding: calc(80px + var(--space-8)) var(--space-4) var(--space-10);
-    background: var(--brand-900);
-    color: var(--gray-50);
-  }
-
-  .av-tete__grille {
-    display: grid;
-    gap: var(--space-6);
-    max-width: 1120px;
-    margin: 0 auto;
-  }
-
-  .av-tete h1 {
-    margin: 0;
-    max-width: 18ch;
-    font-size: var(--text-responsive-3xl);
-    line-height: 1.15;
-    color: var(--gray-50);
-    text-wrap: balance;
-  }
-
-  .av-tete__chapo {
-    margin: 0;
-    max-width: 34rem;
-    font-size: var(--text-responsive-base);
-    line-height: var(--leading-relaxed);
-    color: var(--brand-100);
-    text-wrap: pretty;
-  }
-
-  .av-tete__prochaine {
-    margin: var(--space-5) 0 0;
-    color: var(--brand-100);
-  }
-
-  .av-tete__prochaine strong {
-    color: var(--ukulele-300);
-    font-weight: var(--font-semibold);
-  }
-
-  .av-tete__bouton {
-    display: inline-flex;
-    align-items: center;
-    min-height: 3rem;
-    margin-top: var(--space-5);
-    padding: var(--space-3) var(--space-6);
-    border: 1px solid var(--ukulele-300);
-    border-radius: var(--radius-full);
-    color: var(--gray-50);
-    font-weight: var(--font-semibold);
-    text-decoration: none;
-  }
-
-  .av-tete__bouton:hover {
-    background: var(--brand-800);
-  }
-
-  .av-tete :focus-visible {
-    outline-color: var(--ukulele-300);
-  }
-
-  .av-scene {
-    scroll-margin-top: 6.5rem;
-  }
-
-  /* Sur mobile, la porte du jour doit tenir dans le premier écran, bouton compris. */
-  @media (max-width: 859px) {
-    .av-scene :global(.av-facade),
-    .av-scene__attente {
-      max-width: min(20rem, 62vw);
-    }
-  }
-
-  .av-scene__jour {
-    margin: 0 0 var(--space-3);
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    font-weight: var(--font-semibold);
-    color: var(--ukulele-300);
-    text-align: center;
-  }
-
-  .av-scene__lien {
-    margin: var(--space-2) 0 0;
-    font-size: var(--text-sm);
-    text-align: center;
-    color: var(--brand-100);
-  }
-
-  .av-scene__lien a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--gray-50);
-    font-weight: var(--font-semibold);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .av-scene__attente {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    width: 100%;
-    max-width: 20rem;
-    aspect-ratio: 9 / 16;
-    margin-inline: auto;
-    padding: var(--space-6);
-    border: 1px dashed var(--brand-300);
-    border-radius: var(--radius-lg);
-  }
-
-  .av-scene__attente p {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--text-xl);
-    font-weight: var(--font-semibold);
-  }
-
-  .av-scene__attente .av-scene__note {
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: var(--font-normal);
-    color: var(--brand-100);
-  }
-
-  .av-scene__num {
-    font-family: var(--font-heading);
-    font-size: clamp(5rem, 28vw, 7.5rem);
-    font-weight: var(--font-bold);
-    line-height: var(--leading-none);
-    font-variant-numeric: tabular-nums;
-    color: var(--brand-300);
-  }
-
-  @media (min-width: 860px) {
-    .av-tete {
-      padding: calc(80px + var(--space-12)) var(--space-8) var(--space-16);
-    }
-
-    .av-tete__grille {
-      grid-template-columns: minmax(0, 1fr) 20rem;
-      grid-template-rows: auto auto 1fr;
-      column-gap: var(--space-16);
-      align-items: start;
-    }
-
-    .av-tete h1 {
-      padding-top: var(--space-8);
-    }
-
-    .av-tete__suite {
-      grid-column: 1;
-      grid-row: 2;
-    }
-
-    .av-scene {
-      grid-column: 2;
-      grid-row: 1 / span 3;
-    }
-
-    .av-tete__offre {
-      grid-column: 1;
-      grid-row: 3;
-      max-width: 34rem;
-    }
-  }
-
-  /* ---------- Sections ---------- */
-  .av-section {
-    max-width: calc(1120px + 2 * var(--space-4));
-    margin: 0 auto;
-    padding: var(--space-12) var(--space-4) 0;
-  }
-
-  .av-section:last-child {
-    padding-bottom: var(--space-16);
-  }
-
-  .av-section__tete {
-    margin-bottom: var(--space-6);
-  }
-
-  .av-section h2 {
-    margin: 0 0 var(--space-2);
-    font-size: var(--text-responsive-2xl);
-    text-wrap: balance;
-  }
-
-  .av-section__tete p,
-  .av-noel p {
-    margin: 0;
-    max-width: 38rem;
-    color: var(--text-secondary);
-    line-height: var(--leading-relaxed);
-    text-wrap: pretty;
-  }
-
-  .av-noel ul {
-    display: grid;
-    gap: 0 var(--space-8);
-    margin: var(--space-3) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (min-width: 640px) {
-    .av-noel ul {
-      grid-template-columns: repeat(2, max-content);
-    }
-  }
-
-  .av-noel a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--theme-ink);
-    font-weight: var(--font-semibold);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  @media (min-width: 860px) {
-    .av-section {
-      max-width: calc(1120px + 2 * var(--space-8));
-      padding: var(--space-16) var(--space-8) 0;
-    }
-
-    .av-section:last-child {
-      padding-bottom: var(--space-20);
-    }
-  }
-</style>

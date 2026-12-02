@@ -5,10 +5,16 @@
  */
 export function creerLecteur(embedUrl: string, titre: string): HTMLIFrameElement {
   const iframe = document.createElement('iframe');
+  iframe.className = 'av-lecteur';
   iframe.src = embedUrl;
   iframe.title = titre;
   iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  iframe.allowFullscreen = true;
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   return iframe;
+}
+
+/** Retire l'iframe (et donc la connexion à YouTube) du conteneur. */
+export function retirerLecteur(hote: HTMLElement): void {
+  hote.querySelector('iframe')?.removeAttribute('src');
+  hote.replaceChildren();
 }

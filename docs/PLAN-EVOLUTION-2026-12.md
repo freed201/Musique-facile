@@ -20,7 +20,7 @@ Issu de l'audit du 1er décembre 2026 (page d'accueil, Search Console, Bing Webm
 
 ## Lot A — Calendrier de l'Avent (priorité, la case 1 est sortie le 1er décembre)
 
-Statut : EN COURS — PR #83 non fusionnée. Logique, inscription et SEO validables ; **design refusé par Fred le 1er décembre** (bloc d'accueil froid et peu visible, page sans esprit de Noël). Refonte du design confiée à OpenAI avec le brief `seo-audit/rapports/2026-12-01-prompt-design-avent-openai.md` : propositions en images, puis ZIP (tokens, maquettes, assets SVG, prototype HTML) à intégrer sur cette même branche.
+Statut : EN REVUE — PR #83 non fusionnée. Le premier design a été refusé par Fred le 1er décembre (froid, peu visible). Le 2 décembre, il a retenu le design « machine à bille » produit à partir du brief `seo-audit/rapports/2026-12-01-prompt-design-avent-openai.md` : une illustration de machine musicale où la bille avance d'une case chaque matin, avec la vue en liste, l'affiche de la case du jour et le nouveau bloc d'accueil. Sans le titre « La fugue de la bille », et sans nouvelles images : affiche guitare pour les cases guitare, recadrage neutre de la machine (`apercu.webp`) pour les autres. Images dans `public/images/avent/` (232 Ko). La logique serveur, l'inscription et le SEO sont inchangés.
 
 Réalisé :
 - Page `/calendrier-de-l-avent/` rendue côté serveur (`prerender = false`) : les cases s'ouvrent à 7 h 30 sans redéploiement ; cache CDN calé sur la prochaine ouverture (30 à 600 s). Données dans `src/data/avent-2026.ts` : pour ajouter un short, renseigner `youtubeId` (le titre public YouTube est repris tout seul si `titre` est vide).

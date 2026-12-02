@@ -29,6 +29,12 @@ export interface CaseAvent {
   titre?: string;
   /** Tuto du blog ou cours lié à la vidéo. */
   lien?: LienCase;
+  /**
+   * Instrument de la vidéo : choisit l'affiche de la case du jour. Une seule
+   * affiche existe pour l'instant (guitare) ; sans instrument, ou pour les
+   * autres, la page utilise l'aperçu neutre de la machine.
+   */
+  instrument?: 'guitare' | 'piano' | 'ukulele' | 'solfege';
 }
 
 export { ANNEE_AVENT } from './avent-annee';
@@ -61,6 +67,7 @@ const details: Record<number, Omit<CaseAvent, 'jour' | 'youtubeId'>> = {
   1: {
     titre: "Progresser à la guitare : le déclic n'arrivera jamais",
     lien: { href: '/cours/cours-de-guitare/', libelle: 'Le cours de guitare' },
+    instrument: 'guitare',
   },
 };
 
