@@ -369,11 +369,13 @@ const checkedOnLabel = checkedOnDate
     justify-content: center;
     gap: var(--space-4);
     margin-top: var(--space-6);
+    max-width: 100%;
   }
 
   .carousel-btn {
-    width: 40px;
-    height: 40px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-full);
     background: var(--bg-card);
     border: 1px solid var(--border-default);
@@ -393,6 +395,9 @@ const checkedOnLabel = checkedOnDate
 
   .carousel-dots {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-width: 0;
     gap: var(--space-2);
   }
 

@@ -624,7 +624,9 @@ const menuItems = [
     backdrop-filter: blur(10px);
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
+    /* Le panneau fermé (translateX(100%)) est clippé par l'overlay fixe : il ne doit jamais élargir la page */
+    overflow: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
     z-index: 999;
   }
 
@@ -838,18 +840,28 @@ const menuItems = [
     });
 
     // Mobile menu toggle
+    const setMobileMenu = (open: boolean) => {
+      mobileBtn?.classList.toggle('active', open);
+      mobileOverlay?.classList.toggle('active', open);
+      mobileBtn?.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
     mobileBtn?.addEventListener('click', () => {
-      mobileBtn.classList.toggle('active');
-      mobileOverlay?.classList.toggle('active');
-      document.body.style.overflow = mobileOverlay?.classList.contains('active') ? 'hidden' : '';
+      setMobileMenu(!mobileOverlay?.classList.contains('active'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileOverlay?.classList.contains('active')) {
+        setMobileMenu(false);
+        (mobileBtn as HTMLElement | null)?.focus();
+      }
     });
 
     // Close mobile menu on overlay click
     mobileOverlay?.addEventListener('click', (e) => {
       if (e.target === mobileOverlay) {
-        mobileBtn?.classList.remove('active');
-        mobileOverlay.classList.remove('active');
-        document.body.style.overflow = '';
+        setMobileMenu(false);
       }
     });
 

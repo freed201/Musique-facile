@@ -95,6 +95,18 @@ export const videos: ProofStat = {
     'Décompte interne des vidéos de cours disponibles sur la plateforme de diffusion, confirmé par Fred Fieffé le 2026-09-01.',
 };
 
+/**
+ * Vues cumulées de la chaîne YouTube Musique Facile.
+ * Relevé du 1er décembre 2026 : 16 981 531 vues, 82,8 k abonnés, 1 480 vidéos.
+ * Arrondi à la baisse. Non animé : « 16 M+ » ne se compte pas.
+ */
+export const youtubeViews: ProofStat = {
+  display: '16 M+',
+  counter: null,
+  source:
+    'Statistiques publiques de la chaîne https://www.youtube.com/@Musique-Facile, relevées le 2026-12-01 : 16 981 531 vues.',
+};
+
 /** Années d'enseignement de Fred Fieffé. */
 export const teachingYears: ProofStat = {
   display: '15 ans',

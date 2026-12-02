@@ -20,7 +20,7 @@ Issu de l'audit du 1er décembre 2026 (page d'accueil, Search Console, Bing Webm
 
 ## Lot A — Calendrier de l'Avent (priorité, la case 1 est sortie le 1er décembre)
 
-Statut : EN REVUE — PR #83 non fusionnée. Le premier design a été refusé par Fred le 1er décembre (froid, peu visible). Le 2 décembre, il a retenu le design « machine à bille » produit à partir du brief `seo-audit/rapports/2026-12-01-prompt-design-avent-openai.md` : une illustration de machine musicale où la bille avance d'une case chaque matin, avec la vue en liste, l'affiche de la case du jour et le nouveau bloc d'accueil. Sans le titre « La fugue de la bille », et sans nouvelles images : affiche guitare pour les cases guitare, recadrage neutre de la machine (`apercu.webp`) pour les autres. Images dans `public/images/avent/` (232 Ko). La logique serveur, l'inscription et le SEO sont inchangés.
+Statut : FAIT — PR #83 fusionnée le 2 décembre 2026. Le premier design a été refusé par Fred le 1er décembre (froid, peu visible). Le 2 décembre, il a retenu le design « machine à bille » produit à partir du brief `seo-audit/rapports/2026-12-01-prompt-design-avent-openai.md` : une illustration de machine musicale où la bille avance d'une case chaque matin, avec la vue en liste, l'affiche de la case du jour et le nouveau bloc d'accueil. Sans le titre « La fugue de la bille », et sans nouvelles images : affiche guitare pour les cases guitare, recadrage neutre de la machine (`apercu.webp`) pour les autres. Images dans `public/images/avent/` (232 Ko). La logique serveur, l'inscription et le SEO sont inchangés.
 
 Réalisé :
 - Page `/calendrier-de-l-avent/` rendue côté serveur (`prerender = false`) : les cases s'ouvrent à 7 h 30 sans redéploiement ; cache CDN calé sur la prochaine ouverture (30 à 600 s). Données dans `src/data/avent-2026.ts` : pour ajouter un short, renseigner `youtubeId` (le titre public YouTube est repris tout seul si `titre` est vide).
@@ -54,7 +54,18 @@ Reste pour Fred :
 
 ## Lot B — Urgences
 
-Statut : À FAIRE
+Statut : EN REVUE — branche `fix/urgences-lot-b`, PR #84 à valider par Fred (rebasée sur master après la fusion du Lot A, le 2 décembre 2026).
+
+Réalisé :
+- Débordement mobile : la cause n'était pas le menu mais la rangée de pastilles du carrousel de témoignages (433 px) ; `/faq/` débordait aussi (394 px, cartes décalées avant animation). Les deux corrigés ; le menu mobile gagne `aria-expanded` à jour et la fermeture par Échap.
+- Mentions : corrigées sur l'accueil comme demandé, et « certifié » retiré partout où il qualifiait Fred (`/a-propos/`, `/faq/`, `About`, `Avantages`, `FAQ`) ; « +15 000 personnes » retiré aussi de `QuizCTA`.
+- Accueil : le Pack à 99 € passe devant les cours seuls, plus de « Plus populaire » sur le piano à 299 €.
+- `/offre/` réécrite sur l'offre de Noël à partir de la branche d'exploration, sans ses polices ni sa palette (système visuel actuel du site). Le code n'est pas affiché. Après le 31 décembre, bascule côté navigateur vers le Pack à 99 €.
+
+Reste pour Fred :
+- Le `<title>` et la meta description de `/offre/` ne changent qu'au prochain déploiement : **redéployer le 1er janvier** (le cron de publication programmée ne reconstruit que les jours où un article paraît).
+- Valider : le code vaut-il pour les quatre Packs, Piano Avancé compris ? Prix « seul » des formations dans les cartes, à garder ? Promesses reprises de l'exploration (accès sous 24 h, Fred répond lui-même, 30 jours, trois semaines au ukulélé).
+- « Certificat de réussite », « Support prioritaire », « Conformité PCI », « Sans condition ni question » dans le bloc tarifs de l'accueil : à vérifier au Lot C.
 
 1. **Bug mobile** : le menu mobile fermé (`Header.astro`, `.mobile-menu` rangé hors écran à droite) élargit la page à 433 px sur un écran de 390 px. Corriger sans casser l'ouverture du menu.
 2. **Mentions à corriger** :
