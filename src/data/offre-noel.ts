@@ -215,7 +215,7 @@ export const noelFaq: FaqItem[] = [
 export const offerFaq: FaqItem[] = [
   {
     q: "Comment accéder aux cours après l'achat ?",
-    a: "Vous recevez vos accès par e-mail dans les 24 heures. Vous vous connectez sur la plateforme de l'école et vous commencez. L'accès n'expire pas.",
+    a: "Vous recevez vos accès par e-mail dès le paiement. Vous vous connectez sur la plateforme de l'école et vous commencez. L'accès n'expire pas.",
   },
   {
     q: "Peut-on tester avant d'acheter ?",

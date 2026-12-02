@@ -64,7 +64,7 @@ Réalisé :
 
 Reste pour Fred :
 - Le `<title>` et la meta description de `/offre/` ne changent qu'au prochain déploiement : **redéployer le 1er janvier** (le cron de publication programmée ne reconstruit que les jours où un article paraît).
-- Valider : le code vaut-il pour les quatre Packs, Piano Avancé compris ? Prix « seul » des formations dans les cartes, à garder ? Promesses reprises de l'exploration (accès sous 24 h, Fred répond lui-même, 30 jours, trois semaines au ukulélé).
+- Décidé le 2 décembre : le code FALALA vaut pour les quatre Packs, Piano Avancé compris. Arbitrages « bonnes pratiques » : les prix des formations vendues seules restent dans les cartes (relevés sur les fiches, étiquetés comme tels, jamais présentés comme ancien prix) ; « accès sous 24 heures » remplacé par « dès le paiement », comme les fiches cours (« Accès immédiat ») ; « trois semaines » au ukulélé conservé (promesse de la fiche ukulélé) ; badge du Pack sur l'accueil ramené à « Recommandé ».
 - « Certificat de réussite », « Support prioritaire », « Conformité PCI », « Sans condition ni question » dans le bloc tarifs de l'accueil : à vérifier au Lot C.
 
 1. **Bug mobile** : le menu mobile fermé (`Header.astro`, `.mobile-menu` rangé hors écran à droite) élargit la page à 433 px sur un écran de 390 px. Corriger sans casser l'ouverture du menu.
