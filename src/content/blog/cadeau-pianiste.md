@@ -172,7 +172,7 @@ Soit 307 € séparément. Ce n'est pas un Pack pour débuter. Le détail des de
 
 ### La carte cadeau du Pack Piano
 
-Pour l'offrir, il y a la [carte cadeau du Pack Piano](/carte-cadeau/), à 99 €, payable par carte bancaire ou PayPal. La personne qui la reçoit choisit entre le Pack Piano Débutant et le Pack Piano Avancé.
+Pour l'offrir, il y a la [carte cadeau du Pack Piano](/carte-cadeau/), à 99 €, payable par carte bancaire. La personne qui la reçoit choisit entre le Pack Piano Débutant et le Pack Piano Avancé.
 
 Vous recevez par e-mail le code, un bon à imprimer et le mode d'emploi. Sur le bon, un QR code mène à la page qui explique comment profiter de son Pack. Il n'y a plus qu'à le glisser sous le sapin.
 

@@ -123,7 +123,7 @@ Pour commencer sans rien payer, lisez mon guide pour [débuter le ukulélé avec
 
 [![Écran du cours de ukulélé : Fred joue, le diagramme d'accord s'affiche à côté](/images/blog/cadeaux/pack-ukulele.webp)](/offre/) Pour aller plus loin, mon **[Pack Ukulélé](/offre/)** réunit trois formations pour 99 € : le Cours Ukulélé Débutant (79 € seul), La Rythmique au ukulélé (79 € seule) et Le Shuffle (29 € seul). Soit 187 € si on les achetait séparément. Paiement unique, accès à vie, garantie 15 jours remboursé.
 
-Pour l'offrir à l'autre parent, à un grand-parent ou à un grand frère, il y a la [carte cadeau du Pack Ukulélé](/carte-cadeau/), à 99 €, payable par carte bancaire ou PayPal. Vous recevez par e-mail le code, un bon à imprimer et le mode d'emploi. Sur le bon, un QR code mène à la page qui explique comment profiter de son Pack.
+Pour l'offrir à l'autre parent, à un grand-parent ou à un grand frère, il y a la [carte cadeau du Pack Ukulélé](/carte-cadeau/), à 99 €, payable par carte bancaire. Vous recevez par e-mail le code, un bon à imprimer et le mode d'emploi. Sur le bon, un QR code mène à la page qui explique comment profiter de son Pack.
 
 ## Jouer ensemble : les comptines
 

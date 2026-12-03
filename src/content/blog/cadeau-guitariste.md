@@ -213,7 +213,7 @@ Le cœur du Pack, c'est Guitare Odyssée : une année entière à tester énorm�
 
 ### La carte cadeau du Pack Guitare
 
-Pour offrir le Pack Guitare, il y a la [carte cadeau Musique Facile](/carte-cadeau/), à 99 €, payable par carte bancaire ou PayPal.
+Pour offrir le Pack Guitare, il y a la [carte cadeau Musique Facile](/carte-cadeau/), à 99 €, payable par carte bancaire.
 
 Vous recevez par e-mail le code, une image à imprimer (le bon cadeau) et le mode d'emploi. Sur le bon imprimé, un QR code mène à la page qui explique comment profiter de son Pack. Il n'y a plus qu'à le glisser sous le sapin.
 

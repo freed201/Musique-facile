@@ -154,7 +154,7 @@ Il convient à celui qui vient de recevoir son premier ukulélé comme à celui 
 
 ### La carte cadeau du Pack Ukulélé
 
-Pour l'offrir, il y a la [carte cadeau du Pack Ukulélé](/carte-cadeau/), à 99 €, payable par carte bancaire ou PayPal.
+Pour l'offrir, il y a la [carte cadeau du Pack Ukulélé](/carte-cadeau/), à 99 €, payable par carte bancaire.
 
 Vous recevez par e-mail le code, un bon à imprimer et le mode d'emploi. Sur le bon, un QR code mène à la page qui explique comment profiter de son Pack. Il ne reste qu'à le glisser dans une enveloppe.
 
