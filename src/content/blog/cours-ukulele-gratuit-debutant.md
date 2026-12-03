@@ -126,7 +126,9 @@ C'est le cœur de l'épisode 12, et la raison pour laquelle le ukulélé est un 
 Former les positions te prendra une journée. Passer de l'une à l'autre sans casser le tempo, plutôt deux à trois semaines. Entraîne-toi sur un aller-retour C → Am pendant deux minutes, lentement, avant d'ajouter F. La liste détaillée des [5 accords indispensables au ukulélé](/blog/5-accords-indispensables-jouer-100-chansons-ukulele/) complète la série avec Dm.
 
 ::: tip
+
 Garde ton ukulélé sorti de son étui, posé sur un fauteuil ou accroché au mur. Un instrument rangé dans une housse au fond d'un placard, c'est trois semaines d'arrêt garanties. Tu joues parce qu'il est là, sous la main, quand tu passes devant.
+
 :::
 
 ## Combien de temps faut-il pour jouer sa première chanson ?

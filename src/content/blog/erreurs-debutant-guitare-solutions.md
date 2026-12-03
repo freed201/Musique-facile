@@ -60,7 +60,9 @@ faqs:
 4️⃣ **Testez chaque corde une par une** pour identifier celles qui posent problème.  
 
 ::: tip
+
 Exercice rapide : Jouez chaque corde individuellement sur un accord pour vérifier qu’elle sonne bien.
+
 :::
 
 ---
@@ -79,7 +81,9 @@ Exercice rapide : Jouez chaque corde individuellement sur un accord pour vérifi
 4️⃣ **Ajoutez le métronome** progressivement pour accélérer le changement.  
 
 ::: info
+
 Astuce : Imaginez mentalement l’accord suivant avant de le jouer pour anticiper la position de vos doigts.
+
 :::
 
 ---
@@ -100,7 +104,9 @@ Astuce : Imaginez mentalement l’accord suivant avant de le jouer pour anticipe
    - **Debout ?** Ajustez la sangle pour que le manche soit **à hauteur de poitrine**.  
 
 ::: warning
+
 Attention : Faites des pauses si vous ressentez des douleurs et étirez vos doigts avant chaque session.
+
 :::
 
 ---
@@ -116,7 +122,9 @@ Attention : Faites des pauses si vous ressentez des douleurs et étirez vos doig
 4️⃣ **Entraînez-vous sur une chanson simple** avec des battements réguliers (ex. *Knockin’ on Heaven’s Door*).  
 
 ::: info
+
 Une bonne rythmique est plus importante qu’une exécution parfaite des accords !
+
 :::
 
 ---
@@ -131,7 +139,9 @@ Une bonne rythmique est plus importante qu’une exécution parfaite des accords
 3️⃣ **Si vous jouez en groupe, accordez-vous avec les autres musiciens.**  
 
 ::: tip
+
 Une guitare bien accordée = un apprentissage plus agréable et motivant !
+
 :::
 
 ---
@@ -147,7 +157,9 @@ Une guitare bien accordée = un apprentissage plus agréable et motivant !
 4️⃣ **Rendez la pratique fun** : jouez des morceaux que vous aimez !  
 
 ::: info
+
 L’important, c’est la régularité ! Même 5 minutes par jour sont mieux que rien.
+
 :::
 
 ---

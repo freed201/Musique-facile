@@ -53,7 +53,9 @@ Un bon placement des doigts permet d’obtenir un son clair, sans grésillements
 ✅ **Gardez votre poignet détendu**, évitez de trop le plier vers l’intérieur.  
 
 ::: tip
+
 Si vos doigts touchent les cordes d’à côté, essayez de les repositionner légèrement.
+
 :::
 
 ---
@@ -69,7 +71,9 @@ Voici les erreurs fréquentes chez les débutants et leurs solutions :
 | Douleurs aux doigts | C’est normal au début ! Jouez 10-15 min par jour pour renforcer vos doigts progressivement. |
 
 ::: info
+
 En 1 à 2 semaines de pratique régulière, vos doigts s’habitueront à la pression des cordes.
+
 :::
 
 ---
@@ -90,7 +94,9 @@ L’enchaînement rapide des accords est un défi pour beaucoup de débutants. V
    - **Em → D → C → G**  
 
 ::: tip
+
 Cet exercice muscle la mémoire musculaire et améliore votre rapidité.
+
 :::
 
 ---
@@ -103,10 +109,12 @@ Jouer **en rythme** est essentiel pour sonner bien, même avec des accords simpl
 ✅ Jouer vos morceaux préférés sans accélérer ou ralentir involontairement  
 
 ::: info
+
 Comment l’utiliser ?  
 1⃣ Réglez le métronome sur 40 BPM (lenteur extrême).  
 2⃣ Changez d’accord à chaque clic du métronome.  
 3⃣ Une fois fluide, augmentez progressivement la vitesse (50  60  70 BPM).
+
 :::
 
 💡 *Vous pouvez aussi utiliser des applications gratuites comme "Soundbrenner" sur smartphone.*  
