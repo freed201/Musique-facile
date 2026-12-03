@@ -11,7 +11,7 @@ dateModified: "2026-12-03"
 introduction: "Le bon cadeau pour un guitariste dépend de deux choses : depuis combien de temps il joue, et sur quelle guitare (classique, folk ou électrique). S'il débute, un accordeur à pince, un capodastre ou un livre de chansons. S'il joue depuis longtemps, visez ce qu'il n'a sûrement pas : un grand livre de théorie, un ukulélé, une carte son pour s'enregistrer."
 faqs:
   - question: "Quel cadeau offrir à un guitariste pour moins de 50 € ?"
-    answer: "Un accordeur à pince (environ 14 €), un assortiment de médiators (7,50 €), un capodastre Shubb (21,90 €), un support mural (5,90 €) ou un livre de chansons (autour de 25 €). Pour une guitare électrique, un ampli casque Vox amPlug 3 coûte 39 €. Vérifiez seulement le type de guitare avant d'acheter un capodastre ou des cordes."
+    answer: "Un accordeur à pince (environ 14 €), un assortiment de médiators (7,25 €), un capodastre Shubb (21,90 €), un support mural (5,90 €) ou un livre de chansons (autour de 25 €). Pour une guitare électrique, un ampli casque Vox amPlug 3 coûte 39 €. Vérifiez seulement le type de guitare avant d'acheter un capodastre ou des cordes."
   - question: "Faut-il offrir un ampli de la même marque que la guitare ?"
     answer: "Non, peu importe. N'importe quel ampli pour guitare électrique fonctionne avec n'importe quelle guitare électrique : le câble jack est le même partout. Ce qui compte, c'est l'endroit où il joue (appartement ou non), son style, et le matériel qu'il possède déjà. En cas de doute, un ampli casque à 39 € est moins risqué qu'un gros ampli."
   - question: "Comment choisir un cadeau pour un guitariste quand on n'y connaît rien ?"
@@ -44,7 +44,7 @@ Ma règle tient en une phrase : offrez-lui quelque chose qu'il n'aurait pas ache
 | **Une carte son** pour s'enregistrer | dès 88 € | Le guitariste électrique qui veut progresser |
 | **Ma formation Piano pour guitaristes** | 99 € | Celui qui veut comprendre l'harmonie |
 
-Vous ne jouez pas et vous avez peur de vous tromper ? Trois cadeaux passent avec toutes les guitares : un accordeur à pince (13,90 €), un assortiment de médiators (7,50 €), ou la [carte cadeau du Pack Guitare](/carte-cadeau/) (99 €).
+Vous ne jouez pas et vous avez peur de vous tromper ? Trois cadeaux passent avec toutes les guitares : un accordeur à pince (13,90 €), un assortiment de médiators (7,25 €), ou la [carte cadeau du Pack Guitare](/carte-cadeau/) (99 €).
 
 ## Vous ne jouez pas : comment éviter d'offrir ce qu'il a déjà ?
 
@@ -153,7 +153,7 @@ Un débutant n'a souvent que sa guitare. Presque tout lui est utile, et rien n'a
 
 Un Shubb coûte plus cher qu'un capodastre premier prix, mais sa pression se règle. En cas de doute sur le modèle, montrez la photo de la guitare au vendeur.
 
-**Des médiators assortis.** Le [Dunlop Variety Pack](https://www.algam-webstore.fr/dunlop-variety-pack-light-et-medium-sachet-de-12-66115.html) en contient douze, de plusieurs épaisseurs, pour 7,50 €. Le bon cadeau d'accompagnement : un débutant ne sait pas encore quelle épaisseur lui convient, et il les perd tous.
+**Des médiators assortis.** Le Dunlop Variety Pack en contient douze, de plusieurs épaisseurs, pour 7,25 € [sur Amazon](https://www.amazon.fr/dp/B0055V7UR0?tag=wwwguitarefac-21). Le bon cadeau d'accompagnement : un débutant ne sait pas encore quelle épaisseur lui convient, et il les perd tous.
 
 **Un livre de chansons.** Un débutant veut jouer des morceaux qu'il connaît.
 
@@ -223,7 +223,7 @@ C'est le plus beau cadeau, et le plus risqué. Pour un débutant, trois repères
 
 1. **Classique, folk ou électrique ?** Classique : cordes en nylon, plus douces sous les doigts. Folk : cordes en acier, le son de la chanson et de la pop. Électrique : pour le rock. Demandez-lui ce qu'il écoute.
 2. **Une électrique ne s'offre jamais seule.** Il faut au moins un câble et un ampli, ou un ampli casque.
-3. **Pour un enfant, une taille réduite.** Une classique 3/4 comme la [Yamaha CS40](https://www.sonovente.com/yamaha-cs40-p19999.html) coûte 129 € chez SonoVente.
+3. **Pour un enfant, une taille réduite.** Une classique 3/4 comme la Yamaha CS40II coûte 112 € [sur Amazon](https://www.amazon.fr/dp/B005WAG84K?tag=wwwguitarefac-21).
 
 Côté budget, voici deux guitares de débutant sérieuses, relevées chez Woodbrass le 3 décembre :
 

@@ -101,7 +101,7 @@ Un soprano, le plus petit des formats courants, entre 25 et 50 €. Voici ceux q
 
 [![Pack ukulélé soprano Harley Benton avec housse et accordeur](/images/blog/cadeaux/harley-benton-ukulele-pack.webp)](https://www.thomann.fr/harley_benton_ukulele_pack.htm?offid=1&affid=4437) Le **pack Harley Benton**, 24,80 € [chez Thomann](https://www.thomann.fr/harley_benton_ukulele_pack.htm?offid=1&affid=4437), noté 4,3/5 sur 130 avis. Dans le carton : le ukulélé soprano, une housse, un accordeur à pince, un jeu de cordes de rechange, des médiators et une fiche avec les premiers accords. C'est le choix pratique quand on n'a rien à la maison.
 
-Sous la vidéo, je cite aussi le Kala Ukadelic Frost Bite. Je n'ai pas trouvé sa fiche chez Thomann France ni chez Woodbrass aujourd'hui, donc je ne vous mets pas de lien.
+Sous la vidéo, je cite aussi le **Kala Ukadelic Frost Bite**, un soprano couleur givre : 45,90 € [sur Amazon](https://www.amazon.fr/dp/B08518GPVF?tag=wwwguitarefac-21), où il en restait deux exemplaires le 3 décembre.
 
 **À prévoir :** un accordeur, si vous ne prenez pas le pack. Un ukulélé désaccordé sonne faux, même s'il est bon. Le [Thomann CTU-10](https://www.thomann.fr/thomann_ctu10.htm?offid=1&affid=4437) se pince sur la tête de l'instrument et coûte 6,90 €, pile non fournie.
 
@@ -147,6 +147,6 @@ Quand il commence des cours. À partir du CP, avec un professeur de guitare : l�
 
 Tout ce que j'ai dit plus haut concerne la guitare qu'on offre « comme ça », à 20 ou 40 €, au rayon jouets. Une guitare d'étude en taille réduite n'a rien à voir.
 
-Je ne vous donne pas de tableau des tailles par âge : demandez au professeur, il verra l'enfant avec l'instrument dans les mains. Pour situer le budget, une classique 3/4 comme la [Yamaha CS40](https://www.sonovente.com/yamaha-cs40-p19999.html) coûte 129 € chez SonoVente, et Yamaha décline plusieurs [formats réduits dans sa série CS](https://fr.yamaha.com/fr/musical-instruments/guitars-basses-amps/products/classical-nylon-guitars/cs/).
+Je ne vous donne pas de tableau des tailles par âge : demandez au professeur, il verra l'enfant avec l'instrument dans les mains. Pour situer le budget, une classique 3/4 comme la Yamaha CS40II coûte 112 € [sur Amazon](https://www.amazon.fr/dp/B005WAG84K?tag=wwwguitarefac-21), et Yamaha décline plusieurs [formats réduits dans sa série CS](https://fr.yamaha.com/fr/musical-instruments/guitars-basses-amps/products/classical-nylon-guitars/cs/).
 
 D'ici là, il aura gratté son ukulélé avec vous. Mes filles ont eu des ukulélés.

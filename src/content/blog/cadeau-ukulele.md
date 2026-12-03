@@ -88,7 +88,7 @@ Je ne vais pas vous mentir, ce n'est pas le plus jouable : c'est petit, et les d
 
 Ortega recommande de l'accorder plus haut que les autres, en la-ré-fa dièse-si. Les formes d'accords restent les mêmes, mais chaque accord sonne un ton plus haut : la forme que mes tutos appellent do sonne ré.
 
-**À savoir :** au 3 décembre, le Keiki vendu chez Thomann (K1-MM-L, 44 €) est une version pour gaucher. Je n'ai pas trouvé de version droitier disponible en France à vous recommander. Côté MOTU, il existe un sopranino à 160 € sur leur [catalogue](https://www.ukulele-motu.fr/7-motu).
+**À savoir :** au 3 décembre, le Keiki vendu chez Thomann (K1-MM-L, 44 €) est une version pour gaucher. Pour un droitier, le Keiki K1 vert forêt (K1-GR) est à 88,24 € [sur Amazon](https://www.amazon.fr/dp/B07MTP5J7S?tag=wwwguitarefac-21), avec un seul exemplaire en stock ce jour-là. Côté MOTU, il existe un sopranino à 160 € sur leur [catalogue](https://www.ukulele-motu.fr/7-motu).
 
 ### Un banjolélé, pour changer de son
 
@@ -172,7 +172,7 @@ Et si le cadeau est pour l'enfant lui-même, surtout un tout-petit, lisez d'abor
 
 ### Une méthode papier
 
-Certains préfèrent un livre posé sur le pupitre à une vidéo. [Le ukulélé pour les nuls](https://www.cultura.com/p-le-ukulele-pour-les-nuls-9782754043007.html), d'Alistair Wood, coûte 24,95 € chez Cultura. Il s'adresse à un grand débutant, adolescent ou adulte.
+Certains préfèrent un livre posé sur le pupitre à une vidéo. Le ukulélé pour les nuls, d'Alistair Wood, coûte 24,95 € [sur Amazon](https://www.amazon.fr/dp/2754043004?tag=wwwguitarefac-21). Il s'adresse à un grand débutant, adolescent ou adulte.
 
 ## Quels cadeaux éviter pour un joueur de ukulélé ?
 

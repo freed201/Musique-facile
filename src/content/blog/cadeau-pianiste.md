@@ -143,7 +143,7 @@ Là, oubliez les accessoires. Il a son casque, sa pédale, ses habitudes.
 
 [![Partition Henle de la Ballade en sol mineur op. 23 de Chopin](/images/blog/cadeaux/henle-chopin-ballade-op-23.webp)](https://woodbrass.com/products/henle-verlag-chopin-f-ballade-g-minor-op-23-37872?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115) **Une belle partition**, choisie pour lui. Un exemple : la Ballade en sol mineur op. 23 de Chopin, dans l'édition Henle, coûte 10,10 € [chez Woodbrass](https://woodbrass.com/products/henle-verlag-chopin-f-ballade-g-minor-op-23-37872?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115). C'est une pièce pour pianiste confirmé. Avant d'acheter, demandez-lui (ou demandez à son entourage) un morceau qu'il joue en ce moment : un vendeur de partitions en déduit son niveau.
 
-**Un kit d'entretien**, s'il a un piano acoustique laqué. Le MusicNomad MN132 réunit un produit pour les finitions brillantes, un nettoyant pour les touches et un chiffon : 32,20 € [chez SonoVente](https://www.sonovente.com/musicnomad-mn132-kit-the-piano-one-et-key-one-chiffon-inclus-p106424.html). Sur un piano mat ou satiné, abstenez-vous.
+**Un kit d'entretien**, s'il a un piano acoustique laqué. Le MusicNomad MN132 réunit un produit pour les finitions brillantes, un nettoyant pour les touches et un chiffon : 24,46 € [sur Amazon](https://www.amazon.fr/dp/B0149G99SO?tag=wwwguitarefac-21). Sur un piano mat ou satiné, abstenez-vous.
 
 Et les deux valeurs sûres pour ce profil : La partition intérieure, et mon Pack Piano Avancé, que je détaille juste après.
 
