@@ -153,7 +153,7 @@ Les formations qui suivent sont les miennes. J'enseigne depuis 15 ans, plus de 8
 
 C'est le cadeau le plus original de cette page, et celui auquel un guitariste s'attend le moins. Sur un manche de guitare, les notes sont éparpillées sur six cordes. Sur un clavier, elles sont alignées devant vous, et l'harmonie devient visible : on voit de quoi est fait un accord, pourquoi deux accords s'enchaînent bien. Ce qu'on comprend au clavier, on le rejoue ensuite à la guitare.
 
-La formation [Piano pour guitaristes](/cours/apprendre-piano-facile-guitaristes/) compte 55 chapitres et 3 h 10 de vidéo, pour 99 €. Elle est notée 4/5 sur 7 avis sur Skilleos (relevé de septembre 2026). Il faut un clavier à la maison, même petit : sans instrument, elle ne sert à rien.
+La formation [Piano pour guitaristes](/cours/apprendre-piano-facile-guitaristes/) compte 55 chapitres et 3 h 10 de vidéo, pour 99 €. Elle est notée 4/5 sur 7 avis sur Skilleos (relevé de septembre 2026). Il faut un clavier à la maison, même petit. Si ce n'est pas le cas, pas de panique : on a toujours un copain qui en a un qui dort dans un placard, acheté un jour pour ses enfants.
 
 ### Les Packs
 
