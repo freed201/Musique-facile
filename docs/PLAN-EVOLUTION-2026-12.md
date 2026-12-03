@@ -54,7 +54,7 @@ Reste pour Fred :
 
 ## Lot B — Urgences
 
-Statut : EN REVUE — branche `fix/urgences-lot-b`, PR #84 à valider par Fred (rebasée sur master après la fusion du Lot A, le 2 décembre 2026).
+Statut : FAIT — PR #84 fusionnée le 2 décembre 2026 (branche `fix/urgences-lot-b`, rebasée sur master après la fusion du Lot A).
 
 Réalisé :
 - Débordement mobile : la cause n'était pas le menu mais la rangée de pastilles du carrousel de témoignages (433 px) ; `/faq/` débordait aussi (394 px, cartes décalées avant animation). Les deux corrigés ; le menu mobile gagne `aria-expanded` à jour et la fermeture par Échap.

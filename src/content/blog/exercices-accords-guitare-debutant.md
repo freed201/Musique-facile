@@ -58,7 +58,9 @@ faqs:
 ✅ **À faire chaque jour pendant 5 minutes** pour solidifier votre technique.  
 
 ::: tip
+
 Astuce : Enregistrez-vous avec votre téléphone pour écouter votre son et détecter d’éventuelles erreurs.
+
 :::
 
 ---
@@ -77,7 +79,9 @@ Astuce : Enregistrez-vous avec votre téléphone pour écouter votre son et dét
 ✅ Une fois fluide, montez à **60 BPM** puis **80 BPM**.  
 
 ::: info
+
 Cet exercice booste votre mémoire musculaire et facilite les transitions !
+
 :::
 
 ---
@@ -106,7 +110,9 @@ Voici **4 progressions classiques** à pratiquer :
 4️⃣ Jouez en boucle jusqu’à obtenir un enchaînement fluide.  
 
 ::: tip
+
 Bonus : Une fois maîtrisé, essayez de chanter en jouant ces enchaînements !
+
 :::
 
 ---
@@ -120,7 +126,9 @@ Bonus : Une fois maîtrisé, essayez de chanter en jouant ces enchaînements !
 3️⃣ Passez à **80 BPM**, puis **100 BPM** progressivement.  
 
 ::: info
+
 Astuce : Entraînez-vous avec une **boîte à rythmes** pour rendre l’exercice plus agréable.
+
 :::
 
 ---
@@ -142,7 +150,9 @@ Essayez ces **3 chansons faciles** avec les accords appris :
 3️⃣ Augmentez progressivement la vitesse jusqu’à jouer en tempo normal.  
 
 ::: tip
+
 Ressentez la musique et prenez du plaisir, même si c’est imparfait au début !
+
 :::
 
 ---

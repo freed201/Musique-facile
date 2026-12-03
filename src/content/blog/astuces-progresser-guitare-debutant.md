@@ -55,7 +55,9 @@ faqs:
 - La mémoire musculaire se construit mieux avec une pratique régulière.  
 
 ::: tip
+
 Astuce : Fixez un créneau précis chaque jour pour jouer (ex : après le repas ou avant de dormir).
+
 :::
 
 ---
@@ -69,7 +71,9 @@ Passer d’un accord à l’autre rapidement est **le plus grand défi des débu
 3️⃣ Testez le **"1-Minute Switch"** pour améliorer votre fluidité.  
 
 ::: info
+
 Si une transition vous pose problème, isolez-la et répétez-la pendant 2 minutes.
+
 :::
 
 ---
@@ -82,7 +86,9 @@ Un bon guitariste **joue en rythme**, même avec peu d’accords.
 - Une fois fluide, montez à **80 BPM**, puis **100 BPM**.  
 
 ::: tip
+
 Les applications gratuites comme "SoundBrenner" sont parfaites pour cet exercice.
+
 :::
 
 ---
@@ -96,7 +102,9 @@ Les applications gratuites comme "SoundBrenner" sont parfaites pour cet exercice
 3️⃣ Faites les ajustements nécessaires et rejouez la même séquence.  
 
 ::: info
+
 C’est aussi un excellent moyen de voir votre progression au fil des semaines !
+
 :::
 
 ---
@@ -110,7 +118,9 @@ Même si vous ne chantez pas bien, **travailler la coordination chant/guitare ai
 - Commencez à fredonner le chant en suivant votre rythmique.  
 
 ::: tip
+
 Les chansons à 2 ou 3 accords sont idéales pour débuter !
+
 :::
 
 ---
@@ -124,7 +134,9 @@ S’entraîner seul, c’est bien. **Jouer avec quelqu’un d’autre, c’est m
 - Participez à des **challenges** sur YouTube ou TikTok.  
 
 ::: info
+
 L’apprentissage est plus motivant quand il est partagé !
+
 :::
 
 ---
@@ -136,7 +148,9 @@ L’apprentissage est plus motivant quand il est partagé !
 ✅ Vous pouvez fixer des **objectifs clairs** (ex. maîtriser un accord barré en 2 semaines).  
 
 ::: tip
+
 Un simple carnet ou une note sur votre téléphone suffit pour suivre votre évolution.
+
 :::
 
 ---

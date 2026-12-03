@@ -203,7 +203,7 @@ Soyons clairs d'emblée : **les claviers semi-lestés ne sont pas des pianos**. 
 Le best-seller des claviers débutants. 61 touches semi-lestées, 48 voix de polyphonie, 622 sons, 205 styles d'accompagnement, fonctions d'apprentissage intégrées. C'est un clavier arrangeur très complet pour découvrir la musique au sens large, pas uniquement le piano. Le son de piano est correct pour le prix, les fonctions d'accompagnement sont amusantes. Mais le toucher n'a rien à voir avec un piano. Si vous savez que le piano est votre objectif, ne dépensez pas 175 euros ici : ajoutez 125 euros et prenez un Casio CDP-S110.
 
 - [Voir sur Thomann](https://www.thomann.fr/yamaha_psr_e383.htm?offid=1&affid=4437)
-- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=yamaha+psr-e383?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
+- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=yamaha+psr-e383&utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
 - [Voir sur Amazon](https://www.amazon.fr/s?k=yamaha+psr-e383&tag=wwwguitarefac-21)
 
 ### Casio CT-X700, environ 220 euros
@@ -211,7 +211,7 @@ Le best-seller des claviers débutants. 61 touches semi-lestées, 48 voix de pol
 Le concurrent direct du Yamaha, avec un atout : le **processeur sonore AiX** qui offre une qualité audio supérieure à cette gamme de prix. 61 touches, 48 voix de polyphonie, 600 sons. Le son de piano est franchement bien pour un clavier à 220 euros, c'est le point fort du moteur AiX. Mais le toucher reste semi-lesté, donc mêmes limites.
 
 - [Voir sur Thomann](https://www.thomann.fr/casio_ct_x700.htm?offid=1&affid=4437)
-- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=casio+ct-x700?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
+- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=casio+ct-x700&utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
 - [Voir sur Amazon](https://www.amazon.fr/s?k=casio+ct-x700&tag=wwwguitarefac-21)
 
 ### Roland GO:KEYS 3, environ 323 euros
@@ -219,7 +219,7 @@ Le concurrent direct du Yamaha, avec un atout : le **processeur sonore AiX** qui
 Le plus fun de la bande. 61 touches, Bluetooth Audio et MIDI, fonction Loop Mix pour créer des boucles en temps réel, fonctionne sur piles. Le design est coloré et moderne, c'est le clavier idéal pour les ados ou les musiciens qui veulent expérimenter avec des sons. Le moteur sonore Roland est de qualité. Par contre, à 323 euros, vous êtes déjà dans la zone de prix du Casio CDP-S110 (299 euros) qui offre 88 touches à marteaux, un vrai piano. Réfléchissez bien.
 
 - [Voir sur Thomann](https://www.thomann.fr/roland_go_keys_3.htm?offid=1&affid=4437)
-- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=roland+go+keys+3?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
+- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=roland+go+keys+3&utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
 - [Voir sur Amazon](https://www.amazon.fr/s?k=roland+go+keys+3&tag=wwwguitarefac-21)
 
 **Le verdict** : si vous savez déjà que c'est le piano votre truc, sautez cette catégorie. 300 euros dans un Casio CDP-S110 avec 88 touches à marteaux, c'est infiniment plus utile que 300 euros dans un clavier 61 touches sans toucher piano.
@@ -273,7 +273,7 @@ Le successeur du légendaire P-45, le piano numérique le plus vendu de l'histoi
 Je vais être honnête : c'est le best-seller de Yamaha, et il le mérite pour la fiabilité et le son. Mais entre le toucher GHS du Yamaha et le PHA-4 du Roland FP-10 dans la même zone de prix, je choisis le Roland. Le GHS me semble un peu "plastique" en comparaison, les touches ont moins de rebond, la course est moins naturelle. Après, beaucoup de mes élèves adorent le Yamaha. C'est une question de feeling, allez essayer les deux en magasin.
 
 - [Voir sur Thomann](https://www.thomann.fr/yamaha_p_145_b.htm?offid=1&affid=4437)
-- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=yamaha+p-145?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
+- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=yamaha+p-145&utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
 - [Voir sur Amazon](https://www.amazon.fr/s?k=yamaha+p-145&tag=wwwguitarefac-21)
 
 ### Roland FP-10, environ 398 euros
@@ -283,7 +283,7 @@ Je vais être honnête : c'est le best-seller de Yamaha, et il le mérite pour l
 Le clavier PHA-4 Standard est le même mécanisme que sur le FP-30 qui coûte 100 euros de plus. Le toucher est nettement plus agréable que le GHS de Yamaha : les touches ont un rebond naturel, la surface Ivory Feel absorbe la transpiration, et l'échappement donne un retour tactile qu'on ne trouve pas chez les concurrents à ce prix. La polyphonie de 96 voix (contre 64 chez Casio et Yamaha) permet des morceaux plus complexes sans notes coupées. C'est le piano que je recommande à mes élèves qui veulent débuter sérieusement.
 
 - [Voir sur Thomann](https://www.thomann.fr/roland_fp_10.htm?offid=1&affid=4437)
-- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=roland+fp-10?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
+- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=roland+fp-10&utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
 - [Voir sur Amazon](https://www.amazon.fr/s?k=roland+fp-10&tag=wwwguitarefac-21)
 
 ---
@@ -299,7 +299,7 @@ On passe aux choses sérieuses. À partir de 500 euros, vous accédez à une pol
 Si vous avez le budget, foncez sur le FP-30X plutôt que le FP-10. La différence de 100 euros vous apporte la polyphonie de 256 voix, le Bluetooth audio pour écouter de la musique dans les haut-parleurs, et des HP beaucoup plus puissants. C'est le piano que j'aurais adoré avoir quand j'ai débuté.
 
 - [Voir sur Thomann](https://www.thomann.fr/roland_fp_30x_bk.htm?offid=1&affid=4437)
-- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=roland+fp-30x?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
+- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=roland+fp-30x&utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
 - [Voir sur Amazon](https://www.amazon.fr/s?k=roland+fp-30x&tag=wwwguitarefac-21)
 
 ### Yamaha P-225, environ 599 euros
@@ -309,7 +309,7 @@ Yamaha a fait de vrais progrès avec le P-225. 88 touches, clavier **GHC (Graded
 Le son de piano CFX est vraiment très bien, et l'ajout du Bösendorfer donne du choix côté sonore. C'est un bon concurrent du FP-30X. Je reste personnellement du côté Roland pour le toucher, mais le P-225 est un vrai bon piano. Si vous préférez Yamaha, c'est un choix solide.
 
 - [Voir sur Thomann](https://www.thomann.fr/yamaha_p_225_b.htm?offid=1&affid=4437)
-- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=yamaha+p-225?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
+- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=yamaha+p-225&utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
 - [Voir sur Amazon](https://www.amazon.fr/s?k=yamaha+p-225&tag=wwwguitarefac-21)
 
 ### Kawai ES920, environ 1 249 euros
@@ -337,7 +337,7 @@ Kawai est une référence chez les pianistes classiques, et le CA-401 montre pou
 La sensation des touches en bois est incomparable. Le poids, la texture, le rebond, tout est différent de ce qu'un piano portable peut offrir. Si vous avez la place et le budget, c'est un investissement qui tient sur des années.
 
 - [Voir sur Thomann](https://www.thomann.fr/kawai_ca_401_b.htm?offid=1&affid=4437)
-- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=kawai+ca-401?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
+- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=kawai+ca-401&utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
 - [Voir sur Amazon](https://www.amazon.fr/s?k=kawai+ca-401&tag=wwwguitarefac-21)
 
 ### Roland FP-90X, environ 1 898 euros
@@ -347,7 +347,7 @@ C'est le digne successeur de mon FP-90, et probablement **le meilleur piano de s
 J'ai adoré jouer dessus quand je l'ai testé. Le clavier PHA-50 avec ses touches en bois hybride est un gros, gros step up par rapport au PHA-4. Les touches ont ce poids et ce rebond qui vous font oublier que c'est un piano numérique. Si vous êtes un Rolandiste comme moi, c'est le Graal. Et si vous jouez en live, les sorties XLR et la puissance des HP en font un compagnon de scène imbattable.
 
 - [Voir sur Thomann](https://www.thomann.fr/roland_fp_90x_bk.htm?offid=1&affid=4437)
-- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=roland+fp-90x?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
+- [Voir sur Woodbrass](https://www.woodbrass.com/s?k=roland+fp-90x&utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
 - [Voir sur Amazon](https://www.amazon.fr/s?k=roland+fp-90x&tag=wwwguitarefac-21)
 
 ### Kawai NV5S, environ 5 000 euros

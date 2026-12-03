@@ -43,12 +43,14 @@ Vous rêvez de jouer vos morceaux préférés à la guitare mais ne savez pas pa
 Les **accords** sont des combinaisons de notes qui forment la base de la musique. En maîtrisant seulement quelques **accords faciles**, vous pourrez accompagner des centaines de chansons populaires, quel que soit le style musical : pop, rock, folk, ou encore reggae.
 
 ::: info
+
 Ce que vous allez apprendre dans ce guide
  Les accords essentiels à connaître en tant que débutant   
  Des schémas détaillés pour bien positionner vos doigts   
  Des exercices pratiques pour accélérer votre progression   
  Des astuces pour éviter les erreurs les plus courantes   
  Des morceaux simples à jouer avec les accords appris
+
 :::
 
 Que vous soyez **totalement novice** ou que vous ayez déjà essayé quelques accords sans succès, ce guide vous accompagnera **pas à pas** vers la maîtrise des **premiers accords** et vous donnera les **clés pour bien débuter** !  
@@ -65,7 +67,9 @@ Avant de commencer à jouer, il est important de comprendre la différence entre
 - **🔹 Accords mineurs :** Ils ont une sonorité plus mélancolique, douce ou dramatique.  
 
 ::: tip
+
 Un bon équilibre entre ces deux types d’accords permet de jouer une grande variété de styles musicaux.
+
 :::
 
 ---
@@ -88,7 +92,9 @@ Voici les **accords fondamentaux** que tout guitariste débutant devrait apprend
 Ces accords sont appelés **accords ouverts**, car ils utilisent des cordes jouées à vide. Ils sont situés dans les premières cases du manche et sont faciles à mémoriser.
 
 ::: info
+
 En maîtrisant ces accords, vous pourrez déjà jouer des dizaines de chansons célèbres.
+
 :::
 
 ---
@@ -139,11 +145,13 @@ Ces accords sont choisis car :
 ✅ Ils ne nécessitent pas de barré, ce qui simplifie le jeu pour les débutants 🎸  
 
 ::: info
+
 Objectif : Jouer un premier morceau avec ces accords !
  Exercice rapide :  
 1⃣ Entraînez-vous à former chaque accord correctement  
 2⃣ Passez lentement d’un accord à l’autre (ex: C  G  Am  F>)  
 3⃣ Essayez de jouer un rythme simple en grattant 4 fois chaque accord
+
 :::
 
 ---
