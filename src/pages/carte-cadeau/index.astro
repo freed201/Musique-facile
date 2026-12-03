@@ -1,0 +1,197 @@
+---
+/**
+ * /carte-cadeau/ — page de vente de la carte cadeau Musique Facile (99 €).
+ * Statique et indexable. Le bouton mène au lien de paiement Stripe
+ * (PUBLIC_CARTE_CADEAU_PAYMENT_URL) ; s'il n'est pas défini, la page affiche
+ * « bientôt disponible ». Le prix de Noël, le code et le calendrier de l'Avent
+ * n'apparaissent jamais ici. BROUILLON à valider par Fred.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import FooterModern from '../../components/FooterModern.astro';
+import PackCards from '../../components/carte-cadeau/PackCards.astro';
+import '../../styles/carte-cadeau.css';
+import {
+  SITE,
+  CARTE_PRIX,
+  CARTE_PAYMENT_URL,
+  CARTE_PAYMENT_AVAILABLE,
+  CARTE_LABELS,
+  CARTE_URLS,
+  CARTE_REMBOURSEMENT,
+  CARTE_VALIDITE_TEXTE,
+  CARTE_CONTACT_EMAIL,
+  carteFaq,
+} from '../../data/carte-cadeau';
+import { rating, reviews, students } from '../../data/proof';
+
+const canonicalURL = `${SITE}${CARTE_URLS.vente}`;
+const title = `Carte cadeau Musique Facile, ${CARTE_PRIX.display} : offrez un Pack`;
+const description =
+  'Offrez le Pack guitare, ukulélé ou piano de son choix : une carte cadeau à 99 €, reçue par e-mail avec un bon à imprimer, valable un an.';
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: carteFaq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogImage="/images/og-home.webp"
+  canonicalUrl={canonicalURL}
+  robots="index, follow, max-snippet:-1, max-image-preview:large"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqPage)} />
+  </Fragment>
+
+  <Header />
+
+  <div class="cc">
+    <section class="cc-hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title">Offrez le Pack de son choix : la carte cadeau Musique Facile</h1>
+        <p>
+          Une carte cadeau pour offrir un Pack de formations de Fred Fieffé : guitare, ukulélé ou piano. La personne
+          qui la reçoit choisit elle-même le Pack qui lui convient. Vous payez une fois, elle garde l'accès à vie.
+        </p>
+        <p class="cc-hero__price">
+          {CARTE_PRIX.display}
+          <small>paiement unique, par carte bancaire ou PayPal</small>
+        </p>
+        <div>
+          {
+            CARTE_PAYMENT_AVAILABLE ? (
+              <a href={CARTE_PAYMENT_URL} class="cc-btn cc-btn--light" rel="noopener" data-analytics="carte-cadeau-cta-hero">
+                {CARTE_LABELS.cta}, {CARTE_PRIX.display}
+              </a>
+            ) : (
+              <>
+                <span class="cc-btn cc-btn--off" role="link" aria-disabled="true">{CARTE_LABELS.indisponible}</span>
+                <p class="cc-note">{CARTE_LABELS.indisponibleNote}</p>
+              </>
+            )
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-section" aria-labelledby="quoi-title">
+      <div class="container">
+        <h2 id="quoi-title">Ce que vous offrez : un Pack, au choix</h2>
+        <p style="max-width:62ch;margin:0 0 var(--space-8);color:var(--text-secondary);line-height:var(--leading-relaxed)">
+          La carte donne droit à un des quatre Packs de formations. Ils sont tous au même prix, et c'est la personne
+          qui reçoit qui décide lequel elle veut commencer.
+        </p>
+        <PackCards mode="contenu" />
+      </div>
+    </section>
+
+    <section class="cc-section cc-section--alt" aria-labelledby="etapes-title">
+      <div class="container">
+        <h2 id="etapes-title">Comment ça marche, en trois étapes</h2>
+        <ol class="cc-steps cc-steps--3" role="list">
+          <li>
+            <h3>Vous payez</h3>
+            <p>Par carte bancaire ou PayPal, {CARTE_PRIX.display}, en une seule fois.</p>
+          </li>
+          <li>
+            <h3>Vous recevez le cadeau par e-mail</h3>
+            <p>
+              Dans les minutes qui suivent : le code, le bon à imprimer et le mode d'emploi. Vous remettez le bon en
+              main propre, ou vous transférez l'e-mail.
+            </p>
+          </li>
+          <li>
+            <h3>La personne choisit son Pack</h3>
+            <p>
+              Elle scanne le QR code du bon, choisit son Pack et saisit le code dans le champ coupon : le prix passe à
+              0 €.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cc-section" aria-labelledby="regles-title">
+      <div class="container">
+        <h2 id="regles-title">Validité, remboursement, accès</h2>
+        <div class="cc-facts">
+          <div>
+            <h3>Valable un an</h3>
+            <p>{CARTE_VALIDITE_TEXTE}</p>
+          </div>
+          <div>
+            <h3>Remboursement</h3>
+            <p>{CARTE_REMBOURSEMENT}</p>
+          </div>
+          <div>
+            <h3>Paiement unique, accès à vie</h3>
+            <p>
+              Pas d'abonnement : la personne qui reçoit la carte garde l'accès à son Pack à vie.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-section cc-section--alt" aria-labelledby="fred-title">
+      <div class="container cc-center">
+        <h2 id="fred-title">Des formations signées Fred Fieffé</h2>
+        <p style="margin:0;color:var(--text-secondary);line-height:var(--leading-relaxed)">
+          J'enseigne la musique depuis quinze ans et j'ai déjà accompagné {students.display} élèves. Les formations
+          sont notées {rating.display} sur {reviews.display} avis Skilleos.
+        </p>
+      </div>
+    </section>
+
+    <section class="cc-section" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title">Les questions qu'on me pose sur la carte cadeau</h2>
+        <div class="cc-faq">
+          {
+            carteFaq.map((item) => (
+              <details>
+                <summary>
+                  <span>{item.q}</span>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </summary>
+                <p>{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-final" aria-labelledby="final-title">
+      <div class="container">
+        <h2 id="final-title">Un cadeau qui se joue toute l'année</h2>
+        <p>
+          Une question avant d'offrir ? Écrivez à <a href={`mailto:${CARTE_CONTACT_EMAIL}`}>{CARTE_CONTACT_EMAIL}</a>
+          ou passez par <a href={CARTE_URLS.contact}>la page contact</a>.
+        </p>
+        {
+          CARTE_PAYMENT_AVAILABLE ? (
+            <a href={CARTE_PAYMENT_URL} class="cc-btn cc-btn--light" rel="noopener" data-analytics="carte-cadeau-cta-final">
+              {CARTE_LABELS.cta}, {CARTE_PRIX.display}
+            </a>
+          ) : (
+            <span class="cc-btn cc-btn--off" role="link" aria-disabled="true">{CARTE_LABELS.indisponible}</span>
+          )
+        }
+      </div>
+    </section>
+  </div>
+
+  <FooterModern />
+</Layout>

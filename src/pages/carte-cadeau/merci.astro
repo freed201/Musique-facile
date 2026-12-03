@@ -1,0 +1,79 @@
+---
+/**
+ * /carte-cadeau/merci/ — page de confirmation après le paiement Stripe.
+ * Redirection configurée dans le lien de paiement :
+ *   https://musique-facile.fr/carte-cadeau/merci/?session_id={CHECKOUT_SESSION_ID}
+ * noindex. Le bouton de téléchargement lit session_id dans l'URL côté client.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import FooterModern from '../../components/FooterModern.astro';
+import '../../styles/carte-cadeau.css';
+import { SITE, CARTE_URLS, CARTE_LABELS, CARTE_CONTACT_EMAIL } from '../../data/carte-cadeau';
+---
+
+<Layout
+  title="Votre carte cadeau est en route | Musique Facile"
+  description="Confirmation de votre achat de carte cadeau Musique Facile."
+  canonicalUrl={`${SITE}${CARTE_URLS.merci}`}
+  robots="noindex, nofollow"
+>
+  <Header />
+  <div class="cc">
+    <section class="cc-hero" aria-labelledby="merci-title">
+      <div class="container">
+        <h1 id="merci-title">Merci, votre carte cadeau est en route</h1>
+        <p>
+          Votre carte cadeau est en route : vous la recevez par e-mail dans quelques minutes (pensez à regarder dans
+          vos indésirables).
+        </p>
+      </div>
+    </section>
+
+    <section class="cc-section">
+      <div class="container cc-center">
+        <h2>Le bon à imprimer</h2>
+        <p style="color:var(--text-secondary);line-height:var(--leading-relaxed)">
+          Vous pouvez aussi le télécharger tout de suite. Il contient le code, la date limite et un QR code qui mène
+          au mode d'emploi.
+        </p>
+        <p>
+          <a
+            id="bon-link"
+            class="cc-btn cc-btn--brand"
+            href={CARTE_URLS.bon}
+            hidden
+            data-base={CARTE_URLS.bon}
+          >
+            {CARTE_LABELS.bon}
+          </a>
+        </p>
+        <p id="bon-missing" class="cc-box" hidden>
+          Le lien de téléchargement n'est pas disponible depuis cette adresse. Le bon est joint à l'e-mail que vous
+          allez recevoir.
+        </p>
+
+        <div class="cc-box">
+          <p>
+            <strong>Rien dans votre boîte mail après quelques minutes ?</strong> Vérifiez les indésirables, puis
+            écrivez-nous à <a href={`mailto:${CARTE_CONTACT_EMAIL}`}>{CARTE_CONTACT_EMAIL}</a> ou passez par
+            <a href={CARTE_URLS.contact}>la page contact</a>, en indiquant l'adresse e-mail utilisée pour payer.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <FooterModern />
+</Layout>
+
+<script>
+  const link = document.getElementById('bon-link') as HTMLAnchorElement | null;
+  const missing = document.getElementById('bon-missing');
+  const id = new URLSearchParams(window.location.search).get('session_id') ?? '';
+  if (link && /^cs_[A-Za-z0-9_]+$/.test(id)) {
+    link.href = `${link.dataset.base}?session_id=${encodeURIComponent(id)}`;
+    link.hidden = false;
+  } else if (missing) {
+    missing.hidden = false;
+  }
+</script>

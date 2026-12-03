@@ -114,6 +114,7 @@ export const GET: APIRoute = async () => {
     staticEntry('/politique-confidentialite/', 'yearly', '0.3'),
 
     staticEntry('/offre/', 'weekly', '0.9'),
+    staticEntry('/carte-cadeau/', 'monthly', '0.7'),
     staticEntry('/5-accords-magiques/', 'monthly', '0.6'),
     staticEntry('/quel-instrument-choisir/', 'monthly', '0.6'),
     staticEntry('/outils/quel-accord-apprendre/', 'monthly', '0.8'),

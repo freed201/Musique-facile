@@ -1,0 +1,40 @@
+---
+/**
+ * Les quatre Packs, tirés de src/data/offre-noel.ts.
+ * mode "contenu" : simple présentation (page de vente).
+ * mode "choix"   : bouton vers la page Podia du Pack « cadeau » (page /utiliser/).
+ */
+import { packs } from '../../data/offre-noel';
+
+interface Props {
+  mode?: 'contenu' | 'choix';
+}
+const { mode = 'contenu' } = Astro.props;
+---
+
+<ul class="cc-packs" role="list">
+  {
+    packs.map((pack) => (
+      <li class={`cc-pack theme-${pack.theme}`}>
+        <p class="cc-pack__level">{pack.level}</p>
+        <h3>{pack.name}</h3>
+        <p class="cc-pack__who">{pack.audience}</p>
+        <ul>
+          {pack.includes.map((item) => (
+            <li>{item.title}</li>
+          ))}
+        </ul>
+        {mode === 'choix' && (
+          <a
+            href={pack.url}
+            class="cc-btn cc-btn--theme"
+            rel="noopener"
+            aria-label={`Choisir le ${pack.name} et ouvrir sa page de paiement`}
+          >
+            Choisir ce Pack
+          </a>
+        )}
+      </li>
+    ))
+  }
+</ul>
