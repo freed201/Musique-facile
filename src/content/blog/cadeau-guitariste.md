@@ -187,7 +187,7 @@ Les pédales d'effet et les guitares, elles, sont des achats très personnels. L
 
 ## Offrir l'apprentissage
 
-Les formations qui suivent sont les miennes. J'enseigne depuis 15 ans, plus de 80 000 élèves sont passés par mes cours, et ils leur donnent une note moyenne de 4,7/5 sur 929 avis. Paiement unique, accès à vie, et une garantie de 15 jours : remboursé si ça ne convient pas.
+Les formations qui suivent sont les miennes. J'enseigne depuis 15 ans et plus de 80 000 élèves ont suivi mes cours. Mes formations sont notées 4,7/5 sur 929 avis. Paiement unique, accès à vie, et une garantie de 15 jours : remboursé si ça ne convient pas.
 
 ### Piano pour guitaristes
 
