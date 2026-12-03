@@ -1,6 +1,6 @@
 ---
 siloSlug: "guide-complet-apprentissage-piano"
-title: "Cadeau pour pianiste : idées selon son niveau (Noël, anniversaire)"
+title: "Cadeau pour pianiste : idées selon son niveau (Noël)"
 description: "Quel cadeau offrir à un pianiste ? Mes idées de prof selon son niveau, dès 6 €, avec les vérifications à faire quand on ne joue pas soi-même."
 author: "Fred Fieffé"
 publisher: "Musique Facile"
@@ -211,3 +211,5 @@ Les mêmes erreurs reviennent souvent, et la plupart se devinent en lisant les n
 **Des cours pour quelqu'un qui n'a rien demandé.** Une formation fait plaisir à celui qui a dit « j'aimerais m'y mettre » ou « je voudrais progresser ». Offerte à quelqu'un qui n'en a jamais parlé, elle ressemble à un reproche.
 
 Si vous hésitez encore entre deux idées, prenez le porte-partitions et ajoutez la lampe de pupitre : 23,50 € les deux, et aucun risque de doublon avec ce qu'il a déjà. Glissez quand même le ticket dans le paquet.
+
+Mes autres idées cadeaux : [pour un guitariste](/blog/cadeau-guitariste/), [pour un joueur de ukulélé](/blog/cadeau-ukulele/) et [pour un enfant de moins de 5 ans](/blog/guitare-enfant-ukulele/).

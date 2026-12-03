@@ -365,6 +365,9 @@ Si vous avez un bon magasin de musique près de chez vous, **allez-y**. Un bon c
 
 **Pas nécessaire tout de suite : un amplificateur.** Si votre guitare est électro-acoustique, un petit ampli acoustique (Fender Acoustasonic, Roland AC) sera utile plus tard pour jouer en groupe. Mais pour les premiers mois, le son acoustique suffit largement.
 
+
+Vous cherchez plutôt un cadeau pour quelqu'un qui joue déjà ? J'ai rassemblé mes idées dans un guide à part : [cadeau pour guitariste, selon son niveau](/blog/cadeau-guitariste/).
+
 ---
 
 ![Trois guitares folk de différents formats et budgets posées côte à côte avec accessoires — accordeur, capo et jeu de cordes](/images/blog/comparatif-guitares-folk-budget.webp)

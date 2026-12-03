@@ -1,6 +1,6 @@
 ---
 siloSlug: "debuter-ukulele-methode-simple-apprendre"
-title: "Guitare pour un enfant de moins de 5 ans : pourquoi offrir un ukulélé"
+title: "Guitare pour enfant de moins de 5 ans : offrez un ukulélé"
 description: "Avant 5 ans, la guitare jouet à 30 € décourage plus qu'elle n'amuse. Mon test, et les ukulélés soprano de 25 à 50 € que je conseille à la place."
 author: "Fred Fieffé"
 publisher: "Musique Facile"
@@ -150,3 +150,5 @@ Tout ce que j'ai dit plus haut concerne la guitare qu'on offre « comme ça », 
 Je ne vous donne pas de tableau des tailles par âge : demandez au professeur, il verra l'enfant avec l'instrument dans les mains. Pour situer le budget, une classique 3/4 comme la Yamaha CS40II coûte 112 € [sur Amazon](https://www.amazon.fr/dp/B005WAG84K?tag=wwwguitarefac-21), et Yamaha décline plusieurs [formats réduits dans sa série CS](https://fr.yamaha.com/fr/musical-instruments/guitars-basses-amps/products/classical-nylon-guitars/cs/).
 
 D'ici là, il aura gratté son ukulélé avec vous. Mes filles ont eu des ukulélés.
+
+Mes autres idées cadeaux : [pour un guitariste](/blog/cadeau-guitariste/), [pour un joueur de ukulélé](/blog/cadeau-ukulele/) et [pour un pianiste](/blog/cadeau-pianiste/).

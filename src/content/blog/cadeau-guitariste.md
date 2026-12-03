@@ -1,6 +1,6 @@
 ---
 siloSlug: "apprendre-la-guitare-facilement-guide-complet-pour-debutants"
-title: "Cadeau pour guitariste : idées selon son niveau (Noël, anniversaire)"
+title: "Cadeau pour guitariste : idées selon son niveau (Noël)"
 description: "Quel cadeau offrir à un guitariste ? Mes idées de prof selon son niveau, de 6 à 250 €, avec les vérifications à faire quand on ne joue pas soi-même."
 author: "Fred Fieffé"
 publisher: "Musique Facile"
@@ -253,3 +253,5 @@ Les mêmes erreurs reviennent souvent, et les conseils des fabricants et des rev
 **Des cours pour quelqu'un qui n'a rien demandé.** Une formation fait plaisir à celui qui a dit « j'aimerais m'y remettre » ou « je voudrais progresser ». Offerte à quelqu'un qui n'en a jamais parlé, elle ressemble à un reproche.
 
 Si vous hésitez encore entre deux idées, prenez la moins chère et ajoutez un jeu de médiators. Et glissez le ticket dans le paquet : un échange vexe rarement un musicien.
+
+Mes autres idées cadeaux : [pour un joueur de ukulélé](/blog/cadeau-ukulele/), [pour un pianiste](/blog/cadeau-pianiste/) et [pour un enfant de moins de 5 ans](/blog/guitare-enfant-ukulele/).

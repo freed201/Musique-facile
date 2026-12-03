@@ -164,3 +164,5 @@ Ce que ça change concrètement : tu peux l'apprendre et la jouer chez toi ou en
 Une fois ces trois morceaux en place, la suite logique est d'élargir le répertoire plutôt que la difficulté. Nos [quinze chansons faciles au ukulélé](/blog/15-chansons-faciles-ukulele/) reposent en grande partie sur les mêmes accords, et le passage de l'une à l'autre devient presque immédiat.
 
 C'est le moment où le ukulélé cesse d'être un exercice et devient un instrument : tu ne travailles plus des accords, tu joues des chansons.
+
+Et si tu cherches un cadeau, voici mes [idées pour un joueur de ukulélé](/blog/cadeau-ukulele/), et [pourquoi offrir un ukulélé plutôt qu'une guitare à un enfant de moins de 5 ans](/blog/guitare-enfant-ukulele/).

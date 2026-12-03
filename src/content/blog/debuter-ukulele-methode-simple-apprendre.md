@@ -789,6 +789,8 @@ Pour plus d'inspiration, découvre [L'origine et l'histoire fascinante de l'ukul
 - [Quel ukulele acheter ? Le guide comparatif 2026 pour debutants](/blog/quel-ukulele-acheter-guide-comparatif-debutant/)
 - [Ukulele : Passer de Debutant a Initie](/blog/passer-ukulele-debutant-initie/)
 - [Comment Lire un Diagramme d'Accord Ukulele en 2 Minutes](/blog/comment-lire-diagramme-accord-ukulele/)
+- [Cadeau ukulélé : idées selon son niveau](/blog/cadeau-ukulele/)
+- [Guitare pour un enfant de moins de 5 ans : offrez un ukulélé](/blog/guitare-enfant-ukulele/)
 
 ### Apprendre avec des videos et des chansons
 

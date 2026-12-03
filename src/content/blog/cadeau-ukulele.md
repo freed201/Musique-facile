@@ -1,6 +1,6 @@
 ---
 siloSlug: "debuter-ukulele-methode-simple-apprendre"
-title: "Cadeau pour joueur de ukulélé : idées selon son niveau (Noël, anniversaire)"
+title: "Cadeau ukulélé : idées selon son niveau (Noël, anniversaire)"
 description: "Quel cadeau offrir à un joueur de ukulélé ? Mes idées de prof selon son niveau, de 5 à 250 €, et les vérifications à faire quand on ne joue pas soi-même."
 author: "Fred Fieffé"
 publisher: "Musique Facile"
@@ -189,3 +189,5 @@ Certains préfèrent un livre posé sur le pupitre à une vidéo. Le ukulélé p
 **Le pack dont on n'a pas lu la liste.** Un pack avec accordeur n'est pas toujours prêt à l'emploi. La fiche du [pack Cascha ténor de Pick & Boch](https://www.pick-et-boch.com/produit/pack-ukulele-tenor-cascha/) précise par exemple que la pile CR2032 de l'accordeur n'est pas fournie. Le matin de Noël, ça compte.
 
 Si vous hésitez encore, prenez le support mural et glissez un jeu de médiators en feutre dans le paquet. Un ukulélé qu'on a sous les yeux, on en joue.
+
+Mes autres idées cadeaux : [pour un guitariste](/blog/cadeau-guitariste/), [pour un pianiste](/blog/cadeau-pianiste/) et [pour un enfant de moins de 5 ans](/blog/guitare-enfant-ukulele/).
