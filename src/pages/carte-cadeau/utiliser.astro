@@ -1,0 +1,72 @@
+---
+/**
+ * /carte-cadeau/utiliser/ — mode d'emploi pour la personne qui reçoit la carte.
+ * C'est la cible du QR code du bon cadeau. noindex.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import FooterModern from '../../components/FooterModern.astro';
+import PackCards from '../../components/carte-cadeau/PackCards.astro';
+import '../../styles/carte-cadeau.css';
+import { SITE, CARTE_URLS, CARTE_CONTACT_EMAIL, CARTE_VALIDITE_TEXTE } from '../../data/carte-cadeau';
+---
+
+<Layout
+  title="Utiliser votre carte cadeau | Musique Facile"
+  description="Mode d'emploi de votre carte cadeau Musique Facile : choisissez votre Pack, saisissez votre code, créez votre accès."
+  canonicalUrl={`${SITE}${CARTE_URLS.utiliser}`}
+  robots="noindex, nofollow"
+>
+  <Header />
+  <div class="cc">
+    <section class="cc-hero" aria-labelledby="utiliser-title">
+      <div class="container">
+        <h1 id="utiliser-title">Bienvenue : on vous a offert un Pack Musique Facile</h1>
+        <p>
+          Trois étapes, et vous pouvez commencer. Vous avez le code de votre carte cadeau sous les yeux (il est
+          imprimé sur le bon, et il commence par « MF- »).
+        </p>
+      </div>
+    </section>
+
+    <section class="cc-section" aria-labelledby="choix-title">
+      <div class="container">
+        <h2 id="choix-title">1. Choisissez votre Pack</h2>
+        <p style="max-width:62ch;margin:0 0 var(--space-8);color:var(--text-secondary);line-height:var(--leading-relaxed)">
+          C'est vous qui décidez. Un seul Pack par carte : prenez celui qui vous fait envie. Le bouton ouvre la page de
+          paiement du Pack.
+        </p>
+        <PackCards mode="choix" />
+      </div>
+    </section>
+
+    <section class="cc-section cc-section--alt" aria-labelledby="code-title">
+      <div class="container cc-center">
+        <h2 id="code-title">2. Saisissez votre code</h2>
+        <p style="color:var(--text-secondary);line-height:var(--leading-relaxed)">
+          Sur la page de paiement, repérez le champ « coupon » (ou « code promo »), saisissez votre code tel qu'il est
+          écrit sur le bon, puis validez. Le prix passe à 0 €.
+        </p>
+        <h2 style="margin-top:var(--space-10)">3. Créez votre accès</h2>
+        <p style="color:var(--text-secondary);line-height:var(--leading-relaxed)">
+          Renseignez votre nom et votre adresse e-mail, puis finalisez la commande. Vous recevez vos accès par e-mail
+          et vous commencez la première leçon. L'accès reste ouvert à vie.
+        </p>
+      </div>
+    </section>
+
+    <section class="cc-section">
+      <div class="container cc-center">
+        <h2>Validité et aide</h2>
+        <div class="cc-box">
+          <p>{CARTE_VALIDITE_TEXTE} Le code ne sert qu'une fois.</p>
+        </div>
+        <p style="color:var(--text-secondary);line-height:var(--leading-relaxed)">
+          Un souci avec le code, une question sur le choix du Pack ? Écrivez à
+          <a href={`mailto:${CARTE_CONTACT_EMAIL}`}>{CARTE_CONTACT_EMAIL}</a>, Fred répond lui-même.
+        </p>
+      </div>
+    </section>
+  </div>
+  <FooterModern />
+</Layout>

@@ -39,6 +39,8 @@
     "@fontsource/raleway": "^5.0.17",
     "astro": "^4.15.3",
     "image-size": "^2.0.2",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
     "rehype-stringify": "^9.0.3",
     "remark-parse": "^10.0.1",
     "remark-rehype": "^10.1.0",
