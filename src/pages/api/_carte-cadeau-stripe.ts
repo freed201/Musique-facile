@@ -25,7 +25,7 @@ export interface StripeSession {
   payment_link?: string | null;
   payment_intent?: string | null;
   customer_details?: { email?: string | null; name?: string | null } | null;
-  custom_fields?: { key: string; text?: { value?: string | null } | null }[] | null;
+  custom_fields?: { key: string; label?: { custom?: string | null } | null; text?: { value?: string | null } | null }[] | null;
   amount_total?: number | null;
   currency?: string | null;
 }
@@ -189,7 +189,19 @@ export const maskCode = (code: string): string => `MF-***${code.slice(-3)}`;
 
 /** Prénom saisi dans un champ personnalisé du lien de paiement, nettoyé (40 caractères max). */
 export function customField(session: StripeSession, key: string): string {
-  const raw = session.custom_fields?.find((f) => f.key === key)?.text?.value ?? '';
+  // Stripe dérive la clé du libellé saisi dans le tableau de bord : on cherche la
+  // clé exacte, puis un indice dans la clé ou le libellé, puis l'ordre des champs
+  // (1er = destinataire, 2e = expéditeur).
+  const fields = session.custom_fields ?? [];
+  const hints: Record<string, RegExp> = {
+    destinataire: /destinataire|recoit|re[cç]oit|prenom/i,
+    expediteur: /expediteur|exp[eé]diteur|partde|part de/i,
+  };
+  const label = (f: (typeof fields)[number]) => `${f.key} ${f.label?.custom ?? ''}`;
+  const byKey = fields.find((f) => f.key === key);
+  const byHint = hints[key] ? fields.find((f) => hints[key]!.test(label(f))) : undefined;
+  const byOrder = key === 'destinataire' ? fields[0] : key === 'expediteur' ? fields[1] : undefined;
+  const raw = (byKey ?? byHint ?? byOrder)?.text?.value ?? '';
   // eslint-disable-next-line no-control-regex
   return raw.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
 }
