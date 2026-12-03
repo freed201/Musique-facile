@@ -62,7 +62,7 @@ products:
     brand: "Flight"
     description: "Soprano de voyage en ABS, table tilleul, cordes Aquila, zéro fret (justesse parfaite à vide), plus de 10 coloris, housse incluse. Le roi du composite pas cher."
     price: "43"
-    url: "https://www.thomann.fr/flight_tus35_na_travel_ukulele.htm?offid=1&affid=4437"
+    url: "https://www.thomann.fr/flight_tus35_lb_travel_ukulele.htm?offid=1&affid=4437"
     ratingValue: "15"
     reviewBody: "Le roi du rapport qualité/prix en composite. Le son surprend par sa clarté, et l'instrument se moque des chocs et de l'humidité : parfait pour voyager."
     image: "/images/blog/ukuleles/uku-flight-tus35.webp"
@@ -273,7 +273,7 @@ Le roi du rapport qualité/prix en composite. Corps ABS, table en tilleul, corde
 
 Le **Flight TUS40** (environ 52 euros) y ajoute des motifs imprimés sympas. Pour un adulte, le **Flight TUC-35 Concert** (environ 45-65 euros) est préférable : même construction ABS mais manche plus large.
 
-- [Voir sur Thomann](https://www.thomann.fr/flight_tus35_na_travel_ukulele.htm?offid=1&affid=4437)
+- [Voir sur Thomann](https://www.thomann.fr/flight_tus35_lb_travel_ukulele.htm?offid=1&affid=4437)
 - [Voir sur Woodbrass](https://www.woodbrass.com/ukuleles-flight-flight-tus35-abs-travel-ukulele-dark-blue-p354538.html?utm_source=affilae&utm_medium=affiliation&utm_campaign=fieffe&utm_term=115&ae=115)
 - [Voir sur Amazon](https://www.amazon.fr/dp/B07SMV1KTJ?&linkCode=ll2&tag=wwwguitarefac-21&linkId=2f2248693f2e583366be7486ce47ebc3&ref_=as_li_ss_tl)
 
@@ -426,6 +426,9 @@ Si vous avez un bon magasin de musique près de chez vous, **allez-y**. Un bon c
 **Très malin : un support mural** (5-15 euros). Un instrument visible est un instrument qui se joue. C'est la différence entre "je devrais en jouer" et "tiens, je le prends 5 minutes avant le dîner".
 
 **Pas nécessaire : un médiator, une sangle.** Le ukulélé se joue traditionnellement aux doigts. La sangle n'est utile que si vous jouez debout longtemps.
+
+
+Vous cherchez plutôt un cadeau pour quelqu'un qui joue déjà ? Voyez mes [idées cadeaux pour un joueur de ukulélé](/blog/cadeau-ukulele/). Pour un tout-petit, lisez [pourquoi offrir un ukulélé plutôt qu'une guitare avant 5 ans](/blog/guitare-enfant-ukulele/).
 
 ---
 

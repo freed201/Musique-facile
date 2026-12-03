@@ -75,6 +75,55 @@
   transform: scale(1.02);
 }
 
+/* Vignettes produit cliquables (guides cadeaux) : photo du marchand ou couverture
+   de livre en petit, flottante à droite du paragraphe qui présente le produit.
+   Syntaxe Markdown : [![alt](/images/blog/cadeaux/x.webp)](lien) Texte… */
+.article-body a > img[src*="/images/blog/cadeaux/"],
+.article-body a > img[src*="/images/livres/"] {
+  float: right;
+  width: 120px;
+  max-height: 150px;
+  object-fit: contain;
+  margin: 0.25rem 0 0.75rem 1.25rem;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 640px) {
+  .article-body a > img[src*="/images/blog/cadeaux/"],
+  .article-body a > img[src*="/images/livres/"] {
+    width: 92px;
+    max-height: 120px;
+    margin-left: 0.9rem;
+  }
+}
+
+/* Dans une liste : vignette plus petite, à gauche, chaque élément contient la sienne */
+.article-body li:has(> a > img[src*="/images/blog/cadeaux/"]) {
+  display: flow-root;
+  list-style: none;
+  margin-bottom: 0.9rem;
+}
+
+.article-body li > a > img[src*="/images/blog/cadeaux/"] {
+  float: left;
+  width: 72px;
+  max-height: 90px;
+  margin: 0.1rem 0.9rem 0.4rem 0;
+  padding: 4px;
+}
+
+.article-body h2,
+.article-body h3,
+.article-body .tip-box,
+.article-body .info-box,
+.article-body table {
+  clear: both;
+}
+
 /* Images optimisées avec attributs width/height */
 .article-body img.optimized-image,
 .article-body img.article-image {

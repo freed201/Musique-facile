@@ -136,3 +136,5 @@ Prends Vive le vent, et uniquement sa première phrase. Main droite seule, très
 C'est exactement la méthode que j'utilise depuis quinze ans avec des adultes qui n'avaient jamais touché un clavier. Elle n'a rien de spectaculaire, et c'est précisément pour ça qu'elle fonctionne.
 
 Si tu pars vraiment de zéro, commence par [les bases essentielles du piano](/blog/debuter-le-piano-bases-essentielles/) avant d'attaquer ces morceaux. Et si tu veux un autre morceau du même niveau une fois Noël passé, [Imagine de John Lennon](/blog/comment-jouer-imagine-john-lennon-piano/) repose sur la même logique d'accords simples à la main gauche.
+
+Et si tu cherches un cadeau pour un pianiste de ton entourage, j'ai rassemblé mes idées dans [ce guide des cadeaux pour pianiste](/blog/cadeau-pianiste/).

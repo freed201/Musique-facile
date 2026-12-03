@@ -596,6 +596,7 @@ Pour garder le cap, lis aussi notre article [Pourquoi tu stagnes en musique (et 
 - [Quelle guitare folk acheter ? Le guide comparatif 2026 pour debutants](/blog/quelle-guitare-folk-acheter-guide-comparatif-debutant/)
 - [Meilleurs Cours de Guitare en Ligne 2026 — Comparatif Complet](/blog/meilleurs-cours-guitare-en-ligne-compares-2026/)
 - [Les meilleures applis pour t'accompagner a la guitare](/blog/applis-guitare-debutant-progression-rapide/)
+- [Cadeau pour guitariste : idées selon son niveau](/blog/cadeau-guitariste/)
 
 ### Tutoriels morceaux — Chanson francaise
 

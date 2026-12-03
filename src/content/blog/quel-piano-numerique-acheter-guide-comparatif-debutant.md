@@ -400,6 +400,9 @@ Comme pour les guitares, trois grandes enseignes se distinguent pour acheter un 
 
 **Un siège réglable en hauteur.** La bonne posture au piano commence par la bonne hauteur d'assise. Une chaise de cuisine ne convient pas, c'est trop bas ou trop haut et ça vous ruine le dos. Les banquettes de piano réglables en hauteur (50-100 euros) permettent d'ajuster la position pour que vos avant-bras soient parallèles au clavier. Un bon siège, ça compte autant que le piano pour jouer longtemps sans douleur.
 
+
+Vous cherchez plutôt un cadeau pour quelqu'un qui joue déjà ? J'ai rassemblé mes idées dans un guide à part : [cadeau pour pianiste, selon son niveau](/blog/cadeau-pianiste/).
+
 ---
 
 ![Accessoires pour piano numérique : pédale de sustain, casque audio, stand double-X et banquette réglable](/images/blog/comparatif-pianos-numeriques-budget.webp)

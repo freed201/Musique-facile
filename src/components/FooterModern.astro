@@ -134,6 +134,9 @@ const currentYear = new Date().getFullYear();
       <p class="footer-copyright">
         © {currentYear} Musique Facile — MusiqFreed EURL
       </p>
+      <p class="footer-affiliation">
+        Certains liens du site sont affiliés (Thomann, Woodbrass, Amazon). En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.
+      </p>
     </div>
   </div>
 </footer>
@@ -312,6 +315,7 @@ const currentYear = new Date().getFullYear();
   @media (min-width: 640px) {
     .footer-bottom {
       flex-direction: row;
+      flex-wrap: wrap;
       justify-content: space-between;
       text-align: left;
     }
@@ -350,5 +354,12 @@ const currentYear = new Date().getFullYear();
     color: rgba(255, 255, 255, 0.4);
     font-size: var(--text-sm);
     margin: 0;
+  }
+
+  .footer-affiliation {
+    flex-basis: 100%;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: var(--text-xs);
+    margin: var(--space-2) 0 0;
   }
 </style>

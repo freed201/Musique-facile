@@ -732,6 +732,7 @@ Jouer un morceau complet est le meilleur boost de motivation.
 - [Techniques Essentielles pour Bien Jouer du Piano](/blog/techniques-essentielles-piano/)
 - [Meilleures Ressources pour Apprendre le Piano](/blog/ressources-apprendre-le-piano/)
 - [Plan de Travail pour Progresser au Piano](/blog/plan-travail-progresser-piano/)
+- [Cadeau pour pianiste : idées selon son niveau](/blog/cadeau-pianiste/)
 
 ### Eviter les pieges et repondre a vos questions
 
