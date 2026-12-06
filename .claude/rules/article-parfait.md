@@ -4,6 +4,8 @@ Source de vérité du standard qualité d'un article de blog (`src/content/blog/
 
 Fondements : recherche GEO/SEO 2026 (Search Engine Land, llmrefs — answer-first, densité factuelle, fraîcheur ≤3 mois, listes/stats sourcées = +30-40 % de visibilité IA) croisée avec la grille D1-D8 de l'agent `geo-auditor` et les contraintes réelles du pipeline (`src/pages/blog/[slug].astro`, `ArticleLayout`, plugins remark).
 
+**Articulation avec le skill `ecriture-francaise-naturelle`** (décision de Fred, 3 décembre 2026) : pour un article du blog, ce document prime sur la structure. Le premier H2 « En bref », les `faqs[]`, au moins un H2 formulé en question et le titre de l'article suivent les règles ci-dessous, même si le skill déconseille FAQ, résumés, intertitres en question ou titres en deux parties. Le skill s'applique à tout le reste : rythme des phrases, vocabulaire, ton, registre « sympa ».
+
 ## Ce que le pipeline garantit déjà (ne pas refaire à la main)
 
 Meta SEO/OG/Twitter, JSON-LD BlogPosting + Breadcrumb, temps de lecture, TOC (si ≥5 H2/H3), AuthorBio, RelatedArticles, InlineOptIn (si ≥3 H2), BuyingGuideCard, lazy-loading + dimensions d'images, alt de secours, `rel="sponsored"` sur liens affiliés, placement CRO des CTA. Le rédacteur se concentre sur le contenu ; il ne code ni capture email, ni CTA, ni schema à la main.
