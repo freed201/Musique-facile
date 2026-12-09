@@ -61,6 +61,10 @@ const ids: Record<number, string> = {
   // 5 : à venir
   6: 'nO6nNNgw3PY',
   7: 'DjaJOyr4ZY8',
+  8: 'Tn1LTEZenZo',
+  9: '5Qj9w-kVA_g',
+  10: 'Oc0tWbndwJE',
+  11: 'dUojawOL21g',
 };
 
 const details: Record<number, Omit<CaseAvent, 'jour' | 'youtubeId'>> = {
